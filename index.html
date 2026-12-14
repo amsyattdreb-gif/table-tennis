@@ -72,7 +72,7 @@
     .btn-save { background: var(--accent-2); color: #052e16; border: none; }
     .btn-logout { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
-    /* بطاقة رابط قرعة دور الـ 16 */
+    /* بطاقة رابط قرعة دور الـ 32 */
     .draw-portal-card {
       display: flex;
       align-items: center;
@@ -342,7 +342,7 @@
       </div>
     </header>
 
-    <!-- رابط قرعة دور الـ 16 (مفعل للمشرف فقط) -->
+    <!-- رابط قرعة دور الـ 32 (مفعل للمشرف فقط) -->
     <a id="drawPortalLink" href="draw.html" class="draw-portal-card disabled" aria-disabled="true">
       <div class="draw-portal-icon" id="drawPortalIcon">🔒</div>
       <div class="draw-portal-content">
@@ -351,7 +351,7 @@
           <span class="draw-status-tag" id="drawStatusTag">مفعّل للمشرف فقط</span>
         </div>
         <div class="draw-portal-meta">
-           القرعة يوم الأربعاء بتاريخ 16 ديسمبر 2026 الحصة الرابعة الساعة 10.30 ص
+          يوم القرعة الأربعاء بتاريخ 16 ديسمبر 2026 الحصة الرابعة الساعة 10.30 ص
         </div>
       </div>
       <div class="draw-portal-arrow" id="drawPortalArrow">🔒</div>
@@ -359,7 +359,7 @@
 
     <!-- شريط تحكم المشرف -->
     <div id="adminBar" class="admin-bar">
-      <div><strong>وضع المشرف مفعّل:</strong> يمكنك تعديل النتائج أو فتح صفحة قرعة دور الـ 16 أعلاه.</div>
+      <div><strong>وضع المشرف مفعّل:</strong> يمكنك تعديل النتائج أو فتح صفحة القرعة أعلاه.</div>
       <div class="top-controls">
         <button id="saveBtn" class="btn-save">💾 حفظ التعديلات</button>
         <button id="logoutBtn" class="btn-logout">خروج المشرف</button>
@@ -387,7 +387,7 @@
     const db = getDatabase(app);
     const rootRef = ref(db, "table_tennis_tournament");
 
-    let isAdmin = false;
+    let isAdmin = sessionStorage.getItem("tt_is_admin") === "1";
     let adminPin = "1234";
     let matchesData = [];
 
@@ -412,6 +412,7 @@
     }
 
     function updateAdminUI() {
+      sessionStorage.setItem("tt_is_admin", isAdmin ? "1" : "0");
       adminBar.classList.toggle("active", isAdmin);
       loginBtn.style.display = isAdmin ? "none" : "inline-block";
 
@@ -434,7 +435,7 @@
     drawPortalLink.addEventListener("click", (e) => {
       if (!isAdmin) {
         e.preventDefault();
-        showToast("رابط قرعة دور الـ 16 مفعّل للمشرف فقط، يرجى تسجيل دخول المشرف أولاً.");
+        showToast("رابط القرعة مفعّل للمشرف فقط، يرجى تسجيل دخول المشرف أولاً.");
       }
     });
 
@@ -444,7 +445,7 @@
       if (entered.trim() === String(adminPin)) {
         isAdmin = true;
         updateAdminUI();
-        showToast("تم تفعيل وضع المشرف وفتح رابط قرعة دور الـ 16");
+        showToast("تم تفعيل وضع المشرف وفتح رابط القرعة");
       } else {
         showToast("رمز المشرف غير صحيح");
       }
