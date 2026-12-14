@@ -3,43 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قرعة دور الـ 16 والأدوار النهائية - بطولة تنس الطاولة</title>
+  <title>قرعة دور الـ 32 والأدوار الإقصائية — بطولة تنس الطاولة</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(148, 163, 184, 0.18);
+      --bg-grad: linear-gradient(160deg, #e8f3ff 0%, #f7fbff 45%, #edf9f3 100%);
+      --surface: #ffffff;
+      --surface-soft: #f0f6fc;
+      --ink: #0f172a;
+      --muted: #526075;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --emerald: #059669;
+      --emerald-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #dc2626;
+      --rose-soft: #fee2e2;
+      --border: rgba(15, 23, 42, 0.11);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, #0b1120 45%, var(--bg) 100%);
-      color: var(--text);
+      background: var(--bg-grad);
+      color: var(--ink);
       min-height: 100vh;
       padding: 20px;
     }
-    .container { max-width: 1260px; margin: 0 auto; }
+    .container { max-width: 1320px; margin: 0 auto; }
+
     header {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 22px;
+      border-radius: 20px;
+      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       margin-bottom: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
     }
+    header::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      background: linear-gradient(180deg, var(--sky), var(--emerald), var(--amber));
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.45rem; color: var(--ink); }
+    .sub { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+
     .header-actions {
       display: flex;
       align-items: center;
@@ -50,56 +85,76 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 12px;
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      border: 1px solid rgba(2, 132, 199, 0.3);
       text-decoration: none;
       font-weight: 800;
       font-size: 0.92rem;
-      transition: background 0.2s ease, transform 0.1s ease;
+      transition: all 0.16s ease;
     }
     .back-btn:hover {
-      background: rgba(56, 189, 248, 0.28);
+      background: #bae6fd;
       transform: translateY(-1px);
     }
-    h1 { margin: 0 0 6px; font-size: 1.45rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; }
     .badge {
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--emerald-soft);
+      color: #065f46;
+      border: 1px solid rgba(5, 150, 105, 0.3);
     }
     .badge.offline {
-      background: rgba(245, 158, 11, 0.15);
-      color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.35);
+      background: var(--amber-soft);
+      color: #92400e;
+      border-color: rgba(217, 119, 6, 0.35);
     }
+
+    .quota-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .quota-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quota-card .q-label { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
+    .quota-card .q-val { font-size: 1.25rem; font-weight: 900; color: var(--sky-dark); }
+
     .grid-top {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
+      grid-template-columns: 1.05fr 1.35fr;
       gap: 18px;
       margin-bottom: 22px;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .grid-top { grid-template-columns: 1fr; }
     }
+
     .panel {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 20px;
       margin-bottom: 22px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      box-shadow: var(--shadow);
     }
     .panel h2 {
       margin: 0 0 12px;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -108,21 +163,22 @@
     }
     .pill {
       font-size: 0.82rem;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: var(--card-2);
-      color: var(--accent);
-      font-weight: 700;
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      font-weight: 800;
     }
+
     .player-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      max-height: 290px;
+      max-height: 310px;
       overflow-y: auto;
-      padding: 10px;
-      background: #0f172a;
-      border-radius: 12px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border-radius: 14px;
       border: 1px solid var(--border);
     }
     .chip {
@@ -131,65 +187,72 @@
       gap: 6px;
       padding: 7px 11px;
       border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
     }
-    .chip.winner { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.3); }
-    .chip.loser { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
-    .chip.manual { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
-    .chip.placed { opacity: 0.4; text-decoration: line-through; }
+    .chip.winner { background: #dcfce7; color: #065f46; border-color: #86efac; }
+    .chip.loser { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .chip.manual { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .chip.placed { opacity: 0.45; text-decoration: line-through; }
     .chip button {
       background: none;
       border: none;
       color: inherit;
       cursor: pointer;
       font-size: 1rem;
-      padding: 0 3px;
+      padding: 0 2px;
+      font-weight: 900;
     }
+
     .add-row {
       display: flex;
       gap: 8px;
       margin-top: 12px;
+      flex-wrap: wrap;
     }
     input, button {
       font-family: inherit;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
     input {
       flex: 1;
-      padding: 10px 12px;
-      background: #0f172a;
-      color: var(--text);
+      min-width: 180px;
+      padding: 10px 13px;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    input:focus {
+      outline: 2px solid rgba(2, 132, 199, 0.35);
+      border-color: var(--sky);
     }
     button {
       padding: 10px 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: transform 0.08s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
-    button:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+    button:hover:not(:disabled) { box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12); }
     button:active:not(:disabled) { transform: scale(0.97); }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #062133; border: none; }
-    .btn-success { background: var(--accent-2); color: #052e16; border: none; }
-    .btn-warn { background: var(--warn); color: #271700; border: none; }
-    .btn-ghost { background: var(--card-2); color: var(--text); }
-    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
-    /* وعاء القرعة التفاعلي */
+    .btn-primary { background: var(--sky); color: #ffffff; border: none; }
+    .btn-success { background: var(--emerald); color: #ffffff; border: none; }
+    .btn-warn { background: var(--amber); color: #ffffff; border: none; }
+    .btn-ghost { background: var(--surface-soft); color: var(--ink); }
+    .btn-danger { background: var(--rose-soft); color: var(--rose); border-color: #fca5a5; }
+
     .bowl-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: #091020;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 16px;
+      padding: 16px;
       margin-bottom: 14px;
-      position: relative;
     }
     .bowl-header {
       width: 100%;
@@ -197,24 +260,25 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
       color: var(--muted);
     }
     .bowl-stage {
       position: relative;
-      width: 240px;
-      height: 240px;
-      margin: 4px auto 10px;
+      width: 236px;
+      height: 236px;
+      margin: 4px auto 12px;
     }
     canvas#lotteryBowl {
-      width: 240px;
-      height: 240px;
+      width: 236px;
+      height: 236px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.16), rgba(56,189,248,0.06) 55%, rgba(15,23,42,0.9) 100%);
-      border: 4px solid rgba(148, 163, 184, 0.38);
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #e0f2fe 58%, #bae6fd 100%);
+      border: 4px solid #38bdf8;
       box-shadow:
-        inset 0 0 28px rgba(56, 189, 248, 0.22),
-        0 12px 30px rgba(0, 0, 0, 0.55);
+        inset 0 0 24px rgba(2, 132, 199, 0.18),
+        0 10px 24px rgba(2, 132, 199, 0.16);
       display: block;
     }
     .drawn-ball-overlay {
@@ -226,16 +290,16 @@
       pointer-events: none;
       opacity: 0;
       transform: scale(0.35);
-      transition: all 0.38s cubic-bezier(0.22, 1.25, 0.36, 1);
+      transition: all 0.35s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
     .drawn-ball-overlay.show {
       opacity: 1;
       transform: scale(1);
     }
     .drawn-ball-card {
-      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
-      color: #0f172a;
-      border: 4px solid #f59e0b;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fffbeb 70%, #fde68a 100%);
+      color: var(--ink);
+      border: 4px solid var(--amber);
       border-radius: 50%;
       width: 168px;
       height: 168px;
@@ -245,22 +309,22 @@
       justify-content: center;
       text-align: center;
       padding: 12px;
-      box-shadow: 0 14px 35px rgba(0,0,0,0.65), 0 0 25px rgba(245, 158, 11, 0.55);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
     }
     .drawn-ball-card.slot-mode {
-      border-color: #22c55e;
-      box-shadow: 0 14px 35px rgba(0,0,0,0.65), 0 0 25px rgba(34, 197, 94, 0.55);
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #ecfdf5 70%, #a7f3d0 100%);
+      border-color: var(--emerald);
     }
     .drawn-ball-tag {
       font-size: 0.72rem;
       font-weight: 800;
-      color: #475569;
+      color: var(--muted);
       margin-bottom: 4px;
     }
     .drawn-ball-text {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 900;
-      color: #0f172a;
+      color: var(--ink);
       line-height: 1.3;
     }
 
@@ -275,161 +339,189 @@
       .roulette-grid { grid-template-columns: 1fr; }
     }
     .roulette-box {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px;
       text-align: center;
     }
-    .roulette-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .roulette-value { font-size: 1.08rem; font-weight: 800; color: var(--accent); min-height: 26px; }
+    .roulette-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    .roulette-value { font-size: 1.05rem; font-weight: 900; color: var(--sky-dark); min-height: 26px; }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
     }
+
     .matches-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 14px;
     }
     .match-card {
-      background: #131c31;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 14px;
-      transition: border-color 0.25s ease;
+      transition: all 0.22s ease;
     }
     .match-card.highlight {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.25);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
     }
     .match-title {
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 4px;
+      font-weight: 900;
+      color: var(--sky-dark);
+      margin-bottom: 5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.98rem;
     }
     .match-date-badge {
       font-size: 0.78rem;
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #92400e;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
       padding: 4px 9px;
       border-radius: 8px;
       margin-bottom: 10px;
       display: inline-block;
-      font-weight: 600;
+      font-weight: 700;
     }
     .slot {
-      background: #0f172a;
-      border: 1px dashed rgba(148, 163, 184, 0.3);
+      background: var(--surface);
+      border: 1px dashed rgba(2, 132, 199, 0.35);
       border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 42px;
+      min-height: 40px;
     }
     .slot.filled {
       border-style: solid;
-      border-color: rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.09);
+      border-color: #34d399;
+      background: #ecfdf5;
     }
-    .slot-side { font-size: 0.78rem; color: var(--muted); }
-    .slot-name { font-weight: 700; }
+    .slot-side { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .slot-name { font-weight: 800; color: var(--ink); font-size: 0.92rem; }
 
-    /* مسار الأدوار النهائية */
     .knockout-stages {
       display: grid;
-      grid-template-columns: 1.25fr 1fr 0.9fr;
-      gap: 16px;
-      margin-top: 12px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 10px;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 1150px) {
+      .knockout-stages { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
       .knockout-stages { grid-template-columns: 1fr; }
     }
     .stage-col {
-      background: #131c31;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
     }
     .stage-header {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
     }
     .stage-header h3 {
       margin: 0 0 4px;
-      font-size: 1.05rem;
-      color: #4ade80;
+      font-size: 1rem;
+      color: var(--sky-dark);
+      font-weight: 900;
     }
     .stage-header .stage-date {
-      font-size: 0.84rem;
-      color: #fcd34d;
-      font-weight: 700;
+      font-size: 0.79rem;
+      color: #92400e;
+      font-weight: 800;
+      line-height: 1.45;
     }
     .ko-match {
-      background: #0f172a;
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
     }
     .ko-match-num {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--emerald);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .ko-match-subdate {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
     }
     .ko-team {
       padding: 6px 8px;
       border-radius: 8px;
-      background: rgba(30, 41, 59, 0.7);
-      margin-bottom: 5px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      background: var(--surface-soft);
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
     .ko-team small {
       color: var(--muted);
-      font-weight: 500;
-      font-size: 0.76rem;
+      font-weight: 700;
+      font-size: 0.73rem;
+      flex-shrink: 0;
     }
     .final-box {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.95));
+      border: 2px solid #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
     }
 
     .toast {
       position: fixed;
       bottom: 20px;
       left: 20px;
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--accent);
+      background: var(--ink);
+      color: #ffffff;
+      border: 2px solid var(--sky);
       padding: 12px 16px;
       border-radius: 12px;
       font-size: 0.9rem;
+      font-weight: 700;
       display: none;
       z-index: 99;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.25);
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>قرعة دور الـ 16 والأدوار النهائية — بطولة تنس الطاولة</h1>
-        <div class="sub">موعد القرعة: الأربعاء 16 ديسمبر 2026 — الحصة الرابعة الساعة 10:30 ص</div>
+      <div class="brand-box">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <ellipse cx="15" cy="14" rx="10" ry="8.5" transform="rotate(-28 15 14)" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+            <path d="M21 20L29 29" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="26" cy="10" r="4.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>قرعة دور الـ 32 والأدوار الإقصائية — بطولة تنس الطاولة</h1>
+          <div class="sub">32 لاعباً (22 فائزاً + أفضل 6 خاسرين + 6 إضافات يدوية) موزعين على 16 مباراة بالقرعة ثم تأهل تلقائي للنهائي</div>
+        </div>
       </div>
       <div class="header-actions">
         <a href="index.html" class="back-btn">🏠 العودة للصفحة الرئيسية</a>
@@ -437,27 +529,46 @@
       </div>
     </header>
 
+    <section class="quota-strip">
+      <div class="quota-card">
+        <span class="q-label">🏅 فائزو الدور الثاني</span>
+        <span class="q-val" id="winnersCount">0 / 22</span>
+      </div>
+      <div class="quota-card">
+        <span class="q-label">⭐ أفضل الخاسرين</span>
+        <span class="q-val" id="losersCount">0 / 6</span>
+      </div>
+      <div class="quota-card">
+        <span class="q-label">✍️ إضافة يدوية</span>
+        <span class="q-val" id="manualCount">0 / 6</span>
+      </div>
+      <div class="quota-card">
+        <span class="q-label">🏓 إجمالي قائمة القرعة</span>
+        <span class="q-val" id="totalPoolStat">0 / 32</span>
+      </div>
+    </section>
+
     <div class="grid-top">
       <section class="panel" style="margin-bottom:0;">
         <h2>
-          <span>قائمة المشاركين في القرعة</span>
-          <span class="pill" id="poolCount">0 / 16</span>
+          <span>قائمة المشاركين في دور الـ 32</span>
+          <span class="pill" id="poolCount">0 / 32</span>
         </h2>
         <div class="sub" style="margin-bottom:10px;">
-          أخضر: فائز | أزرق: أفضل 4 خاسرين | أصفر: مضاف يدوياً
+          أخضر: فائز من الدور الثاني (حتى 22) | أزرق: أفضل 6 خاسرين | أصفر: إضافة يدوية (حتى 6 لإكمال 32)
         </div>
         <div id="playerPool" class="player-list"></div>
         <div class="add-row">
-          <input type="text" id="manualNameInput" placeholder="أدخل اسم لاعب لإضافته يدوياً..." />
-          <button class="btn-ghost" id="addManualBtn">+ إضافة</button>
+          <input type="text" id="manualNameInput" placeholder="أدخل اسم لاعب لإضافته يدوياً (إكمال 32)..." />
+          <button class="btn-ghost" id="addManualBtn">+ إضافة لاعب</button>
           <button class="btn-ghost" id="reloadFirebaseBtn" title="إعادة الجلب من Firebase">↻ تحديث</button>
         </div>
       </section>
 
       <section class="panel" style="margin-bottom:0;">
         <h2>
-          <span>وعاء السحب العشوائي (8 مباريات)</span>
-          <span class="pill" id="drawnCount">0 / 16 مسكّن</span>
+          <span>وعاء السحب العشوائي (16 مباراة — دور الـ 32)</span>
+          <span class="pill" id="drawnCount">0 / 32 مسكّن</span>
         </h2>
 
         <div class="bowl-wrapper">
@@ -467,7 +578,7 @@
           </div>
 
           <div class="bowl-stage">
-            <canvas id="lotteryBowl" width="240" height="240"></canvas>
+            <canvas id="lotteryBowl" width="236" height="236"></canvas>
             <div id="drawnBallOverlay" class="drawn-ball-overlay">
               <div id="drawnBallCard" class="drawn-ball-card">
                 <div id="drawnBallTag" class="drawn-ball-tag">كرة القرعة</div>
@@ -482,13 +593,13 @@
               <div class="roulette-value" id="currentPlayerDisplay">—</div>
             </div>
             <div class="roulette-box">
-              <div class="roulette-label">2) المباراة والطرف المسحوب</div>
+              <div class="roulette-label">2) رقم المباراة (1–16) والطرف</div>
               <div class="roulette-value" id="currentSlotDisplay">—</div>
             </div>
           </div>
 
           <div class="controls">
-            <button class="btn-primary" id="pickPlayerBtn">🎱 تدوير الوعاء وسحب لاعب</button>
+            <button class="btn-primary" id="pickPlayerBtn">🎱 سحب لاعب عشوائي</button>
             <button class="btn-success" id="pickSlotBtn" disabled>🎯 سحب رقم المباراة والطرف</button>
             <button class="btn-warn" id="autoStepBtn">⚡ سحب متتابع للكل</button>
             <button class="btn-danger" id="resetDrawBtn">↺ تصفير القرعة</button>
@@ -497,26 +608,24 @@
 
         <div class="controls">
           <button class="btn-ghost" id="saveDrawBtn">💾 حفظ القرعة في Firebase</button>
-          <button class="btn-danger" id="clearSavedDrawBtn">🗑️ مسح القرعة المحفوظة من السحابة</button>
-          <button class="btn-ghost" id="copyWhatsappBtn">📋 نسخ الجدول والمواعيد للواتساب</button>
+          <button class="btn-danger" id="clearSavedDrawBtn">🗑️ مسح القرعة المحفوظة</button>
+          <button class="btn-ghost" id="copyWhatsappBtn">📋 نسخ الجداول والمواعيد للواتساب</button>
         </div>
       </section>
     </div>
 
-    <!-- جدول دور الـ 16 -->
     <section class="panel">
       <h2>
-        <span>المرحلة الأولى: جدول مباريات دور الـ 16 (8 مباريات)</span>
-        <span class="pill">الأحد 20 ديسمبر (1–4) | الاثنين 21 ديسمبر (5–8)</span>
+        <span>🏓 مباريات دور الـ 32 (16 مباراة — بالقرعة)</span>
+        <span class="pill">الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026</span>
       </h2>
       <div id="matchesGrid" class="matches-grid"></div>
     </section>
 
-    <!-- شجرة الأدوار الإقصائية التلقائية -->
     <section class="panel">
       <h2>
-        <span>المراحل الإقصائية التلقائية (بدون قرعة — مسار مباشر حتى النهائي)</span>
-        <span class="pill">الثلاثاء 22 ديسمبر & الأربعاء 23 ديسمبر 2026</span>
+        <span>🏆 الأدوار التالية (تأهل تلقائي بدون قرعة حتى النهائي)</span>
+        <span class="pill">27–28 ديس | 29 ديس | 3 ينا | 5 يناير 2027</span>
       </h2>
       <div id="knockoutContainer" class="knockout-stages"></div>
     </section>
@@ -538,11 +647,15 @@
     const app = initializeApp(EMBEDDED_FIREBASE_CONFIG);
     const db = getDatabase(app);
     const matchesRef = ref(db, "table_tennis_tournament/matches");
-    const drawRef = ref(db, "table_tennis_tournament/round16_draw");
+    const drawRef = ref(db, "table_tennis_tournament/round32_draw");
 
     const syncBadge = document.getElementById("syncBadge");
     const playerPoolEl = document.getElementById("playerPool");
     const poolCountEl = document.getElementById("poolCount");
+    const winnersCountEl = document.getElementById("winnersCount");
+    const losersCountEl = document.getElementById("losersCount");
+    const manualCountEl = document.getElementById("manualCount");
+    const totalPoolStatEl = document.getElementById("totalPoolStat");
     const drawnCountEl = document.getElementById("drawnCount");
     const matchesGridEl = document.getElementById("matchesGrid");
     const knockoutContainerEl = document.getElementById("knockoutContainer");
@@ -574,30 +687,29 @@
     let lastUpdatedMatch = null;
     let bracket = createEmptyBracket();
 
-    /* ---- محرك فيزياء الكرات داخل الوعاء ---- */
     const canvas = document.getElementById("lotteryBowl");
     const ctx = canvas.getContext("2d");
-    const R_BOWL = 114;
-    const CENTER = 120;
+    const R_BOWL = 112;
+    const CENTER = 118;
     const BALL_COLORS = [
-      "#f59e0b", "#38bdf8", "#22c55e", "#f43f5e",
-      "#a855f7", "#eab308", "#14b8a6", "#fb7185"
+      "#0284c7", "#059669", "#d97706", "#e11d48",
+      "#7c3aed", "#0d9488", "#ea580c", "#2563eb"
     ];
     let balls = [];
-    let bowlTurbulence = 0.35;
+    let bowlTurbulence = 0.3;
 
     function syncBallsVisual(count) {
-      const target = Math.max(0, Math.min(16, count));
+      const target = Math.max(0, Math.min(32, count));
       ballsInBowlCount.textContent = `${target} كرة داخل الوعاء`;
       while (balls.length < target) {
         const angle = Math.random() * Math.PI * 2;
-        const dist = Math.random() * 65;
+        const dist = Math.random() * 68;
         balls.push({
           x: CENTER + Math.cos(angle) * dist,
           y: CENTER + Math.sin(angle) * dist,
-          vx: (Math.random() - 0.5) * 2.5,
-          vy: (Math.random() - 0.5) * 2.5,
-          r: 15,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: (Math.random() - 0.5) * 2.4,
+          r: 12.5,
           num: balls.length + 1,
           color: BALL_COLORS[balls.length % BALL_COLORS.length]
         });
@@ -609,27 +721,20 @@
     }
 
     function animateBowl() {
-      ctx.clearRect(0, 0, 240, 240);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(90, 58, 42, 18, -0.45, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-      ctx.fill();
-      ctx.restore();
+      ctx.clearRect(0, 0, 236, 236);
 
       for (let i = 0; i < balls.length; i++) {
         const b = balls[i];
         if (bowlTurbulence > 1) {
           b.vx += (Math.random() - 0.5) * bowlTurbulence;
-          b.vy += (Math.random() - 0.5) * bowlTurbulence - 0.35;
+          b.vy += (Math.random() - 0.5) * bowlTurbulence - 0.3;
         } else {
           b.vy += 0.14;
           b.vx *= 0.985;
           b.vy *= 0.985;
         }
 
-        const maxSpeed = bowlTurbulence > 1 ? 11 : 2.5;
+        const maxSpeed = bowlTurbulence > 1 ? 10.5 : 2.2;
         const speed = Math.hypot(b.vx, b.vy);
         if (speed > maxSpeed) {
           b.vx = (b.vx / speed) * maxSpeed;
@@ -685,9 +790,9 @@
 
       for (const b of balls) {
         ctx.save();
-        const grad = ctx.createRadialGradient(b.x - 5, b.y - 5, 2, b.x, b.y, b.r);
+        const grad = ctx.createRadialGradient(b.x - 4, b.y - 4, 2, b.x, b.y, b.r);
         grad.addColorStop(0, "#ffffff");
-        grad.addColorStop(0.35, b.color);
+        grad.addColorStop(0.4, b.color);
         grad.addColorStop(1, "#0f172a");
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
@@ -695,12 +800,12 @@
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(b.x, b.y, 7.5, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        ctx.arc(b.x, b.y, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.94)";
         ctx.fill();
 
         ctx.fillStyle = "#0f172a";
-        ctx.font = "bold 9px Arial";
+        ctx.font = "bold 8px Arial";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(String(b.num), b.x, b.y + 0.5);
@@ -711,17 +816,17 @@
     }
     requestAnimationFrame(animateBowl);
 
-    function getRound16Schedule(matchNumber) {
-      if (matchNumber <= 4) {
-        return "الأحد 20 ديسمبر 2026";
-      }
-      return "الاثنين 21 ديسمبر 2026";
+    function getRound32Schedule(matchNumber) {
+      if (matchNumber <= 4) return "الأحد 20 ديسمبر 2026";
+      if (matchNumber <= 8) return "الاثنين 21 ديسمبر 2026";
+      if (matchNumber <= 12) return "الثلاثاء 22 ديسمبر 2026";
+      return "الأربعاء 23 ديسمبر 2026";
     }
 
     function createEmptyBracket() {
-      return Array.from({ length: 8 }, (_, idx) => ({
+      return Array.from({ length: 16 }, (_, idx) => ({
         matchNumber: idx + 1,
-        dateLabel: getRound16Schedule(idx + 1),
+        dateLabel: getRound32Schedule(idx + 1),
         p1: null,
         p2: null
       }));
@@ -793,31 +898,33 @@
         }
       }
 
-      const uniqueWinners = [...new Set(winners)].filter(Boolean);
-      const top4Losers = [...losersStats.values()]
+      const uniqueWinners = [...new Set(winners)].filter(Boolean).slice(0, 22);
+      const top6Losers = [...losersStats.values()]
         .filter(x => !uniqueWinners.includes(x.name))
         .sort((a, b) => (b.setsWon - a.setsWon) || (b.pointDiff - a.pointDiff) || (b.pointsFor - a.pointsFor))
-        .slice(0, 4)
+        .slice(0, 6)
         .map(x => x.name);
 
-      return { uniqueWinners, top4Losers };
+      return { uniqueWinners, top6Losers };
     }
 
     function rebuildPool() {
-      const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawMatchesData);
+      const { uniqueWinners, top6Losers } = extractPlayersFromMatches(rawMatchesData);
+      const validManual = manualPlayers
+        .filter(name => !uniqueWinners.includes(name) && !top6Losers.includes(name))
+        .slice(0, 6);
+
+      winnersCountEl.textContent = `${uniqueWinners.length} / 22`;
+      losersCountEl.textContent = `${top6Losers.length} / 6`;
+      manualCountEl.textContent = `${validManual.length} / 6`;
+
       const combined = [];
+      for (const name of uniqueWinners) combined.push({ name, type: "winner" });
+      for (const name of top6Losers) combined.push({ name, type: "loser" });
+      for (const name of validManual) combined.push({ name, type: "manual" });
 
-      for (const name of uniqueWinners) {
-        if (!combined.some(x => x.name === name)) combined.push({ name, type: "winner" });
-      }
-      for (const name of top4Losers) {
-        if (!combined.some(x => x.name === name)) combined.push({ name, type: "loser" });
-      }
-      for (const name of manualPlayers) {
-        if (!combined.some(x => x.name === name)) combined.push({ name, type: "manual" });
-      }
-
-      pool = combined.slice(0, 16);
+      pool = combined.slice(0, 32);
+      totalPoolStatEl.textContent = `${pool.length} / 32`;
       renderAll();
     }
 
@@ -833,8 +940,8 @@
     function getAvailableSlots() {
       const slots = [];
       for (const m of bracket) {
-        if (!m.p1) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", label: `المباراة (${m.matchNumber}) — الطرف الأول` });
-        if (!m.p2) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", label: `المباراة (${m.matchNumber}) — الطرف الثاني` });
+        if (!m.p1) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", label: `مباراة (${m.matchNumber}) — الطرف الأول` });
+        if (!m.p2) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", label: `مباراة (${m.matchNumber}) — الطرف الثاني` });
       }
       return slots;
     }
@@ -844,11 +951,11 @@
       const unplacedCount = pool.filter(p => !placed.has(p.name)).length;
       syncBallsVisual(unplacedCount);
 
-      poolCountEl.textContent = `${pool.length} / 16`;
+      poolCountEl.textContent = `${pool.length} / 32`;
       playerPoolEl.innerHTML = "";
 
       if (pool.length === 0) {
-        playerPoolEl.innerHTML = `<div class="sub">بانتظار حسم المباريات في الموقع الرئيسي أو إضافة أسماء من الأسفل.</div>`;
+        playerPoolEl.innerHTML = `<div class="sub">سيتم سحب فائزي الدور الثاني وأفضل 6 خاسرين تلقائياً من Firebase، ويمكنك إضافة لاعبين يدوياً لإكمال 32 لاعباً.</div>`;
         return;
       }
 
@@ -874,17 +981,17 @@
 
     function renderBracket() {
       const placedCount = getPlacedNamesSet().size;
-      drawnCountEl.textContent = `${placedCount} / 16 مسكّن`;
+      drawnCountEl.textContent = `${placedCount} / 32 مسكّن`;
       matchesGridEl.innerHTML = "";
 
       for (const m of bracket) {
-        const dateStr = getRound16Schedule(m.matchNumber);
+        const dateStr = getRound32Schedule(m.matchNumber);
         const card = document.createElement("div");
         card.className = `match-card ${lastUpdatedMatch === m.matchNumber ? "highlight" : ""}`;
         card.innerHTML = `
           <div class="match-title">
-            <span>المباراة رقم (${m.matchNumber})</span>
-            <span style="font-size:0.78rem;color:var(--muted);">دور الـ 16</span>
+            <span>مباراة رقم (${m.matchNumber})</span>
+            <span style="font-size:0.76rem;color:var(--muted);">دور الـ 32</span>
           </div>
           <div class="match-date-badge">📅 ${dateStr}</div>
           <div class="slot ${m.p1 ? "filled" : ""}">
@@ -900,65 +1007,94 @@
       }
     }
 
-    function formatR16Summary(matchNum) {
-      const m = bracket[matchNum - 1];
-      if (!m) return `فائز مباراة (${matchNum})`;
-      if (m.p1 && m.p2) return `فائز (${m.p1} × ${m.p2})`;
-      if (m.p1 || m.p2) return `فائز (${m.p1 || "؟"} × ${m.p2 || "؟"})`;
-      return `فائز مباراة (${matchNum}) من دور الـ 16`;
-    }
-
     function renderKnockoutTree() {
-      const qfPairs = [
-        { num: 1, a: 1, b: 8 },
-        { num: 2, a: 2, b: 7 },
-        { num: 3, a: 3, b: 6 },
-        { num: 4, a: 4, b: 5 }
+      const r16Sun = [
+        { num: 1, a: 1, b: 9 },
+        { num: 2, a: 2, b: 6 },
+        { num: 3, a: 3, b: 15 },
+        { num: 4, a: 4, b: 11 }
+      ];
+      const r16Mon = [
+        { num: 5, a: 5, b: 14 },
+        { num: 6, a: 7, b: 13 },
+        { num: 7, a: 8, b: 12 },
+        { num: 8, a: 10, b: 16 }
       ];
 
-      const qfHtml = qfPairs.map(q => `
+      const r16Html = [
+        ...r16Sun.map(m => ({ ...m, day: "الأحد 27 ديسمبر 2026" })),
+        ...r16Mon.map(m => ({ ...m, day: "الاثنين 28 ديسمبر 2026" }))
+      ].map(m => `
         <div class="ko-match">
-          <div class="ko-match-num">مباراة رقم (${q.num}) — دور الثمانية (ربع النهائي)</div>
-          <div class="ko-team"><span>${formatR16Summary(q.a)}</span><small>مباراة ${q.a}</small></div>
-          <div class="ko-team"><span>${formatR16Summary(q.b)}</span><small>مباراة ${q.b}</small></div>
+          <div class="ko-match-num">
+            <span>مباراة ${m.num} دور 16</span>
+            <span class="ko-match-subdate">📅 ${m.day}</span>
+          </div>
+          <div class="ko-team"><span>فائز ${m.a} دور 32</span><small>مـ ${m.a}</small></div>
+          <div class="ko-team"><span>فائز ${m.b} دور 32</span><small>مـ ${m.b}</small></div>
+        </div>
+      `).join("");
+
+      const qfList = [
+        { num: 1, a: 1, b: 4 },
+        { num: 2, a: 2, b: 3 },
+        { num: 3, a: 5, b: 8 },
+        { num: 4, a: 6, b: 7 }
+      ];
+      const qfHtml = qfList.map(q => `
+        <div class="ko-match">
+          <div class="ko-match-num">
+            <span>مباراة ${q.num} دور الثمانية</span>
+            <span class="ko-match-subdate">📅 الثلاثاء 29 ديسمبر 2026</span>
+          </div>
+          <div class="ko-team"><span>فائز ${q.a} دور 16</span><small>د16ـ${q.a}</small></div>
+          <div class="ko-team"><span>فائز ${q.b} دور 16</span><small>د16ـ${q.b}</small></div>
         </div>
       `).join("");
 
       knockoutContainerEl.innerHTML = `
         <div class="stage-col">
           <div class="stage-header">
-            <h3>دور الثمانية (ربع النهائي — 4 مباريات)</h3>
-            <div class="stage-date">📅 الثلاثاء 22 ديسمبر 2026</div>
+            <h3>1) دور الستة عشر (8 مباريات)</h3>
+            <div class="stage-date">الأحد 27 ديس (1–4) • الاثنين 28 ديس (5–8)</div>
+          </div>
+          ${r16Html}
+        </div>
+
+        <div class="stage-col">
+          <div class="stage-header">
+            <h3>2) دور الثمانية (4 مباريات)</h3>
+            <div class="stage-date">📅 الثلاثاء 29 ديسمبر 2026</div>
           </div>
           ${qfHtml}
         </div>
 
         <div class="stage-col">
           <div class="stage-header">
-            <h3>دور الأربعة (نصف النهائي - مباراتان)</h3>
-            <div class="stage-date">📅 الثلاثاء 22 ديسمبر 2026</div>
+            <h3>3) دور الأربعة / نصف النهائي</h3>
+            <div class="stage-date">📅 الأحد 3 يناير 2027 (مباراتان)</div>
           </div>
           <div class="ko-match">
-            <div class="ko-match-num">مباراة نصف النهائي رقم (1)</div>
-            <div class="ko-team"><span>الفائز من مباراة (1) في دور الأربعة</span><small>1 × 8</small></div>
-            <div class="ko-team"><span>الفائز من مباراة (3) في دور الأربعة</span><small>3 × 6</small></div>
+            <div class="ko-match-num"><span>مباراة 1 نصف النهائي</span><span class="ko-match-subdate">3 يناير 2027</span></div>
+            <div class="ko-team"><span>فائز 1 دور الثمانية</span><small>د8ـ1</small></div>
+            <div class="ko-team"><span>فائز 3 دور الثمانية</span><small>د8ـ3</small></div>
           </div>
           <div class="ko-match">
-            <div class="ko-match-num">مباراة نصف النهائي رقم (2)</div>
-            <div class="ko-team"><span>الفائز من مباراة (2) في دور الأربعة</span><small>2 × 7</small></div>
-            <div class="ko-team"><span>الفائز من مباراة (4) في دور الأربعة</span><small>4 × 5</small></div>
+            <div class="ko-match-num"><span>مباراة 2 نصف النهائي</span><span class="ko-match-subdate">3 يناير 2027</span></div>
+            <div class="ko-team"><span>فائز 2 دور الثمانية</span><small>د8ـ2</small></div>
+            <div class="ko-team"><span>فائز 4 دور الثمانية</span><small>د8ـ4</small></div>
           </div>
         </div>
 
         <div class="stage-col">
           <div class="stage-header">
-            <h3>المباراة النهائية 🏆</h3>
-            <div class="stage-date">📅 الأربعاء 23 ديسمبر 2026</div>
+            <h3>4) المباراة النهائية 🏆</h3>
+            <div class="stage-date">📅 الثلاثاء 5 يناير 2027</div>
           </div>
           <div class="ko-match final-box">
-            <div class="ko-match-num">نهائي بطولة تنس الطاولة</div>
-            <div class="ko-team"><span>الفائز من نصف النهائي (1)</span><small>الطرف الأول</small></div>
-            <div class="ko-team"><span>الفائز من نصف النهائي (2)</span><small>الطرف الثاني</small></div>
+            <div class="ko-match-num"><span>نهائي البطولة</span><span class="ko-match-subdate">5 يناير 2027</span></div>
+            <div class="ko-team"><span>فائز 1 نصف النهائي</span><small>الطرف 1</small></div>
+            <div class="ko-team"><span>فائز 2 نصف النهائي</span><small>الطرف 2</small></div>
           </div>
         </div>
       `;
@@ -995,7 +1131,7 @@
     function spinBowlAnimation(durationMs, statusLabel, onTick, onFinish) {
       isSpinning = true;
       hideBallPop();
-      bowlTurbulence = 3.6;
+      bowlTurbulence = 3.5;
       bowlStatusText.textContent = statusLabel;
       updateButtons();
 
@@ -1006,8 +1142,8 @@
           onTick();
           requestAnimationFrame(frame);
         } else {
-          bowlTurbulence = 0.35;
-          bowlStatusText.textContent = "تم سحب الكرة!";
+          bowlTurbulence = 0.3;
+          bowlStatusText.textContent = "تم اختيار الكرة!";
           onFinish();
           isSpinning = false;
           updateButtons();
@@ -1022,7 +1158,7 @@
       if (candidates.length === 0) return;
 
       spinBowlAnimation(
-        1300,
+        1250,
         "جاري تدوير الكرات لاختيار اللاعب...",
         () => {
           const rand = candidates[Math.floor(Math.random() * candidates.length)];
@@ -1032,8 +1168,8 @@
           const chosen = candidates[Math.floor(Math.random() * candidates.length)];
           pendingPlayer = chosen.name;
           currentPlayerEl.textContent = chosen.name;
-          currentSlotEl.textContent = "اضغط سحب رقم المباراة والطرف";
-          showBallPop("اللاعب المسحوب", chosen.name, false);
+          currentSlotEl.textContent = "اسحب رقم المباراة والطرف الآن";
+          showBallPop("اللاعب المختار", chosen.name, false);
           if (callback) callback(chosen.name);
         }
       );
@@ -1044,8 +1180,8 @@
       if (!pendingPlayer || slots.length === 0) return;
 
       spinBowlAnimation(
-        1300,
-        "جاري تدوير الكرات لتحديد المباراة والطرف...",
+        1250,
+        "جاري تدوير الكرات لتحديد رقم المباراة والطرف...",
         () => {
           const randSlot = slots[Math.floor(Math.random() * slots.length)];
           currentSlotEl.textContent = randSlot.label;
@@ -1072,15 +1208,15 @@
         const remainingPlayers = pool.filter(p => !placed.has(p.name));
         const remainingSlots = getAvailableSlots();
         if (remainingPlayers.length === 0 || remainingSlots.length === 0) {
-          showToast("اكتملت القرعة لجميع اللاعبين المتاحين!");
+          showToast("اكتملت قرعة دور الـ 32 بنجاح!");
           return;
         }
         drawRandomPlayer(() => {
           setTimeout(() => {
             drawRandomSlot(() => {
-              setTimeout(runPair, 900);
+              setTimeout(runPair, 850);
             });
-          }, 800);
+          }, 750);
         });
       };
       runPair();
@@ -1096,7 +1232,7 @@
       currentPlayerEl.textContent = "—";
       currentSlotEl.textContent = "—";
       renderAll();
-      showToast("تم تصفير جدول القرعة محلياً");
+      showToast("تم تصفير القرعة محلياً");
     });
 
     clearSavedDrawBtn.addEventListener("click", async () => {
@@ -1111,17 +1247,17 @@
         currentPlayerEl.textContent = "—";
         currentSlotEl.textContent = "—";
         rebuildPool();
-        showToast("تم مسح القرعة التجريبية من Firebase بالكامل");
+        showToast("تم مسح القرعة المحفوظة من Firebase");
       } catch (err) {
-        showToast("تعذر المسح من السحابة: " + err.message);
+        showToast("تعذر المسح: " + err.message);
       }
     });
 
     addManualBtn.addEventListener("click", () => {
       const val = manualInput.value.trim();
       if (!val) return;
-      if (pool.length >= 16 && !pool.some(x => x.name === val)) {
-        showToast("الحد الأقصى لقائمة القرعة 16 لاعباً");
+      if (pool.length >= 32 && !pool.some(x => x.name === val)) {
+        showToast("اكتمل الحد الأقصى لقائمة القرعة (32 لاعباً)");
         return;
       }
       if (!manualPlayers.includes(val)) {
@@ -1143,43 +1279,55 @@
           pool,
           matches: bracket
         });
-        showToast("تم حفظ قرعة دور الـ 16 والأدوار النهائية في Firebase");
+        showToast("تم حفظ قرعة دور الـ 32 في Firebase بنجاح");
       } catch (err) {
-        showToast("تعذر الحفظ في Firebase: " + err.message);
+        showToast("تعذر الحفظ: " + err.message);
       }
     });
 
     copyWhatsappBtn.addEventListener("click", async () => {
       const lines = [
-        "🏓 *قرعة دور الـ 16 والأدوار النهائية — بطولة تنس الطاولة*",
+        "🏓 *جدول قرعة دور الـ 32 والأدوار الإقصائية — بطولة تنس الطاولة*",
         "",
-        "📅 *مباريات دور الـ 16 (الأحد 20 ديسمبر 2026):*"
+        "📅 *دور الـ 32 — الأحد 20 ديسمبر 2026 (1–4):*"
       ];
       for (let i = 0; i < 4; i++) {
-        const m = bracket[i];
-        lines.push(`• المباراة (${m.matchNumber}): ${m.p1 || "—"} 🆚 ${m.p2 || "—"}`);
+        lines.push(`• مباراة (${bracket[i].matchNumber}): ${bracket[i].p1 || "—"} 🆚 ${bracket[i].p2 || "—"}`);
       }
-      lines.push("", "📅 *مباريات دور الـ 16 (الاثنين 21 ديسمبر 2026):*");
+      lines.push("", "📅 *دور الـ 32 — الاثنين 21 ديسمبر 2026 (5–8):*");
       for (let i = 4; i < 8; i++) {
-        const m = bracket[i];
-        lines.push(`• المباراة (${m.matchNumber}): ${m.p1 || "—"} 🆚 ${m.p2 || "—"}`);
+        lines.push(`• مباراة (${bracket[i].matchNumber}): ${bracket[i].p1 || "—"} 🆚 ${bracket[i].p2 || "—"}`);
+      }
+      lines.push("", "📅 *دور الـ 32 — الثلاثاء 22 ديسمبر 2026 (9–12):*");
+      for (let i = 8; i < 12; i++) {
+        lines.push(`• مباراة (${bracket[i].matchNumber}): ${bracket[i].p1 || "—"} 🆚 ${bracket[i].p2 || "—"}`);
+      }
+      lines.push("", "📅 *دور الـ 32 — الأربعاء 23 ديسمبر 2026 (13–16):*");
+      for (let i = 12; i < 16; i++) {
+        lines.push(`• مباراة (${bracket[i].matchNumber}): ${bracket[i].p1 || "—"} 🆚 ${bracket[i].p2 || "—"}`);
       }
       lines.push(
         "",
-        "📅 *دور الأربعة ونصف النهائي (الثلاثاء 22 ديسمبر 2026):*",
-        "• ربع النهائي (1): فائز (1) 🆚 فائز (8)",
-        "• ربع النهائي (2): فائز (2) 🆚 فائز (7)",
-        "• ربع النهائي (3): فائز (3) 🆚 فائز (6)",
-        "• ربع النهائي (4): فائز (4) 🆚 فائز (5)",
-        "• نصف النهائي (1): فائز ربع (1) 🆚 فائز ربع (3)",
-        "• نصف النهائي (2): فائز ربع (2) 🆚 فائز ربع (4)",
+        "⚡ *دور الـ 16 (تأهل تلقائي بدون قرعة):*",
+        "• الأحد 27 ديسمبر 2026: (1) فائز 1 دور 32 × فائز 9 دور 32 | (2) فائز 2 دور 32 × فائز 6 دور 32 | (3) فائز 3 دور 32 × فائز 15 دور 32 | (4) فائز 4 دور 32 × فائز 11 دور 32",
+        "• الاثنين 28 ديسمبر 2026: (5) فائز 5 دور 32 × فائز 14 دور 32 | (6) فائز 7 دور 32 × فائز 13 دور 32 | (7) فائز 8 دور 32 × فائز 12 دور 32 | (8) فائز 10 دور 32 × فائز 16 دور 32",
         "",
-        "🏆 *المباراة النهائية (الأربعاء 23 ديسمبر 2026):*",
-        "• فائز نصف النهائي (1) 🆚 فائز نصف النهائي (2)"
+        "⚡ *دور الثمانية — الثلاثاء 29 ديسمبر 2026 (تأهل تلقائي):*",
+        "• (1) فائز 1 دور 16 × فائز 4 دور 16",
+        "• (2) فائز 2 دور 16 × فائز 3 دور 16",
+        "• (3) فائز 5 دور 16 × فائز 8 دور 16",
+        "• (4) فائز 6 دور 16 × فائز 7 دور 16",
+        "",
+        "⚡ *دور الأربعة / نصف النهائي — الأحد 3 يناير 2027 (تأهل تلقائي):*",
+        "• (1) فائز 1 دور الثمانية × فائز 3 دور الثمانية",
+        "• (2) فائز 2 دور الثمانية × فائز 4 دور الثمانية",
+        "",
+        "🏆 *المباراة النهائية — الثلاثاء 5 يناير 2027:*",
+        "• فائز 1 نصف النهائي 🆚 فائز 2 نصف النهائي"
       );
       try {
         await navigator.clipboard.writeText(lines.join("\n"));
-        showToast("تم نسخ جدول القرعة والمواعيد كاملة للواتساب");
+        showToast("تم نسخ الجداول والمواعيد كاملة للواتساب");
       } catch {
         showToast("تعذر النسخ التلقائي");
       }
@@ -1187,7 +1335,7 @@
 
     reloadFirebaseBtn.addEventListener("click", () => {
       rebuildPool();
-      showToast("تم تحديث قائمة اللاعبين");
+      showToast("تم تحديث قائمة المشاركين");
     });
 
     onValue(matchesRef, (snap) => {
@@ -1203,10 +1351,10 @@
 
     onValue(drawRef, (snap) => {
       const saved = snap.val();
-      if (saved && Array.isArray(saved.matches) && saved.matches.length === 8) {
+      if (saved && Array.isArray(saved.matches) && saved.matches.length === 16) {
         bracket = saved.matches.map((m, idx) => ({
           matchNumber: m.matchNumber || idx + 1,
-          dateLabel: getRound16Schedule(idx + 1),
+          dateLabel: getRound32Schedule(idx + 1),
           p1: m.p1 || null,
           p2: m.p2 || null
         }));
