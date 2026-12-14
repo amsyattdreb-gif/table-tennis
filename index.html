@@ -2,1296 +2,477 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>جدول مباريات بطولة تنس الطاولة للمعلمين</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطولة تنس الطاولة للمعلمين</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #f59e0b;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --win-bg: #dcfce7;
-      --win-text: #166534;
-      --danger: #dc2626;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
       color: var(--text);
-      line-height: 1.5;
+      min-height: 100vh;
+      padding: 18px;
     }
-
-    .app-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 16px 14px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-text p {
-      margin: 0;
-      font-size: 11.5px;
-      opacity: 0.9;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: 0.2s;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.97);
-    }
-
-    .icon-btn.admin-active {
-      background: var(--accent);
-      color: #1e293b;
-      border-color: var(--accent);
-    }
-
-    .status-bar {
-      max-width: 720px;
-      margin: 10px auto 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
-      background: rgba(0, 0, 0, 0.16);
-      padding: 5px 10px;
-      border-radius: 8px;
-    }
-
-    .sync-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-    }
-
-    .dot.local {
-      background: #fbbf24;
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 12px 10px 80px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .stat-card {
-      background: var(--surface);
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-num {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 13px;
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-    }
-
-    .search-box:focus {
-      border-color: var(--primary);
-    }
-
-    .filter-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 9px;
-      padding: 7px 4px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .admin-panel-bar {
-      display: none;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .admin-panel-bar.visible {
-      display: flex;
-    }
-
-    .admin-panel-bar span {
-      font-size: 12px;
-      font-weight: 700;
-      color: #92400e;
-    }
-
-    .admin-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-sm {
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-sm.secondary {
-      background: #475569;
-    }
-
-    .btn-sm.whatsapp {
-      background: #16a34a;
-    }
-
-    /* بطاقة المباراة الثابتة والمقروءة بالكامل دون تمرير أفقي */
-    .match-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .match-top {
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11.5px;
-    }
-
-    .match-id-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .match-num {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-    }
-
-    .round-badge {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-    }
-
-    .match-datetime {
-      color: var(--muted);
-      font-weight: 700;
-      text-align: left;
-      font-size: 11px;
-    }
-
-    /* شبكة البيانات الثابتة: طرفي اللقاء تحت بعض والأشواط تحت بعض */
-    .match-body {
-      padding: 10px;
-    }
-
-    .scoreboard-header {
-      display: grid;
-      grid-template-columns: 1fr 44px 44px 44px;
-      align-items: center;
-      gap: 4px;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
-      border-bottom: 1px dashed var(--border);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .scoreboard-header.two-sets {
-      grid-template-columns: 1fr 48px 48px;
-    }
-
-    .scoreboard-header div:first-child {
-      text-align: right;
-    }
-
-    .player-row {
-      display: grid;
-      grid-template-columns: 1fr 44px 44px 44px;
-      align-items: center;
-      gap: 4px;
-      padding: 7px 6px;
-      border-radius: 9px;
-      margin-bottom: 4px;
-      background: #f8fafc;
-      border: 1px solid transparent;
-    }
-
-    .player-row.two-sets {
-      grid-template-columns: 1fr 48px 48px;
-    }
-
-    .player-row.winner-row {
-      background: var(--win-bg);
-      border-color: #86efac;
-    }
-
-    .player-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      word-break: break-word;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .winner-crown {
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-
-    .set-cell {
-      height: 30px;
-      border-radius: 7px;
-      background: #fff;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .set-cell.set-won {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .match-footer {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-    }
-
-    .winner-box {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 700;
-    }
-
-    .winner-label {
-      color: var(--muted);
-    }
-
-    .winner-value {
-      color: var(--win-text);
-      background: var(--win-bg);
-      padding: 2px 9px;
-      border-radius: 7px;
-    }
-
-    .winner-value.pending {
-      color: var(--muted);
-      background: #f1f5f9;
-    }
-
-    .edit-match-btn {
-      border: 1px solid var(--primary);
-      background: #fff;
-      color: var(--primary);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* النوافذ المنبثقة */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
-      overflow-y: auto;
       border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-
-    .modal-header {
+    h1 { margin: 0 0 4px; font-size: 1.45rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .top-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
     }
-
-    .modal-header h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary-dark);
+    .badge {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
     }
-
-    .close-btn {
-      background: #f1f5f9;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+    button, input, select {
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    button {
+      padding: 9px 14px;
+      font-weight: 700;
       cursor: pointer;
     }
+    .btn-admin { background: var(--card-2); color: var(--text); }
+    .btn-save { background: var(--accent-2); color: #052e16; border: none; }
+    .btn-logout { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
-    .form-group {
-      margin-bottom: 10px;
+    /* بطاقة رابط قرعة دور الـ 16 */
+    .draw-portal-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(34, 197, 94, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 15px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      color: var(--text);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .draw-portal-card:not(.disabled):hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .draw-portal-card.disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+      background: rgba(30, 41, 59, 0.75);
+      border-color: rgba(148, 163, 184, 0.22);
+      filter: grayscale(0.35);
+    }
+    .draw-portal-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      flex-shrink: 0;
+    }
+    .draw-portal-content { flex: 1; min-width: 0; }
+    .draw-portal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .draw-status-tag {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .draw-portal-card:not(.disabled) .draw-status-tag {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .draw-portal-meta {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .draw-portal-arrow {
+      font-size: 1.3rem;
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 4px;
+    /* شريط المشرف */
+    .admin-bar {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .admin-bar.active { display: flex; }
+
+    /* جدول المباريات */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+    th {
+      background: #131c31;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .winner-cell {
+      color: #4ade80;
+      font-weight: 800;
+    }
+    .score-input {
+      width: 46px;
+      padding: 5px;
+      text-align: center;
+      background: #0f172a;
       color: var(--text);
     }
-
-    .form-control {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 13px;
-      background: #fff;
+    .name-input {
+      width: 135px;
+      padding: 6px 8px;
+      background: #0f172a;
+      color: var(--text);
     }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .date-input {
+      width: 105px;
+      padding: 6px 6px;
+      background: #0f172a;
+      color: var(--text);
     }
-
-    .sets-edit-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px;
-      margin-top: 8px;
-    }
-
-    .sets-edit-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .set-input-grid {
-      display: grid;
-      grid-template-columns: 75px 1fr 1fr;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .set-input-grid input {
-      width: 100%;
-      padding: 7px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-align: center;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .btn-primary {
-      flex: 1;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-cancel {
-      background: #e2e8f0;
-      color: #334155;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .hint-text {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 30px 15px;
-      background: #fff;
-      border-radius: 14px;
-      color: var(--muted);
-      font-size: 13px;
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 99;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 id="tournamentTitle">بطولة تنس الطاولة للمعلمين</h1>
+        <div class="sub">الجدول والنتائج المحدثة مباشرة</div>
+      </div>
+      <div class="top-controls">
+        <span id="connBadge" class="badge">جاري الاتصال...</span>
+        <button id="loginBtn" class="btn-admin">🔐 دخول المشرف</button>
+      </div>
+    </header>
 
-  <header class="app-header">
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-icon">🏓</div>
-        <div class="brand-text">
-          <h1 id="tournamentTitleDisplay">بطولة تنس الطاولة للمعلمين</h1>
-          <p>جدول المباريات الرسمي (22 مباراة)</p>
+    <!-- رابط قرعة دور الـ 16 (مفعل للمشرف فقط) -->
+    <a id="drawPortalLink" href="draw.html" class="draw-portal-card disabled" aria-disabled="true">
+      <div class="draw-portal-icon" id="drawPortalIcon">🔒</div>
+      <div class="draw-portal-content">
+        <div class="draw-portal-title">
+          <span>قرعة دور الستة عشر (16)</span>
+          <span class="draw-status-tag" id="drawStatusTag">مفعّل للمشرف فقط</span>
+        </div>
+        <div class="draw-portal-meta">
+          يوم القرعة الأربعاء بتاريخ 16 ديسمبر 2026 الحصة الرابعة الساعة 10.30 ص
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" class="icon-btn" id="adminToggleBtn" onclick="handleAdminButton()">
-          🔒 المشرف
-        </button>
+      <div class="draw-portal-arrow" id="drawPortalArrow">🔒</div>
+    </a>
+
+    <!-- شريط تحكم المشرف -->
+    <div id="adminBar" class="admin-bar">
+      <div><strong>وضع المشرف مفعّل:</strong> يمكنك تعديل النتائج أو فتح صفحة قرعة دور الـ 16 أعلاه.</div>
+      <div class="top-controls">
+        <button id="saveBtn" class="btn-save">💾 حفظ التعديلات</button>
+        <button id="logoutBtn" class="btn-logout">خروج المشرف</button>
       </div>
     </div>
-    <div class="status-bar">
-      <div class="sync-badge">
-        <span class="dot local" id="syncDot"></span>
-        <span id="syncStatusText">وضع المشاهدة • حفظ محلي</span>
-      </div>
-      <div id="modeBadgeText">للقراءة فقط</div>
-    </div>
-  </header>
 
-  <main class="container">
-    <!-- الإحصائيات السريعة -->
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-num" id="totalMatchesStat">22</div>
-        <div class="stat-label">إجمالي المباريات</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="completedMatchesStat">0</div>
-        <div class="stat-label">مباريات منتهية</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="remainingMatchesStat">22</div>
-        <div class="stat-label">مباريات متبقية</div>
-      </div>
-    </section>
-
-    <!-- شريط أدوات المشرف (يظهر فقط عند تسجيل الدخول كمشرف) -->
-    <section class="admin-panel-bar" id="adminPanelBar">
-      <span>🛠️ وضع التحكم مفعّل</span>
-      <div class="admin-btns">
-        <button type="button" class="btn-sm" onclick="openSettingsModal()">⚙️ الإعدادات و Firebase</button>
-        <button type="button" class="btn-sm whatsapp" onclick="shareSummaryWhatsApp()">📲 ملخص واتساب</button>
-        <button type="button" class="btn-sm secondary" onclick="logoutAdmin()">قفل التعديل</button>
-      </div>
-    </section>
-
-    <!-- البحث والتصفية -->
-    <section class="toolbar">
-      <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث باسم المعلم، اليوم، أو رقم المباراة..." oninput="renderMatches()" />
-      <div class="filter-tabs">
-        <button type="button" class="tab-btn active" data-filter="all" onclick="setFilter('all', this)">الكل (22)</button>
-        <button type="button" class="tab-btn" data-filter="completed" onclick="setFilter('completed', this)">المنتهية</button>
-        <button type="button" class="tab-btn" data-filter="upcoming" onclick="setFilter('upcoming', this)">القادمة</button>
-      </div>
-    </section>
-
-    <!-- قائمة المباريات -->
-    <section id="matchesList"></section>
-  </main>
-
-  <!-- نافذة دخول المشرف -->
-  <div class="modal-backdrop" id="pinModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>🔐 دخول المشرف للتحكم بالجدول</h3>
-        <button type="button" class="close-btn" onclick="closeModal('pinModal')">✕</button>
-      </div>
-      <div class="form-group">
-        <label for="pinInput">أدخل رمز المشرف السري:</label>
-        <input type="password" id="pinInput" class="form-control" inputmode="numeric" placeholder="الرمز الافتراضي: 1234" />
-        <div class="hint-text">الرمز الافتراضي هو 1234 ويمكنك تغييره من الإعدادات بعد الدخول.</div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" onclick="verifyPin()">دخول</button>
-        <button type="button" class="btn-cancel" onclick="closeModal('pinModal')">إلغاء</button>
-      </div>
+    <!-- جدول المباريات -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>الدور</th>
+            <th>اليوم</th>
+            <th>التاريخ</th>
+            <th>اللاعب الأول</th>
+            <th>الشوط 1</th>
+            <th>الشوط 2</th>
+            <th>الشوط 3</th>
+            <th>اللاعب الثاني</th>
+            <th>الفائز</th>
+          </tr>
+        </thead>
+        <tbody id="matchesBody"></tbody>
+      </table>
     </div>
   </div>
 
-  <!-- نافذة تعديل المباراة -->
-  <div class="modal-backdrop" id="editMatchModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="editModalTitle">تعديل بيانات المباراة</h3>
-        <button type="button" class="close-btn" onclick="closeModal('editMatchModal')">✕</button>
-      </div>
-      <input type="hidden" id="editMatchIndex" />
+  <div id="toast" class="toast"></div>
 
-      <div class="form-group">
-        <label for="editRound">اسم الجولة / الدور:</label>
-        <input type="text" id="editRound" class="form-control" value="الدور الثاني" />
-      </div>
-
-      <div class="form-row-2">
-        <div class="form-group">
-          <label for="editDay">اليوم:</label>
-          <select id="editDay" class="form-control">
-            <option value="الأحد">الأحد</option>
-            <option value="الإثنين">الإثنين</option>
-            <option value="الثلاثاء">الثلاثاء</option>
-            <option value="الأربعاء">الأربعاء</option>
-            <option value="الخميس">الخميس</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="editDate">التاريخ:</label>
-          <input type="text" id="editDate" class="form-control" placeholder="مثال: 1448/07/05 هـ" />
-        </div>
-      </div>
-
-      <div class="form-row-2">
-        <div class="form-group">
-          <label for="editPlayer1">اللاعب الأول:</label>
-          <input type="text" id="editPlayer1" class="form-control" placeholder="اسم المعلم الأول" />
-        </div>
-        <div class="form-group">
-          <label for="editPlayer2">اللاعب الثاني:</label>
-          <input type="text" id="editPlayer2" class="form-control" placeholder="اسم المعلم الثاني" />
-        </div>
-      </div>
-
-      <div class="sets-edit-box">
-        <div class="sets-edit-title">نتائج الأشواط (من 3 أشواط - يختفي الثالث عند الحسم 2-0)</div>
-        <div class="set-input-grid">
-          <span>الشوط</span>
-          <span style="text-align:center;">اللاعب 1</span>
-          <span style="text-align:center;">اللاعب 2</span>
-        </div>
-        <div class="set-input-grid">
-          <span>الشوط 1</span>
-          <input type="number" id="s1p1" min="0" max="99" placeholder="-" oninput="updateThirdSetVisibility()" />
-          <input type="number" id="s1p2" min="0" max="99" placeholder="-" oninput="updateThirdSetVisibility()" />
-        </div>
-        <div class="set-input-grid">
-          <span>الشوط 2</span>
-          <input type="number" id="s2p1" min="0" max="99" placeholder="-" oninput="updateThirdSetVisibility()" />
-          <input type="number" id="s2p2" min="0" max="99" placeholder="-" oninput="updateThirdSetVisibility()" />
-        </div>
-        <div class="set-input-grid" id="thirdSetEditRow">
-          <span>الشوط 3</span>
-          <input type="number" id="s3p1" min="0" max="99" placeholder="-" />
-          <input type="number" id="s3p2" min="0" max="99" placeholder="-" />
-        </div>
-        <div class="hint-text" id="autoWinnerPreview">الفائز: لم يُحسم بعد</div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" onclick="saveMatchChanges()">حفظ التعديلات</button>
-        <button type="button" class="btn-cancel" onclick="closeModal('editMatchModal')">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- نافذة الإعدادات وربط Firebase -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>⚙️ إعدادات البطولة والمزامنة الفورية</h3>
-        <button type="button" class="close-btn" onclick="closeModal('settingsModal')">✕</button>
-      </div>
-
-      <div class="form-group">
-        <label for="settingTitle">عنوان البطولة:</label>
-        <input type="text" id="settingTitle" class="form-control" />
-      </div>
-
-      <div class="form-group">
-        <label for="settingPin">رمز المشرف الجديد (اتركه كما هو إن لم ترغب بتغييره):</label>
-        <input type="text" id="settingPin" class="form-control" inputmode="numeric" />
-      </div>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
-      <div class="sets-edit-title">ربط Firebase Realtime Database (لتحديث النتائج للجميع فوراً)</div>
-
-      <div class="form-group">
-        <label for="fbDatabaseURL">Database URL:</label>
-        <input type="text" id="fbDatabaseURL" class="form-control" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-      </div>
-      <div class="form-group">
-        <label for="fbApiKey">API Key:</label>
-        <input type="text" id="fbApiKey" class="form-control" dir="ltr" placeholder="AIzaSy..." />
-      </div>
-      <div class="form-row-2">
-        <div class="form-group">
-          <label for="fbProjectId">Project ID:</label>
-          <input type="text" id="fbProjectId" class="form-control" dir="ltr" placeholder="your-project-id" />
-        </div>
-        <div class="form-group">
-          <label for="fbAppId">App ID:</label>
-          <input type="text" id="fbAppId" class="form-control" dir="ltr" placeholder="1:12345:web:abcde" />
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" onclick="saveAppSettings()">حفظ الإعدادات</button>
-        <button type="button" class="btn-cancel" onclick="closeModal('settingsModal')">إغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase SDK -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // يمكنك وضع بيانات Firebase هنا مباشرة لتعمل تلقائياً عند جميع المعلمين بدون إعداد يدوي
     const EMBEDDED_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDm4RwvbrgP7txqQ6htmCs_Q5aqd1L0zSQ",
-  databaseURL: "https://table-tennis-cup-fc1ce-default-rtdb.firebaseio.com",
-  projectId: "table-tennis-cup-fc1ce",
-  appId: "1:620154059802:web:91b9f0eb1244ef321fe5a3"
-};
+      apiKey: "AIzaSyDm4RwvbrgP7txqQ6htmCs_Q5aqd1L0zSQ",
+      databaseURL: "https://table-tennis-cup-fc1ce-default-rtdb.firebaseio.com",
+      projectId: "table-tennis-cup-fc1ce",
+      appId: "1:620154059802:web:91b9f0eb1244ef321fe5a3"
+    };
 
-    const STORAGE_KEY = "school_tt_tournament_v2";
-    const ADMIN_SESSION_KEY = "school_tt_admin_unlocked";
+    const app = initializeApp(EMBEDDED_FIREBASE_CONFIG);
+    const db = getDatabase(app);
+    const rootRef = ref(db, "table_tennis_tournament");
 
-    let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
-    let currentFilter = "all";
-    let dbRef = null;
+    let isAdmin = false;
+    let adminPin = "1234";
+    let matchesData = [];
 
-    function createDefaultMatches() {
-      const list = [];
-      for (let i = 1; i <= 22; i++) {
-        list.push({
-          id: i,
-          round: "الدور الثاني",
-          day: "الأحد",
-          date: "",
-          player1: `المعلم ${i * 2 - 1}`,
-          player2: `المعلم ${i * 2}`,
-          s1p1: "", s1p2: "",
-          s2p1: "", s2p2: "",
-          s3p1: "", s3p2: ""
-        });
-      }
-      return list;
-    }
+    const connBadge = document.getElementById("connBadge");
+    const loginBtn = document.getElementById("loginBtn");
+    const adminBar = document.getElementById("adminBar");
+    const saveBtn = document.getElementById("saveBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const matchesBody = document.getElementById("matchesBody");
 
-    function loadInitialState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && Array.isArray(saved.matches) && saved.matches.length === 22) {
-          return {
-            title: saved.title || "بطولة تنس الطاولة للمعلمين",
-            pin: saved.pin || "1234",
-            firebase: saved.firebase || EMBEDDED_FIREBASE_CONFIG,
-            matches: saved.matches.map((m, idx) => ({
-              ...m,
-              id: idx + 1,
-              round: m.round || "الدور الثاني"
-            }))
-          };
-        }
-      } catch (e) {}
-      return {
-        title: "بطولة تنس الطاولة للمعلمين",
-        pin: "1234",
-        firebase: EMBEDDED_FIREBASE_CONFIG,
-        matches: createDefaultMatches()
-      };
-    }
+    const drawPortalLink = document.getElementById("drawPortalLink");
+    const drawPortalIcon = document.getElementById("drawPortalIcon");
+    const drawStatusTag = document.getElementById("drawStatusTag");
+    const drawPortalArrow = document.getElementById("drawPortalArrow");
 
-    let appState = loadInitialState();
-
-    function initFirebaseIfConfigured() {
-      const cfg = (appState.firebase && appState.firebase.databaseURL)
-        ? appState.firebase
-        : EMBEDDED_FIREBASE_CONFIG;
-
-      if (!cfg || !cfg.databaseURL) {
-        updateSyncIndicator(false, "وضع المشاهدة • حفظ محلي");
-        return;
-      }
-
-      try {
-        const app = initializeApp(cfg);
-        const db = getDatabase(app);
-        dbRef = ref(db, "table_tennis_tournament");
-        updateSyncIndicator(true, "متصل بالمزامنة الفورية");
-
-        onValue(dbRef, (snapshot) => {
-          const remote = snapshot.val();
-          if (remote && Array.isArray(remote.matches) && remote.matches.length === 22) {
-            appState.title = remote.title || appState.title;
-            appState.pin = remote.pin || appState.pin;
-            appState.matches = remote.matches;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            renderAll();
-          }
-        }, () => {
-          updateSyncIndicator(false, "تعذر الاتصال بالسحابة • محلي");
-        });
-      } catch (err) {
-        updateSyncIndicator(false, "إعداد Firebase غير مكتمل");
-      }
-    }
-
-    function updateSyncIndicator(connected, text) {
-      const dot = document.getElementById("syncDot");
-      const label = document.getElementById("syncStatusText");
-      if (connected) {
-        dot.classList.remove("local");
-      } else {
-        dot.classList.add("local");
-      }
-      label.textContent = text;
-    }
-
-    async function persistState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      if (dbRef) {
-        try {
-          await set(dbRef, {
-            title: appState.title,
-            pin: appState.pin,
-            matches: appState.matches,
-            updatedAt: Date.now()
-          });
-        } catch (e) {
-          alert("تم الحفظ محلياً، لكن تعذر الحفظ في Firebase. تأكد من صلاحيات Rules في قاعدة البيانات.");
-        }
-      }
-    }
-
-    function evaluateMatch(m) {
-      let p1Sets = 0;
-      let p2Sets = 0;
-
-      const s1a = m.s1p1 !== "" ? Number(m.s1p1) : null;
-      const s1b = m.s1p2 !== "" ? Number(m.s1p2) : null;
-      if (s1a !== null && s1b !== null && s1a !== s1b) {
-        if (s1a > s1b) p1Sets++; else p2Sets++;
-      }
-
-      const s2a = m.s2p1 !== "" ? Number(m.s2p1) : null;
-      const s2b = m.s2p2 !== "" ? Number(m.s2p2) : null;
-      if (s2a !== null && s2b !== null && s2a !== s2b) {
-        if (s2a > s2b) p1Sets++; else p2Sets++;
-      }
-
-      // يختفي الشوط الثالث إذا فاز أحد اللاعبين بشوطين (2-0 أو 0-2)
-      const decidedInTwo = (p1Sets === 2 && p2Sets === 0) || (p2Sets === 2 && p1Sets === 0);
-      const showThirdSet = !decidedInTwo && (p1Sets === 1 && p2Sets === 1 || (m.s3p1 !== "" || m.s3p2 !== ""));
-
-      if (!decidedInTwo) {
-        const s3a = m.s3p1 !== "" ? Number(m.s3p1) : null;
-        const s3b = m.s3p2 !== "" ? Number(m.s3p2) : null;
-        if (s3a !== null && s3b !== null && s3a !== s3b) {
-          if (s3a > s3b) p1Sets++; else p2Sets++;
-        }
-      }
-
-      let winner = 0;
-      if (p1Sets >= 2) winner = 1;
-      else if (p2Sets >= 2) winner = 2;
-
-      return { p1Sets, p2Sets, showThirdSet, winner };
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { t.style.display = "none"; }, 2800);
     }
 
     function updateAdminUI() {
-      const btn = document.getElementById("adminToggleBtn");
-      const bar = document.getElementById("adminPanelBar");
-      const modeText = document.getElementById("modeBadgeText");
+      adminBar.classList.toggle("active", isAdmin);
+      loginBtn.style.display = isAdmin ? "none" : "inline-block";
 
       if (isAdmin) {
-        btn.classList.add("admin-active");
-        btn.textContent = "🔓 وضع المشرف";
-        bar.classList.add("visible");
-        modeText.textContent = "صلاحية التعديل مفعّلة";
+        drawPortalLink.classList.remove("disabled");
+        drawPortalLink.setAttribute("aria-disabled", "false");
+        drawPortalIcon.textContent = "🎱";
+        drawStatusTag.textContent = "مفتوح للمشرف — اضغط للدخول";
+        drawPortalArrow.textContent = "←";
       } else {
-        btn.classList.remove("admin-active");
-        btn.textContent = "🔒 المشرف";
-        bar.classList.remove("visible");
-        modeText.textContent = "للقراءة فقط";
+        drawPortalLink.classList.add("disabled");
+        drawPortalLink.setAttribute("aria-disabled", "true");
+        drawPortalIcon.textContent = "🔒";
+        drawStatusTag.textContent = "مفعّل للمشرف فقط";
+        drawPortalArrow.textContent = "🔒";
       }
+      renderTable();
     }
 
-    window.renderMatches = function () {
-      const container = document.getElementById("matchesList");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      let completedCount = 0;
-      appState.matches.forEach(m => {
-        if (evaluateMatch(m).winner !== 0) completedCount++;
-      });
-
-      document.getElementById("totalMatchesStat").textContent = appState.matches.length;
-      document.getElementById("completedMatchesStat").textContent = completedCount;
-      document.getElementById("remainingMatchesStat").textContent = appState.matches.length - completedCount;
-
-      const filtered = appState.matches.filter(m => {
-        const res = evaluateMatch(m);
-        if (currentFilter === "completed" && res.winner === 0) return false;
-        if (currentFilter === "upcoming" && res.winner !== 0) return false;
-
-        if (!query) return true;
-        const hay = `${m.id} ${m.round} ${m.day} ${m.date} ${m.player1} ${m.player2}`.toLowerCase();
-        return hay.includes(query);
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">لا توجد مباريات مطابقة لخيار البحث أو التصفية الحالي.</div>`;
-        return;
+    drawPortalLink.addEventListener("click", (e) => {
+      if (!isAdmin) {
+        e.preventDefault();
+        showToast("رابط قرعة دور الـ 16 مفعّل للمشرف فقط، يرجى تسجيل دخول المشرف أولاً.");
       }
+    });
 
-      container.innerHTML = filtered.map((m, idx) => {
-        const realIndex = appState.matches.findIndex(item => item.id === m.id);
-        const res = evaluateMatch(m);
-        const twoSetsOnly = !res.showThirdSet;
-        const gridClass = twoSetsOnly ? "two-sets" : "";
-
-        const s1p1Won = m.s1p1 !== "" && m.s1p2 !== "" && Number(m.s1p1) > Number(m.s1p2);
-        const s1p2Won = m.s1p1 !== "" && m.s1p2 !== "" && Number(m.s1p2) > Number(m.s1p1);
-        const s2p1Won = m.s2p1 !== "" && m.s2p2 !== "" && Number(m.s2p1) > Number(m.s2p2);
-        const s2p2Won = m.s2p1 !== "" && m.s2p2 !== "" && Number(m.s2p2) > Number(m.s2p1);
-        const s3p1Won = m.s3p1 !== "" && m.s3p2 !== "" && Number(m.s3p1) > Number(m.s3p2);
-        const s3p2Won = m.s3p1 !== "" && m.s3p2 !== "" && Number(m.s3p2) > Number(m.s3p1);
-
-        const winnerName = res.winner === 1 ? m.player1 : (res.winner === 2 ? m.player2 : "لم تُحسم بعد");
-
-        return `
-          <article class="match-card">
-            <div class="match-top">
-              <div class="match-id-group">
-                <span class="match-num">مباراة ${m.id}</span>
-                <span class="round-badge">${escapeHtml(m.round || "الدور الثاني")}</span>
-              </div>
-              <div class="match-datetime">
-                ${escapeHtml(m.day)}${m.date ? " • " + escapeHtml(m.date) : ""}
-              </div>
-            </div>
-
-            <div class="match-body">
-              <div class="scoreboard-header ${gridClass}">
-                <div>طرفا اللقاء</div>
-                <div>شوط 1</div>
-                <div>شوط 2</div>
-                ${twoSetsOnly ? "" : "<div>شوط 3</div>"}
-              </div>
-
-              <!-- اللاعب الأول -->
-              <div class="player-row ${gridClass} ${res.winner === 1 ? "winner-row" : ""}">
-                <div class="player-name">
-                  ${res.winner === 1 ? '<span class="winner-crown">🏆</span>' : ""}
-                  <span>${escapeHtml(m.player1)}</span>
-                </div>
-                <div class="set-cell ${s1p1Won ? "set-won" : ""}">${m.s1p1 !== "" ? m.s1p1 : "-"}</div>
-                <div class="set-cell ${s2p1Won ? "set-won" : ""}">${m.s2p1 !== "" ? m.s2p1 : "-"}</div>
-                ${twoSetsOnly ? "" : `<div class="set-cell ${s3p1Won ? "set-won" : ""}">${m.s3p1 !== "" ? m.s3p1 : "-"}</div>`}
-              </div>
-
-              <!-- اللاعب الثاني -->
-              <div class="player-row ${gridClass} ${res.winner === 2 ? "winner-row" : ""}">
-                <div class="player-name">
-                  ${res.winner === 2 ? '<span class="winner-crown">🏆</span>' : ""}
-                  <span>${escapeHtml(m.player2)}</span>
-                </div>
-                <div class="set-cell ${s1p2Won ? "set-won" : ""}">${m.s1p2 !== "" ? m.s1p2 : "-"}</div>
-                <div class="set-cell ${s2p2Won ? "set-won" : ""}">${m.s2p2 !== "" ? m.s2p2 : "-"}</div>
-                ${twoSetsOnly ? "" : `<div class="set-cell ${s3p2Won ? "set-won" : ""}">${m.s3p2 !== "" ? m.s3p2 : "-"}</div>`}
-              </div>
-
-              <div class="match-footer">
-                <div class="winner-box">
-                  <span class="winner-label">الفائز:</span>
-                  <span class="winner-value ${res.winner === 0 ? "pending" : ""}">${escapeHtml(winnerName)}</span>
-                </div>
-                ${isAdmin ? `<button type="button" class="edit-match-btn" onclick="openEditMatch(${realIndex})">✏️ تعديل</button>` : ""}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    };
-
-    function renderAll() {
-      document.getElementById("tournamentTitleDisplay").textContent = appState.title;
-      updateAdminUI();
-      renderMatches();
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    window.setFilter = function (filter, btn) {
-      currentFilter = filter;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderMatches();
-    };
-
-    window.handleAdminButton = function () {
-      if (isAdmin) {
-        openSettingsModal();
-      } else {
-        document.getElementById("pinInput").value = "";
-        document.getElementById("pinModal").classList.add("open");
-      }
-    };
-
-    window.verifyPin = function () {
-      const entered = document.getElementById("pinInput").value.trim();
-      if (entered === String(appState.pin)) {
+    loginBtn.addEventListener("click", () => {
+      const entered = prompt("أدخل رمز المشرف السري:");
+      if (entered === null) return;
+      if (entered.trim() === String(adminPin)) {
         isAdmin = true;
-        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
-        closeModal("pinModal");
-        renderAll();
+        updateAdminUI();
+        showToast("تم تفعيل وضع المشرف وفتح رابط قرعة دور الـ 16");
       } else {
-        alert("رمز المشرف غير صحيح.");
+        showToast("رمز المشرف غير صحيح");
       }
-    };
+    });
 
-    window.logoutAdmin = function () {
+    logoutBtn.addEventListener("click", () => {
       isAdmin = false;
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      renderAll();
-    };
+      updateAdminUI();
+      showToast("تم الخروج من وضع المشرف");
+    });
 
-    window.openEditMatch = function (index) {
-      if (!isAdmin) return;
-      const m = appState.matches[index];
-      document.getElementById("editMatchIndex").value = index;
-      document.getElementById("editModalTitle").textContent = `تعديل المباراة رقم (${m.id})`;
-      document.getElementById("editRound").value = m.round || "الدور الثاني";
-      document.getElementById("editDay").value = m.day || "الأحد";
-      document.getElementById("editDate").value = m.date || "";
-      document.getElementById("editPlayer1").value = m.player1 || "";
-      document.getElementById("editPlayer2").value = m.player2 || "";
-      document.getElementById("s1p1").value = m.s1p1;
-      document.getElementById("s1p2").value = m.s1p2;
-      document.getElementById("s2p1").value = m.s2p1;
-      document.getElementById("s2p2").value = m.s2p2;
-      document.getElementById("s3p1").value = m.s3p1;
-      document.getElementById("s3p2").value = m.s3p2;
-
-      updateThirdSetVisibility();
-      document.getElementById("editMatchModal").classList.add("open");
-    };
-
-    window.updateThirdSetVisibility = function () {
-      const temp = {
-        player1: document.getElementById("editPlayer1").value || "اللاعب 1",
-        player2: document.getElementById("editPlayer2").value || "اللاعب 2",
-        s1p1: document.getElementById("s1p1").value,
-        s1p2: document.getElementById("s1p2").value,
-        s2p1: document.getElementById("s2p1").value,
-        s2p2: document.getElementById("s2p2").value,
-        s3p1: document.getElementById("s3p1").value,
-        s3p2: document.getElementById("s3p2").value
-      };
-
-      const res = evaluateMatch(temp);
-      const thirdRow = document.getElementById("thirdSetEditRow");
-      const decidedInTwo = (res.p1Sets === 2 && res.p2Sets === 0) || (res.p2Sets === 2 && res.p1Sets === 0);
-
-      if (decidedInTwo) {
-        thirdRow.style.display = "none";
-        document.getElementById("s3p1").value = "";
-        document.getElementById("s3p2").value = "";
-      } else {
-        thirdRow.style.display = "grid";
+    function computeWinner(m) {
+      const sets = [
+        [Number(m.s1p1), Number(m.s1p2)],
+        [Number(m.s2p1), Number(m.s2p2)],
+        [Number(m.s3p1), Number(m.s3p2)]
+      ];
+      let w1 = 0, w2 = 0;
+      for (const [a, b] of sets) {
+        if (!Number.isNaN(a) && !Number.isNaN(b) && (a > 0 || b > 0)) {
+          if (a > b) w1++;
+          else if (b > a) w2++;
+        }
       }
+      if (w1 >= 2) return m.player1 || "—";
+      if (w2 >= 2) return m.player2 || "—";
+      return "—";
+    }
 
-      const preview = document.getElementById("autoWinnerPreview");
-      if (res.winner === 1) preview.textContent = `الفائز: ${temp.player1} 🏆`;
-      else if (res.winner === 2) preview.textContent = `الفائز: ${temp.player2} 🏆`;
-      else preview.textContent = "الفائز: لم يُحسم بعد";
-    };
+    function renderTable() {
+      matchesBody.innerHTML = "";
+      matchesData.forEach((m, idx) => {
+        if (!m) return;
+        const tr = document.createElement("tr");
+        const winner = computeWinner(m);
 
-    window.saveMatchChanges = async function () {
-      const index = Number(document.getElementById("editMatchIndex").value);
-      const m = appState.matches[index];
-
-      m.round = document.getElementById("editRound").value.trim() || "الدور الثاني";
-      m.day = document.getElementById("editDay").value;
-      m.date = document.getElementById("editDate").value.trim();
-      m.player1 = document.getElementById("editPlayer1").value.trim() || `المعلم ${m.id * 2 - 1}`;
-      m.player2 = document.getElementById("editPlayer2").value.trim() || `المعلم ${m.id * 2}`;
-      m.s1p1 = document.getElementById("s1p1").value;
-      m.s1p2 = document.getElementById("s1p2").value;
-      m.s2p1 = document.getElementById("s2p1").value;
-      m.s2p2 = document.getElementById("s2p2").value;
-      m.s3p1 = document.getElementById("s3p1").value;
-      m.s3p2 = document.getElementById("s3p2").value;
-
-      // مسح الشوط الثالث تلقائياً إذا حُسمت بشوطين نظيفين
-      const check = evaluateMatch(m);
-      if ((check.p1Sets === 2 && check.p2Sets === 0) || (check.p2Sets === 2 && check.p1Sets === 0)) {
-        m.s3p1 = "";
-        m.s3p2 = "";
-      }
-
-      await persistState();
-      closeModal("editMatchModal");
-      renderAll();
-    };
-
-    window.openSettingsModal = function () {
-      document.getElementById("settingTitle").value = appState.title;
-      document.getElementById("settingPin").value = appState.pin;
-      document.getElementById("fbDatabaseURL").value = appState.firebase?.databaseURL || "";
-      document.getElementById("fbApiKey").value = appState.firebase?.apiKey || "";
-      document.getElementById("fbProjectId").value = appState.firebase?.projectId || "";
-      document.getElementById("fbAppId").value = appState.firebase?.appId || "";
-      document.getElementById("settingsModal").classList.add("open");
-    };
-
-    window.saveAppSettings = async function () {
-      appState.title = document.getElementById("settingTitle").value.trim() || "بطولة تنس الطاولة للمعلمين";
-      const newPin = document.getElementById("settingPin").value.trim();
-      if (newPin) appState.pin = newPin;
-
-      appState.firebase = {
-        databaseURL: document.getElementById("fbDatabaseURL").value.trim(),
-        apiKey: document.getElementById("fbApiKey").value.trim(),
-        projectId: document.getElementById("fbProjectId").value.trim(),
-        appId: document.getElementById("fbAppId").value.trim()
-      };
-
-      await persistState();
-      closeModal("settingsModal");
-      initFirebaseIfConfigured();
-      renderAll();
-    };
-
-    window.shareSummaryWhatsApp = function () {
-      const lines = [`🏓 *${appState.title}*`, `📅 *نتائج ومواعيد الدور الثاني:*`, ""];
-      appState.matches.forEach(m => {
-        const res = evaluateMatch(m);
-        const status = res.winner === 1
-          ? `✅ الفائز: ${m.player1}`
-          : res.winner === 2
-            ? `✅ الفائز: ${m.player2}`
-            : `⏳ (${m.day}${m.date ? " " + m.date : ""})`;
-        lines.push(`${m.id}. ${m.player1} × ${m.player2} — ${status}`);
+        if (!isAdmin) {
+          const s1 = (m.s1p1 !== "" || m.s1p2 !== "") ? `${m.s1p1 || 0} - ${m.s1p2 || 0}` : "—";
+          const s2 = (m.s2p1 !== "" || m.s2p2 !== "") ? `${m.s2p1 || 0} - ${m.s2p2 || 0}` : "—";
+          const s3 = (m.s3p1 !== "" || m.s3p2 !== "") ? `${m.s3p1 || 0} - ${m.s3p2 || 0}` : "—";
+          tr.innerHTML = `
+            <td>${m.id ?? idx + 1}</td>
+            <td>${m.round || ""}</td>
+            <td>${m.day || ""}</td>
+            <td>${m.date || ""}</td>
+            <td><strong>${m.player1 || ""}</strong></td>
+            <td>${s1}</td>
+            <td>${s2}</td>
+            <td>${s3}</td>
+            <td><strong>${m.player2 || ""}</strong></td>
+            <td class="winner-cell">${winner}</td>
+          `;
+        } else {
+          tr.innerHTML = `
+            <td>${m.id ?? idx + 1}</td>
+            <td>${m.round || ""}</td>
+            <td><input class="date-input" style="width:75px" data-i="${idx}" data-f="day" value="${m.day || ""}"></td>
+            <td><input class="date-input" data-i="${idx}" data-f="date" value="${m.date || ""}"></td>
+            <td><input class="name-input" data-i="${idx}" data-f="player1" value="${m.player1 || ""}"></td>
+            <td>
+              <input class="score-input" data-i="${idx}" data-f="s1p1" value="${m.s1p1 ?? ""}"> -
+              <input class="score-input" data-i="${idx}" data-f="s1p2" value="${m.s1p2 ?? ""}">
+            </td>
+            <td>
+              <input class="score-input" data-i="${idx}" data-f="s2p1" value="${m.s2p1 ?? ""}"> -
+              <input class="score-input" data-i="${idx}" data-f="s2p2" value="${m.s2p2 ?? ""}">
+            </td>
+            <td>
+              <input class="score-input" data-i="${idx}" data-f="s3p1" value="${m.s3p1 ?? ""}"> -
+              <input class="score-input" data-i="${idx}" data-f="s3p2" value="${m.s3p2 ?? ""}">
+            </td>
+            <td><input class="name-input" data-i="${idx}" data-f="player2" value="${m.player2 || ""}"></td>
+            <td class="winner-cell">${winner}</td>
+          `;
+        }
+        matchesBody.appendChild(tr);
       });
-      lines.push("", `🔗 رابط الجدول المباشر: ${window.location.href}`);
-      const url = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank");
-    };
 
-    window.closeModal = function (id) {
-      document.getElementById(id).classList.remove("open");
-    };
+      if (isAdmin) {
+        matchesBody.querySelectorAll("input").forEach(inp => {
+          inp.addEventListener("input", (e) => {
+            const i = Number(e.target.dataset.i);
+            const f = e.target.dataset.f;
+            matchesData[i][f] = e.target.value;
+          });
+        });
+      }
+    }
 
-    initFirebaseIfConfigured();
-    renderAll();
+    saveBtn.addEventListener("click", async () => {
+      if (!isAdmin) return;
+      try {
+        await update(rootRef, {
+          matches: matchesData,
+          updatedAt: Date.now()
+        });
+        renderTable();
+        showToast("تم حفظ جميع التعديلات والنتائج في Firebase بنجاح");
+      } catch (err) {
+        showToast("خطأ أثناء الحفظ: " + err.message);
+      }
+    });
+
+    onValue(rootRef, (snap) => {
+      const val = snap.val();
+      connBadge.textContent = "متصل ومحدّث";
+      if (val) {
+        if (val.title) document.getElementById("tournamentTitle").textContent = val.title;
+        if (val.pin) adminPin = String(val.pin);
+        if (val.matches) {
+          matchesData = Array.isArray(val.matches) ? val.matches : Object.values(val.matches);
+        }
+      }
+      renderTable();
+    }, () => {
+      connBadge.textContent = "تعذر الاتصال";
+    });
+
+    updateAdminUI();
   </script>
 </body>
 </html>
