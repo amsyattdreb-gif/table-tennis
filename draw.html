@@ -355,7 +355,7 @@
         <div class="bowl-wrapper">
           <div class="bowl-header">
             <span id="bowlStatusText">الكرات جاهزة داخل الوعاء</span>
-            <span id="ballsInBowlCount">16 كرة</span>
+            <span id="ballsInBowlCount">0 كرة داخل الوعاء</span>
           </div>
 
           <div class="bowl-stage">
@@ -419,7 +419,7 @@
 
     const app = initializeApp(EMBEDDED_FIREBASE_CONFIG);
     const db = getDatabase(app);
-    const rootRef = ref(db, "table_tennis_tournament");
+    const matchesRef = ref(db, "table_tennis_tournament/matches");
     const drawRef = ref(db, "table_tennis_tournament/round16_draw");
 
     const syncBadge = document.getElementById("syncBadge");
@@ -447,7 +447,7 @@
     const drawnBallTag = document.getElementById("drawnBallTag");
     const drawnBallText = document.getElementById("drawnBallText");
 
-    let rawRootData = null;
+    let rawMatchesData = [];
     let manualPlayers = [];
     let pool = [];
     let pendingPlayer = null;
@@ -465,7 +465,7 @@
       "#a855f7", "#eab308", "#14b8a6", "#fb7185"
     ];
     let balls = [];
-    let bowlTurbulence = 0.35; // حركة هادئة في الوضع العادي وتشتد عند التدوير
+    let bowlTurbulence = 0.35;
 
     function syncBallsVisual(count) {
       const target = Math.max(0, Math.min(16, count));
@@ -492,7 +492,6 @@
     function animateBowl() {
       ctx.clearRect(0, 0, 240, 240);
 
-      // انعكاس زجاجي علوي
       ctx.save();
       ctx.beginPath();
       ctx.ellipse(90, 58, 42, 18, -0.45, 0, Math.PI * 2);
@@ -502,13 +501,11 @@
 
       for (let i = 0; i < balls.length; i++) {
         const b = balls[i];
-
-        // إضافة طاقة خلط عند التدوير أو جاذبية خفيفة عند السكون
         if (bowlTurbulence > 1) {
           b.vx += (Math.random() - 0.5) * bowlTurbulence;
           b.vy += (Math.random() - 0.5) * bowlTurbulence - 0.35;
         } else {
-          b.vy += 0.14; // جاذبية لأسفل الوعاء
+          b.vy += 0.14;
           b.vx *= 0.985;
           b.vy *= 0.985;
         }
@@ -523,7 +520,6 @@
         b.x += b.vx;
         b.y += b.vy;
 
-        // الارتداد من جدار الوعاء الدائري
         const dx = b.x - CENTER;
         const dy = b.y - CENTER;
         const dist = Math.hypot(dx, dy);
@@ -539,7 +535,6 @@
         }
       }
 
-      // تصادم الكرات ببعضها
       for (let i = 0; i < balls.length; i++) {
         for (let j = i + 1; j < balls.length; j++) {
           const a = balls[i], b = balls[j];
@@ -569,7 +564,6 @@
         }
       }
 
-      // رسم الكرات
       for (const b of balls) {
         ctx.save();
         const grad = ctx.createRadialGradient(b.x - 5, b.y - 5, 2, b.x, b.y, b.r);
@@ -581,7 +575,6 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // دائرة بيضاء صغيرة للرقم وسط الكرة
         ctx.beginPath();
         ctx.arc(b.x, b.y, 7.5, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255,255,255,0.92)";
@@ -615,19 +608,14 @@
       showToast._t = setTimeout(() => { toast.style.display = "none"; }, 3000);
     }
 
-    function findMatchesArray(rootObj) {
-      if (!rootObj) return [];
-      if (Array.isArray(rootObj)) return rootObj;
-      if (Array.isArray(rootObj.matches)) return rootObj.matches;
-      if (rootObj.matches && typeof rootObj.matches === "object") return Object.values(rootObj.matches);
-      for (const val of Object.values(rootObj)) {
-        if (Array.isArray(val) && val.length > 0 && typeof val[0] === "object") return val;
-      }
-      return [];
+    function parseScore(val) {
+      if (val === "" || val === null || val === undefined) return null;
+      const n = Number(val);
+      return Number.isNaN(n) ? null : n;
     }
 
-    function extractPlayersFromMatches(rootObj) {
-      const list = findMatchesArray(rootObj);
+    function extractPlayersFromMatches(matchesData) {
+      const list = Array.isArray(matchesData) ? matchesData : Object.values(matchesData || {});
       const winners = [];
       const losersStats = new Map();
 
@@ -641,18 +629,28 @@
         return losersStats.get(clean);
       };
 
-      for (const m of list) {
+      // فلترة لمباريات الدور الثاني إن وُجدت، وإلا قراءة كل المباريات المحسومة
+      const hasRound2 = list.some(m => m && m.round && String(m.round).includes("الثاني"));
+      const targetMatches = hasRound2
+        ? list.filter(m => m && m.round && String(m.round).includes("الثاني"))
+        : list;
+
+      for (const m of targetMatches) {
         if (!m) continue;
-        const p1 = (m.player1 || m.p1 || m.team1 || m.home || "").trim();
-        const p2 = (m.player2 || m.p2 || m.team2 || m.away || "").trim();
-        const sets = Array.isArray(m.sets) ? m.sets : (m.scores && Array.isArray(m.scores) ? m.scores : []);
+        const p1 = (m.player1 || "").trim();
+        const p2 = (m.player2 || "").trim();
+
+        const setPairs = [
+          [parseScore(m.s1p1), parseScore(m.s1p2)],
+          [parseScore(m.s2p1), parseScore(m.s2p2)],
+          [parseScore(m.s3p1), parseScore(m.s3p2)]
+        ];
 
         let s1 = 0, s2 = 0, pts1 = 0, pts2 = 0;
-        for (const s of sets) {
-          const a = Number(s?.p1 ?? s?.s1 ?? s?.a ?? s?.[0] ?? 0);
-          const b = Number(s?.p2 ?? s?.s2 ?? s?.b ?? s?.[1] ?? 0);
-          if (!Number.isNaN(a) && !Number.isNaN(b) && (a > 0 || b > 0)) {
-            pts1 += a; pts2 += b;
+        for (const [a, b] of setPairs) {
+          if (a !== null && b !== null && (a > 0 || b > 0)) {
+            pts1 += a;
+            pts2 += b;
             if (a > b) s1++;
             else if (b > a) s2++;
           }
@@ -666,16 +664,6 @@
           winners.push(p2);
           const l1 = ensureLoser(p1);
           if (l1) { l1.setsWon += s1; l1.pointsFor += pts1; l1.pointDiff += (pts1 - pts2); }
-        } else if (m.winner) {
-          const w = String(m.winner).trim();
-          winners.push(w);
-          const loserName = w === p1 ? p2 : (w === p2 ? p1 : "");
-          const lObj = ensureLoser(loserName);
-          if (lObj) {
-            lObj.setsWon += (w === p1 ? s2 : s1);
-            lObj.pointsFor += (w === p1 ? pts2 : pts1);
-            lObj.pointDiff += (w === p1 ? (pts2 - pts1) : (pts1 - pts2));
-          }
         }
       }
 
@@ -690,7 +678,7 @@
     }
 
     function rebuildPool() {
-      const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawRootData);
+      const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawMatchesData);
       const combined = [];
 
       for (const name of uniqueWinners) {
@@ -734,7 +722,7 @@
       playerPoolEl.innerHTML = "";
 
       if (pool.length === 0) {
-        playerPoolEl.innerHTML = `<div class="sub">بانتظار حسم المباريات في الموقع الرئيسي أو إضافة أسماء تجريبية من الأسفل.</div>`;
+        playerPoolEl.innerHTML = `<div class="sub">بانتظار حسم المباريات في الموقع الرئيسي أو إضافة أسماء من الأسفل.</div>`;
         return;
       }
 
@@ -814,7 +802,7 @@
     function spinBowlAnimation(durationMs, statusLabel, onTick, onFinish) {
       isSpinning = true;
       hideBallPop();
-      bowlTurbulence = 3.6; // تقليب سريع للكرات داخل الوعاء
+      bowlTurbulence = 3.6;
       bowlStatusText.textContent = statusLabel;
       updateButtons();
 
@@ -825,7 +813,7 @@
           onTick();
           requestAnimationFrame(frame);
         } else {
-          bowlTurbulence = 0.35; // تهدئة الكرات بعد خروج الكرة
+          bowlTurbulence = 0.35;
           bowlStatusText.textContent = "تم سحب الكرة!";
           onFinish();
           isSpinning = false;
@@ -986,10 +974,10 @@
       showToast("تم تحديث قائمة اللاعبين");
     });
 
-    onValue(rootRef, (snap) => {
+    onValue(matchesRef, (snap) => {
       syncBadge.textContent = "متصل بـ Firebase";
       syncBadge.classList.remove("offline");
-      rawRootData = snap.val() || {};
+      rawMatchesData = snap.val() || [];
       rebuildPool();
     }, () => {
       syncBadge.textContent = "غير متصل بـ Firebase";
