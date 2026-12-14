@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قرعة دور الـ 16 التفاعلية - بطولة تنس الطاولة</title>
+  <title>قرعة دور الـ 16 والأدوار النهائية - بطولة تنس الطاولة</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -26,7 +26,7 @@
       min-height: 100vh;
       padding: 20px;
     }
-    .container { max-width: 1240px; margin: 0 auto; }
+    .container { max-width: 1260px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -40,7 +40,31 @@
       margin-bottom: 20px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.25);
     }
-    h1 { margin: 0 0 6px; font-size: 1.48rem; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .back-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      transform: translateY(-1px);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; }
     .sub { color: var(--muted); font-size: 0.9rem; }
     .badge {
       padding: 8px 14px;
@@ -70,14 +94,17 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
+      margin-bottom: 22px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
     .panel h2 {
       margin: 0 0 12px;
       font-size: 1.12rem;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .pill {
       font-size: 0.82rem;
@@ -264,11 +291,11 @@
     }
     .matches-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 14px;
     }
     .match-card {
-      background: var(--card);
+      background: #131c31;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
@@ -281,9 +308,21 @@
     .match-title {
       font-weight: 800;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+    }
+    .match-date-badge {
+      font-size: 0.78rem;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 9px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: inline-block;
+      font-weight: 600;
     }
     .slot {
       background: #0f172a;
@@ -303,6 +342,72 @@
     }
     .slot-side { font-size: 0.78rem; color: var(--muted); }
     .slot-name { font-weight: 700; }
+
+    /* مسار الأدوار النهائية */
+    .knockout-stages {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.9fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (max-width: 960px) {
+      .knockout-stages { grid-template-columns: 1fr; }
+    }
+    .stage-col {
+      background: #131c31;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stage-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .stage-header h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      color: #4ade80;
+    }
+    .stage-header .stage-date {
+      font-size: 0.84rem;
+      color: #fcd34d;
+      font-weight: 700;
+    }
+    .ko-match {
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .ko-match-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .ko-team {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.7);
+      margin-bottom: 5px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ko-team small {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.76rem;
+    }
+    .final-box {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.95));
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -323,14 +428,17 @@
   <div class="container">
     <header>
       <div>
-        <h1>قرعة دور الـ 16 التفاعلية — بطولة تنس الطاولة</h1>
-        <div class="sub">سحب تلقائي للفائزين وأفضل 4 خاسرين + إضافة يدوية لإكمال 16 لاعباً + وعاء قرعة تفاعلي لـ 8 مباريات</div>
+        <h1>قرعة دور الـ 16 والأدوار النهائية — بطولة تنس الطاولة</h1>
+        <div class="sub">موعد القرعة: الأربعاء 16 ديسمبر 2026 — الحصة الرابعة الساعة 10:30 ص</div>
       </div>
-      <div id="syncBadge" class="badge offline">جاري الاتصال بـ Firebase...</div>
+      <div class="header-actions">
+        <a href="index.html" class="back-btn">🏠 العودة للصفحة الرئيسية</a>
+        <div id="syncBadge" class="badge offline">جاري الاتصال بـ Firebase...</div>
+      </div>
     </header>
 
     <div class="grid-top">
-      <section class="panel">
+      <section class="panel" style="margin-bottom:0;">
         <h2>
           <span>قائمة المشاركين في القرعة</span>
           <span class="pill" id="poolCount">0 / 16</span>
@@ -346,7 +454,7 @@
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel" style="margin-bottom:0;">
         <h2>
           <span>وعاء السحب العشوائي (8 مباريات)</span>
           <span class="pill" id="drawnCount">0 / 16 مسكّن</span>
@@ -390,17 +498,27 @@
         <div class="controls">
           <button class="btn-ghost" id="saveDrawBtn">💾 حفظ القرعة في Firebase</button>
           <button class="btn-danger" id="clearSavedDrawBtn">🗑️ مسح القرعة المحفوظة من السحابة</button>
-          <button class="btn-ghost" id="copyWhatsappBtn">📋 نسخ الجدول للواتساب</button>
+          <button class="btn-ghost" id="copyWhatsappBtn">📋 نسخ الجدول والمواعيد للواتساب</button>
         </div>
       </section>
     </div>
 
+    <!-- جدول دور الـ 16 -->
     <section class="panel">
       <h2>
-        <span>جدول مباريات دور الـ 16</span>
-        <span class="pill">8 مباريات × طرفان</span>
+        <span>المرحلة الأولى: جدول مباريات دور الـ 16 (8 مباريات)</span>
+        <span class="pill">الأحد 20 ديسمبر (1–4) | الاثنين 21 ديسمبر (5–8)</span>
       </h2>
       <div id="matchesGrid" class="matches-grid"></div>
+    </section>
+
+    <!-- شجرة الأدوار الإقصائية التلقائية -->
+    <section class="panel">
+      <h2>
+        <span>المراحل الإقصائية التلقائية (بدون قرعة — مسار مباشر حتى النهائي)</span>
+        <span class="pill">الثلاثاء 22 ديسمبر & الأربعاء 23 ديسمبر 2026</span>
+      </h2>
+      <div id="knockoutContainer" class="knockout-stages"></div>
     </section>
   </div>
 
@@ -427,6 +545,7 @@
     const poolCountEl = document.getElementById("poolCount");
     const drawnCountEl = document.getElementById("drawnCount");
     const matchesGridEl = document.getElementById("matchesGrid");
+    const knockoutContainerEl = document.getElementById("knockoutContainer");
     const currentPlayerEl = document.getElementById("currentPlayerDisplay");
     const currentSlotEl = document.getElementById("currentSlotDisplay");
     const pickPlayerBtn = document.getElementById("pickPlayerBtn");
@@ -592,9 +711,17 @@
     }
     requestAnimationFrame(animateBowl);
 
+    function getRound16Schedule(matchNumber) {
+      if (matchNumber <= 4) {
+        return "الأحد 20 ديسمبر 2026";
+      }
+      return "الاثنين 21 ديسمبر 2026";
+    }
+
     function createEmptyBracket() {
       return Array.from({ length: 8 }, (_, idx) => ({
         matchNumber: idx + 1,
+        dateLabel: getRound16Schedule(idx + 1),
         p1: null,
         p2: null
       }));
@@ -629,7 +756,6 @@
         return losersStats.get(clean);
       };
 
-      // فلترة لمباريات الدور الثاني إن وُجدت، وإلا قراءة كل المباريات المحسومة
       const hasRound2 = list.some(m => m && m.round && String(m.round).includes("الثاني"));
       const targetMatches = hasRound2
         ? list.filter(m => m && m.round && String(m.round).includes("الثاني"))
@@ -752,13 +878,15 @@
       matchesGridEl.innerHTML = "";
 
       for (const m of bracket) {
+        const dateStr = getRound16Schedule(m.matchNumber);
         const card = document.createElement("div");
         card.className = `match-card ${lastUpdatedMatch === m.matchNumber ? "highlight" : ""}`;
         card.innerHTML = `
           <div class="match-title">
             <span>المباراة رقم (${m.matchNumber})</span>
-            <span style="font-size:0.8rem;color:var(--muted);">دور الـ 16</span>
+            <span style="font-size:0.78rem;color:var(--muted);">دور الـ 16</span>
           </div>
+          <div class="match-date-badge">📅 ${dateStr}</div>
           <div class="slot ${m.p1 ? "filled" : ""}">
             <span class="slot-name">${m.p1 || "بانتظار القرعة..."}</span>
             <span class="slot-side">الطرف الأول</span>
@@ -770,6 +898,70 @@
         `;
         matchesGridEl.appendChild(card);
       }
+    }
+
+    function formatR16Summary(matchNum) {
+      const m = bracket[matchNum - 1];
+      if (!m) return `فائز مباراة (${matchNum})`;
+      if (m.p1 && m.p2) return `فائز (${m.p1} × ${m.p2})`;
+      if (m.p1 || m.p2) return `فائز (${m.p1 || "؟"} × ${m.p2 || "؟"})`;
+      return `فائز مباراة (${matchNum}) من دور الـ 16`;
+    }
+
+    function renderKnockoutTree() {
+      const qfPairs = [
+        { num: 1, a: 1, b: 8 },
+        { num: 2, a: 2, b: 7 },
+        { num: 3, a: 3, b: 6 },
+        { num: 4, a: 4, b: 5 }
+      ];
+
+      const qfHtml = qfPairs.map(q => `
+        <div class="ko-match">
+          <div class="ko-match-num">مباراة رقم (${q.num}) — دور الأربعة (ربع النهائي)</div>
+          <div class="ko-team"><span>${formatR16Summary(q.a)}</span><small>مباراة ${q.a}</small></div>
+          <div class="ko-team"><span>${formatR16Summary(q.b)}</span><small>مباراة ${q.b}</small></div>
+        </div>
+      `).join("");
+
+      knockoutContainerEl.innerHTML = `
+        <div class="stage-col">
+          <div class="stage-header">
+            <h3>دور الأربعة (ربع النهائي — 4 مباريات)</h3>
+            <div class="stage-date">📅 الثلاثاء 22 ديسمبر 2026</div>
+          </div>
+          ${qfHtml}
+        </div>
+
+        <div class="stage-col">
+          <div class="stage-header">
+            <h3>نصف النهائي (مباراتان)</h3>
+            <div class="stage-date">📅 الثلاثاء 22 ديسمبر 2026</div>
+          </div>
+          <div class="ko-match">
+            <div class="ko-match-num">مباراة نصف النهائي رقم (1)</div>
+            <div class="ko-team"><span>الفائز من مباراة (1) في دور الأربعة</span><small>1 × 8</small></div>
+            <div class="ko-team"><span>الفائز من مباراة (3) في دور الأربعة</span><small>3 × 6</small></div>
+          </div>
+          <div class="ko-match">
+            <div class="ko-match-num">مباراة نصف النهائي رقم (2)</div>
+            <div class="ko-team"><span>الفائز من مباراة (2) في دور الأربعة</span><small>2 × 7</small></div>
+            <div class="ko-team"><span>الفائز من مباراة (4) في دور الأربعة</span><small>4 × 5</small></div>
+          </div>
+        </div>
+
+        <div class="stage-col">
+          <div class="stage-header">
+            <h3>المباراة النهائية 🏆</h3>
+            <div class="stage-date">📅 الأربعاء 23 ديسمبر 2026</div>
+          </div>
+          <div class="ko-match final-box">
+            <div class="ko-match-num">نهائي بطولة تنس الطاولة</div>
+            <div class="ko-team"><span>الفائز من نصف النهائي (1)</span><small>الطرف الأول</small></div>
+            <div class="ko-team"><span>الفائز من نصف النهائي (2)</span><small>الطرف الثاني</small></div>
+          </div>
+        </div>
+      `;
     }
 
     function updateButtons() {
@@ -785,6 +977,7 @@
     function renderAll() {
       renderPool();
       renderBracket();
+      renderKnockoutTree();
       updateButtons();
     }
 
@@ -950,20 +1143,43 @@
           pool,
           matches: bracket
         });
-        showToast("تم حفظ قرعة دور الـ 16 في Firebase بنجاح");
+        showToast("تم حفظ قرعة دور الـ 16 والأدوار النهائية في Firebase");
       } catch (err) {
         showToast("تعذر الحفظ في Firebase: " + err.message);
       }
     });
 
     copyWhatsappBtn.addEventListener("click", async () => {
-      const lines = ["🏓 *قرعة دور الـ 16 — بطولة تنس الطاولة*", ""];
-      for (const m of bracket) {
-        lines.push(`*المباراة (${m.matchNumber}):* ${m.p1 || "—"} 🆚 ${m.p2 || "—"}`);
+      const lines = [
+        "🏓 *قرعة دور الـ 16 والأدوار النهائية — بطولة تنس الطاولة*",
+        "",
+        "📅 *مباريات دور الـ 16 (الأحد 20 ديسمبر 2026):*"
+      ];
+      for (let i = 0; i < 4; i++) {
+        const m = bracket[i];
+        lines.push(`• المباراة (${m.matchNumber}): ${m.p1 || "—"} 🆚 ${m.p2 || "—"}`);
       }
+      lines.push("", "📅 *مباريات دور الـ 16 (الاثنين 21 ديسمبر 2026):*");
+      for (let i = 4; i < 8; i++) {
+        const m = bracket[i];
+        lines.push(`• المباراة (${m.matchNumber}): ${m.p1 || "—"} 🆚 ${m.p2 || "—"}`);
+      }
+      lines.push(
+        "",
+        "📅 *دور الأربعة ونصف النهائي (الثلاثاء 22 ديسمبر 2026):*",
+        "• ربع النهائي (1): فائز (1) 🆚 فائز (8)",
+        "• ربع النهائي (2): فائز (2) 🆚 فائز (7)",
+        "• ربع النهائي (3): فائز (3) 🆚 فائز (6)",
+        "• ربع النهائي (4): فائز (4) 🆚 فائز (5)",
+        "• نصف النهائي (1): فائز ربع (1) 🆚 فائز ربع (3)",
+        "• نصف النهائي (2): فائز ربع (2) 🆚 فائز ربع (4)",
+        "",
+        "🏆 *المباراة النهائية (الأربعاء 23 ديسمبر 2026):*",
+        "• فائز نصف النهائي (1) 🆚 فائز نصف النهائي (2)"
+      );
       try {
         await navigator.clipboard.writeText(lines.join("\n"));
-        showToast("تم نسخ جدول القرعة للواتساب");
+        showToast("تم نسخ جدول القرعة والمواعيد كاملة للواتساب");
       } catch {
         showToast("تعذر النسخ التلقائي");
       }
@@ -990,6 +1206,7 @@
       if (saved && Array.isArray(saved.matches) && saved.matches.length === 8) {
         bracket = saved.matches.map((m, idx) => ({
           matchNumber: m.matchNumber || idx + 1,
+          dateLabel: getRound16Schedule(idx + 1),
           p1: m.p1 || null,
           p2: m.p2 || null
         }));
