@@ -24,23 +24,24 @@
       background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 18px;
+      padding: 16px;
     }
-    .container { max-width: 1200px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 16px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     }
-    h1 { margin: 0 0 4px; font-size: 1.45rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; }
+    h1 { margin: 0 0 4px; font-size: 1.4rem; }
+    .sub { color: var(--muted); font-size: 0.88rem; }
     .top-controls {
       display: flex;
       align-items: center;
@@ -50,17 +51,17 @@
     .badge {
       padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: rgba(34, 197, 94, 0.15);
       color: #4ade80;
       border: 1px solid rgba(34, 197, 94, 0.35);
     }
-    button, input, select {
+    button, input {
       font-family: inherit;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     button {
       padding: 9px 14px;
@@ -80,8 +81,8 @@
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(34, 197, 94, 0.16));
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 15px;
-      padding: 15px 18px;
-      margin-bottom: 18px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
       color: var(--text);
       transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
@@ -98,19 +99,19 @@
       filter: grayscale(0.35);
     }
     .draw-portal-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 13px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       background: rgba(15, 23, 42, 0.65);
       border: 1px solid rgba(148, 163, 184, 0.25);
       flex-shrink: 0;
     }
     .draw-portal-content { flex: 1; min-width: 0; }
     .draw-portal-title {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       font-weight: 800;
       margin-bottom: 4px;
       display: flex;
@@ -119,7 +120,7 @@
       flex-wrap: wrap;
     }
     .draw-status-tag {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(245, 158, 11, 0.18);
@@ -132,12 +133,12 @@
       border-color: rgba(34, 197, 94, 0.4);
     }
     .draw-portal-meta {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #cbd5e1;
       line-height: 1.45;
     }
     .draw-portal-arrow {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -148,7 +149,7 @@
       border: 1px solid rgba(34, 197, 94, 0.35);
       border-radius: 14px;
       padding: 12px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: none;
       justify-content: space-between;
       align-items: center;
@@ -157,54 +158,162 @@
     }
     .admin-bar.active { display: flex; }
 
-    /* جدول المباريات */
-    .table-wrap {
+    /* فاصل مسمى مباريات الدور الثاني */
+    .stage-banner {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(34, 197, 94, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 13px;
+      padding: 12px 16px;
+      margin: 14px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stage-banner-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+    .stage-banner-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* بطاقات المباريات: عرض متكدس واضح للجوال وسطح المكتب */
+    .matches-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-row-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow-x: auto;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 780px;
-    }
-    th, td {
-      padding: 11px 10px;
+    .match-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
       border-bottom: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.92rem;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
-    th {
-      background: #131c31;
+    .match-id-pill {
+      background: var(--card-2);
       color: var(--accent);
       font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
     }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
-    .winner-cell {
+    .stacked-body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .player-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #131c31;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+      padding: 8px 11px;
+      gap: 8px;
+    }
+    .player-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-width: 0;
+    }
+    .player-name-wrap.is-winner {
       color: #4ade80;
-      font-weight: 800;
     }
-    .score-input {
-      width: 46px;
-      padding: 5px;
+    .sets-inline {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+    .set-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 7px;
+      min-width: 28px;
       text-align: center;
-      background: #0f172a;
-      color: var(--text);
     }
-    .name-input {
-      width: 135px;
+    .winner-footer {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: #86efac;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* حقول المشرف */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .admin-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .admin-field input {
+      width: 100%;
       padding: 6px 8px;
       background: #0f172a;
       color: var(--text);
+      font-size: 0.88rem;
     }
-    .date-input {
-      width: 105px;
-      padding: 6px 6px;
+    .admin-scores-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .admin-set-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #131c31;
+      padding: 5px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .admin-set-group input {
+      width: 40px;
+      padding: 4px;
+      text-align: center;
       background: #0f172a;
       color: var(--text);
+      font-size: 0.86rem;
     }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -257,26 +366,8 @@
       </div>
     </div>
 
-    <!-- جدول المباريات -->
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>الدور</th>
-            <th>اليوم</th>
-            <th>التاريخ</th>
-            <th>اللاعب الأول</th>
-            <th>الشوط 1</th>
-            <th>الشوط 2</th>
-            <th>الشوط 3</th>
-            <th>اللاعب الثاني</th>
-            <th>الفائز</th>
-          </tr>
-        </thead>
-        <tbody id="matchesBody"></tbody>
-      </table>
-    </div>
+    <!-- قائمة المباريات -->
+    <div id="matchesContainer" class="matches-list"></div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -305,7 +396,7 @@
     const adminBar = document.getElementById("adminBar");
     const saveBtn = document.getElementById("saveBtn");
     const logoutBtn = document.getElementById("logoutBtn");
-    const matchesBody = document.getElementById("matchesBody");
+    const matchesContainer = document.getElementById("matchesContainer");
 
     const drawPortalLink = document.getElementById("drawPortalLink");
     const drawPortalIcon = document.getElementById("drawPortalIcon");
@@ -337,7 +428,7 @@
         drawStatusTag.textContent = "مفعّل للمشرف فقط";
         drawPortalArrow.textContent = "🔒";
       }
-      renderTable();
+      renderMatches();
     }
 
     drawPortalLink.addEventListener("click", (e) => {
@@ -383,57 +474,135 @@
       return "—";
     }
 
-    function renderTable() {
-      matchesBody.innerHTML = "";
+    function isRoundTwoMatch(m, idx) {
+      if (m && m.round && String(m.round).includes("الثاني")) return true;
+      const numId = Number(m?.id);
+      if (!Number.isNaN(numId) && numId >= 17) return true;
+      return idx >= 16;
+    }
+
+    function renderMatches() {
+      matchesContainer.innerHTML = "";
+      let roundTwoBannerShown = false;
+
       matchesData.forEach((m, idx) => {
         if (!m) return;
-        const tr = document.createElement("tr");
+
+        if (!roundTwoBannerShown && isRoundTwoMatch(m, idx)) {
+          roundTwoBannerShown = true;
+          const banner = document.createElement("div");
+          banner.className = "stage-banner";
+          banner.innerHTML = `
+            <div class="stage-banner-title">🏓 مباريات الدور الثاني</div>
+            <div class="stage-banner-sub">النتائج المباشرة لمباريات الدور الثاني</div>
+          `;
+          matchesContainer.appendChild(banner);
+        }
+
+        const card = document.createElement("div");
+        card.className = "match-row-card";
         const winner = computeWinner(m);
+        const p1Name = m.player1 || "—";
+        const p2Name = m.player2 || "—";
+        const p1Win = winner !== "—" && winner === p1Name;
+        const p2Win = winner !== "—" && winner === p2Name;
+
+        const s1a = (m.s1p1 !== undefined && m.s1p1 !== "") ? m.s1p1 : "-";
+        const s2a = (m.s2p1 !== undefined && m.s2p1 !== "") ? m.s2p1 : "-";
+        const s3a = (m.s3p1 !== undefined && m.s3p1 !== "") ? m.s3p1 : "-";
+
+        const s1b = (m.s1p2 !== undefined && m.s1p2 !== "") ? m.s1p2 : "-";
+        const s2b = (m.s2p2 !== undefined && m.s2p2 !== "") ? m.s2p2 : "-";
+        const s3b = (m.s3p2 !== undefined && m.s3p2 !== "") ? m.s3p2 : "-";
 
         if (!isAdmin) {
-          const s1 = (m.s1p1 !== "" || m.s1p2 !== "") ? `${m.s1p1 || 0} - ${m.s1p2 || 0}` : "—";
-          const s2 = (m.s2p1 !== "" || m.s2p2 !== "") ? `${m.s2p1 || 0} - ${m.s2p2 || 0}` : "—";
-          const s3 = (m.s3p1 !== "" || m.s3p2 !== "") ? `${m.s3p1 || 0} - ${m.s3p2 || 0}` : "—";
-          tr.innerHTML = `
-            <td>${m.id ?? idx + 1}</td>
-            <td>${m.round || ""}</td>
-            <td>${m.day || ""}</td>
-            <td>${m.date || ""}</td>
-            <td><strong>${m.player1 || ""}</strong></td>
-            <td>${s1}</td>
-            <td>${s2}</td>
-            <td>${s3}</td>
-            <td><strong>${m.player2 || ""}</strong></td>
-            <td class="winner-cell">${winner}</td>
+          card.innerHTML = `
+            <div class="match-top-line">
+              <span class="match-id-pill">مباراة #${m.id ?? idx + 1}</span>
+              <span>${m.round || ""}</span>
+              <span>${m.day || ""} ${m.date ? "• " + m.date : ""}</span>
+            </div>
+            <div class="stacked-body">
+              <div class="player-line">
+                <div class="player-name-wrap ${p1Win ? "is-winner" : ""}">
+                  <span>${p1Win ? "🏆" : "•"}</span>
+                  <span>${p1Name}</span>
+                </div>
+                <div class="sets-inline">
+                  <span class="set-box">${s1a}</span>
+                  <span class="set-box">${s2a}</span>
+                  <span class="set-box">${s3a}</span>
+                </div>
+              </div>
+              <div class="player-line">
+                <div class="player-name-wrap ${p2Win ? "is-winner" : ""}">
+                  <span>${p2Win ? "🏆" : "•"}</span>
+                  <span>${p2Name}</span>
+                </div>
+                <div class="sets-inline">
+                  <span class="set-box">${s1b}</span>
+                  <span class="set-box">${s2b}</span>
+                  <span class="set-box">${s3b}</span>
+                </div>
+              </div>
+            </div>
+            <div class="winner-footer">
+              <span>الفائز: <strong>${winner}</strong></span>
+            </div>
           `;
         } else {
-          tr.innerHTML = `
-            <td>${m.id ?? idx + 1}</td>
-            <td>${m.round || ""}</td>
-            <td><input class="date-input" style="width:75px" data-i="${idx}" data-f="day" value="${m.day || ""}"></td>
-            <td><input class="date-input" data-i="${idx}" data-f="date" value="${m.date || ""}"></td>
-            <td><input class="name-input" data-i="${idx}" data-f="player1" value="${m.player1 || ""}"></td>
-            <td>
-              <input class="score-input" data-i="${idx}" data-f="s1p1" value="${m.s1p1 ?? ""}"> -
-              <input class="score-input" data-i="${idx}" data-f="s1p2" value="${m.s1p2 ?? ""}">
-            </td>
-            <td>
-              <input class="score-input" data-i="${idx}" data-f="s2p1" value="${m.s2p1 ?? ""}"> -
-              <input class="score-input" data-i="${idx}" data-f="s2p2" value="${m.s2p2 ?? ""}">
-            </td>
-            <td>
-              <input class="score-input" data-i="${idx}" data-f="s3p1" value="${m.s3p1 ?? ""}"> -
-              <input class="score-input" data-i="${idx}" data-f="s3p2" value="${m.s3p2 ?? ""}">
-            </td>
-            <td><input class="name-input" data-i="${idx}" data-f="player2" value="${m.player2 || ""}"></td>
-            <td class="winner-cell">${winner}</td>
+          card.innerHTML = `
+            <div class="match-top-line">
+              <span class="match-id-pill">مباراة #${m.id ?? idx + 1}</span>
+              <span>${m.round || ""}</span>
+              <span>الفائز: <strong style="color:#4ade80">${winner}</strong></span>
+            </div>
+            <div class="admin-grid">
+              <div class="admin-field">
+                <label>اليوم</label>
+                <input data-i="${idx}" data-f="day" value="${m.day || ""}">
+              </div>
+              <div class="admin-field">
+                <label>التاريخ</label>
+                <input data-i="${idx}" data-f="date" value="${m.date || ""}">
+              </div>
+              <div class="admin-field">
+                <label>اللاعب الأول</label>
+                <input data-i="${idx}" data-f="player1" value="${m.player1 || ""}">
+              </div>
+              <div class="admin-field">
+                <label>اللاعب الثاني</label>
+                <input data-i="${idx}" data-f="player2" value="${m.player2 || ""}">
+              </div>
+            </div>
+            <div class="admin-scores-row">
+              <div class="admin-set-group">
+                <span>ش1:</span>
+                <input data-i="${idx}" data-f="s1p1" value="${m.s1p1 ?? ""}">
+                <span>-</span>
+                <input data-i="${idx}" data-f="s1p2" value="${m.s1p2 ?? ""}">
+              </div>
+              <div class="admin-set-group">
+                <span>ش2:</span>
+                <input data-i="${idx}" data-f="s2p1" value="${m.s2p1 ?? ""}">
+                <span>-</span>
+                <input data-i="${idx}" data-f="s2p2" value="${m.s2p2 ?? ""}">
+              </div>
+              <div class="admin-set-group">
+                <span>ش3:</span>
+                <input data-i="${idx}" data-f="s3p1" value="${m.s3p1 ?? ""}">
+                <span>-</span>
+                <input data-i="${idx}" data-f="s3p2" value="${m.s3p2 ?? ""}">
+              </div>
+            </div>
           `;
         }
-        matchesBody.appendChild(tr);
+
+        matchesContainer.appendChild(card);
       });
 
       if (isAdmin) {
-        matchesBody.querySelectorAll("input").forEach(inp => {
+        matchesContainer.querySelectorAll("input").forEach(inp => {
           inp.addEventListener("input", (e) => {
             const i = Number(e.target.dataset.i);
             const f = e.target.dataset.f;
@@ -450,7 +619,7 @@
           matches: matchesData,
           updatedAt: Date.now()
         });
-        renderTable();
+        renderMatches();
         showToast("تم حفظ جميع التعديلات والنتائج في Firebase بنجاح");
       } catch (err) {
         showToast("خطأ أثناء الحفظ: " + err.message);
@@ -467,7 +636,7 @@
           matchesData = Array.isArray(val.matches) ? val.matches : Object.values(val.matches);
         }
       }
-      renderTable();
+      renderMatches();
     }, () => {
       connBadge.textContent = "تعذر الاتصال";
     });
