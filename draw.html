@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قرعة دور الـ 16 - بطولة تنس الطاولة</title>
+  <title>قرعة دور الـ 16 التفاعلية - بطولة تنس الطاولة</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -21,26 +21,27 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      background: radial-gradient(circle at top, #172554 0%, #0b1120 45%, var(--bg) 100%);
       color: var(--text);
       min-height: 100vh;
       padding: 20px;
     }
-    .container { max-width: 1200px; margin: 0 auto; }
+    .container { max-width: 1240px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
       margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
     }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    .sub { color: var(--muted); font-size: 0.92rem; }
+    h1 { margin: 0 0 6px; font-size: 1.48rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
     .badge {
       padding: 8px 14px;
       border-radius: 999px;
@@ -57,11 +58,11 @@
     }
     .grid-top {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1fr 1.35fr;
       gap: 18px;
       margin-bottom: 22px;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .grid-top { grid-template-columns: 1fr; }
     }
     .panel {
@@ -69,6 +70,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
     .panel h2 {
       margin: 0 0 12px;
@@ -78,19 +80,20 @@
       align-items: center;
     }
     .pill {
-      font-size: 0.8rem;
-      padding: 3px 10px;
+      font-size: 0.82rem;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--card-2);
       color: var(--accent);
+      font-weight: 700;
     }
     .player-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      max-height: 250px;
+      max-height: 290px;
       overflow-y: auto;
-      padding: 6px;
+      padding: 10px;
       background: #0f172a;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -108,14 +111,14 @@
     .chip.winner { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.3); }
     .chip.loser { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
     .chip.manual { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
-    .chip.placed { opacity: 0.45; text-decoration: line-through; }
+    .chip.placed { opacity: 0.4; text-decoration: line-through; }
     .chip button {
       background: none;
       border: none;
       color: inherit;
       cursor: pointer;
-      font-size: 0.95rem;
-      padding: 0 2px;
+      font-size: 1rem;
+      padding: 0 3px;
     }
     .add-row {
       display: flex;
@@ -126,7 +129,7 @@
       font-family: inherit;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
     input {
       flex: 1;
@@ -138,28 +141,108 @@
       padding: 10px 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.2s ease;
+      transition: transform 0.08s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
-    button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #062133; border: none; }
     .btn-success { background: var(--accent-2); color: #052e16; border: none; }
     .btn-warn { background: var(--warn); color: #271700; border: none; }
     .btn-ghost { background: var(--card-2); color: var(--text); }
     .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
-    .draw-stage {
-      background: #0b1324;
+    /* وعاء القرعة التفاعلي */
+    .bowl-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #091020;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 14px;
+      position: relative;
     }
+    .bowl-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .bowl-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 4px auto 10px;
+    }
+    canvas#lotteryBowl {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.16), rgba(56,189,248,0.06) 55%, rgba(15,23,42,0.9) 100%);
+      border: 4px solid rgba(148, 163, 184, 0.38);
+      box-shadow:
+        inset 0 0 28px rgba(56, 189, 248, 0.22),
+        0 12px 30px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+    .drawn-ball-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.35);
+      transition: all 0.38s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    .drawn-ball-overlay.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .drawn-ball-card {
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
+      color: #0f172a;
+      border: 4px solid #f59e0b;
+      border-radius: 50%;
+      width: 168px;
+      height: 168px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.65), 0 0 25px rgba(245, 158, 11, 0.55);
+    }
+    .drawn-ball-card.slot-mode {
+      border-color: #22c55e;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.65), 0 0 25px rgba(34, 197, 94, 0.55);
+    }
+    .drawn-ball-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .drawn-ball-text {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
     .roulette-grid {
+      width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
     @media (max-width: 600px) {
       .roulette-grid { grid-template-columns: 1fr; }
@@ -168,15 +251,16 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 11px;
       text-align: center;
     }
-    .roulette-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
-    .roulette-value { font-size: 1.2rem; font-weight: 800; color: var(--accent); min-height: 30px; }
+    .roulette-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .roulette-value { font-size: 1.08rem; font-weight: 800; color: var(--accent); min-height: 26px; }
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
+      justify-content: center;
     }
     .matches-grid {
       display: grid;
@@ -188,6 +272,11 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
+      transition: border-color 0.25s ease;
+    }
+    .match-card.highlight {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.25);
     }
     .match-title {
       font-weight: 800;
@@ -210,7 +299,7 @@
     .slot.filled {
       border-style: solid;
       border-color: rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.08);
+      background: rgba(34, 197, 94, 0.09);
     }
     .slot-side { font-size: 0.78rem; color: var(--muted); }
     .slot-name { font-weight: 700; }
@@ -226,6 +315,7 @@
       font-size: 0.9rem;
       display: none;
       z-index: 99;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
     }
   </style>
 </head>
@@ -234,7 +324,7 @@
     <header>
       <div>
         <h1>قرعة دور الـ 16 التفاعلية — بطولة تنس الطاولة</h1>
-        <div class="sub">سحب تلقائي للفائزين وأفضل 4 خاسرين + إضافة يدوية لإكمال 16 لاعباً + قرعة ثنائية الخطوات لـ 8 مباريات</div>
+        <div class="sub">سحب تلقائي للفائزين وأفضل 4 خاسرين + إضافة يدوية لإكمال 16 لاعباً + وعاء قرعة تفاعلي لـ 8 مباريات</div>
       </div>
       <div id="syncBadge" class="badge offline">جاري الاتصال بـ Firebase...</div>
     </header>
@@ -258,24 +348,39 @@
 
       <section class="panel">
         <h2>
-          <span>منصة السحب العشوائي (8 مباريات)</span>
+          <span>وعاء السحب العشوائي (8 مباريات)</span>
           <span class="pill" id="drawnCount">0 / 16 مسكّن</span>
         </h2>
 
-        <div class="draw-stage">
+        <div class="bowl-wrapper">
+          <div class="bowl-header">
+            <span id="bowlStatusText">الكرات جاهزة داخل الوعاء</span>
+            <span id="ballsInBowlCount">16 كرة</span>
+          </div>
+
+          <div class="bowl-stage">
+            <canvas id="lotteryBowl" width="240" height="240"></canvas>
+            <div id="drawnBallOverlay" class="drawn-ball-overlay">
+              <div id="drawnBallCard" class="drawn-ball-card">
+                <div id="drawnBallTag" class="drawn-ball-tag">كرة القرعة</div>
+                <div id="drawnBallText" class="drawn-ball-text">—</div>
+              </div>
+            </div>
+          </div>
+
           <div class="roulette-grid">
             <div class="roulette-box">
-              <div class="roulette-label">1) اللاعب المختار بالقرعة</div>
+              <div class="roulette-label">1) اللاعب المسحوب من الوعاء</div>
               <div class="roulette-value" id="currentPlayerDisplay">—</div>
             </div>
             <div class="roulette-box">
-              <div class="roulette-label">2) المباراة والطرف المختار</div>
+              <div class="roulette-label">2) المباراة والطرف المسحوب</div>
               <div class="roulette-value" id="currentSlotDisplay">—</div>
             </div>
           </div>
 
           <div class="controls">
-            <button class="btn-primary" id="pickPlayerBtn">🎲 سحب اسم لاعب عشوائي</button>
+            <button class="btn-primary" id="pickPlayerBtn">🎱 تدوير الوعاء وسحب لاعب</button>
             <button class="btn-success" id="pickSlotBtn" disabled>🎯 سحب رقم المباراة والطرف</button>
             <button class="btn-warn" id="autoStepBtn">⚡ سحب متتابع للكل</button>
             <button class="btn-danger" id="resetDrawBtn">↺ تصفير القرعة</button>
@@ -284,6 +389,7 @@
 
         <div class="controls">
           <button class="btn-ghost" id="saveDrawBtn">💾 حفظ القرعة في Firebase</button>
+          <button class="btn-danger" id="clearSavedDrawBtn">🗑️ مسح القرعة المحفوظة من السحابة</button>
           <button class="btn-ghost" id="copyWhatsappBtn">📋 نسخ الجدول للواتساب</button>
         </div>
       </section>
@@ -302,7 +408,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDm4RwvbrgP7txqQ6htmCs_Q5aqd1L0zSQ",
@@ -313,7 +419,7 @@
 
     const app = initializeApp(EMBEDDED_FIREBASE_CONFIG);
     const db = getDatabase(app);
-    const matchesRef = ref(db, "table_tennis_tournament/matches");
+    const rootRef = ref(db, "table_tennis_tournament");
     const drawRef = ref(db, "table_tennis_tournament/round16_draw");
 
     const syncBadge = document.getElementById("syncBadge");
@@ -328,17 +434,170 @@
     const autoStepBtn = document.getElementById("autoStepBtn");
     const resetDrawBtn = document.getElementById("resetDrawBtn");
     const saveDrawBtn = document.getElementById("saveDrawBtn");
+    const clearSavedDrawBtn = document.getElementById("clearSavedDrawBtn");
     const copyWhatsappBtn = document.getElementById("copyWhatsappBtn");
     const manualInput = document.getElementById("manualNameInput");
     const addManualBtn = document.getElementById("addManualBtn");
     const reloadFirebaseBtn = document.getElementById("reloadFirebaseBtn");
 
-    let rawMatches = [];
+    const bowlStatusText = document.getElementById("bowlStatusText");
+    const ballsInBowlCount = document.getElementById("ballsInBowlCount");
+    const drawnBallOverlay = document.getElementById("drawnBallOverlay");
+    const drawnBallCard = document.getElementById("drawnBallCard");
+    const drawnBallTag = document.getElementById("drawnBallTag");
+    const drawnBallText = document.getElementById("drawnBallText");
+
+    let rawRootData = null;
     let manualPlayers = [];
     let pool = [];
     let pendingPlayer = null;
     let isSpinning = false;
+    let lastUpdatedMatch = null;
     let bracket = createEmptyBracket();
+
+    /* ---- محرك فيزياء الكرات داخل الوعاء ---- */
+    const canvas = document.getElementById("lotteryBowl");
+    const ctx = canvas.getContext("2d");
+    const R_BOWL = 114;
+    const CENTER = 120;
+    const BALL_COLORS = [
+      "#f59e0b", "#38bdf8", "#22c55e", "#f43f5e",
+      "#a855f7", "#eab308", "#14b8a6", "#fb7185"
+    ];
+    let balls = [];
+    let bowlTurbulence = 0.35; // حركة هادئة في الوضع العادي وتشتد عند التدوير
+
+    function syncBallsVisual(count) {
+      const target = Math.max(0, Math.min(16, count));
+      ballsInBowlCount.textContent = `${target} كرة داخل الوعاء`;
+      while (balls.length < target) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 65;
+        balls.push({
+          x: CENTER + Math.cos(angle) * dist,
+          y: CENTER + Math.sin(angle) * dist,
+          vx: (Math.random() - 0.5) * 2.5,
+          vy: (Math.random() - 0.5) * 2.5,
+          r: 15,
+          num: balls.length + 1,
+          color: BALL_COLORS[balls.length % BALL_COLORS.length]
+        });
+      }
+      if (balls.length > target) {
+        balls.length = target;
+      }
+      balls.forEach((b, idx) => { b.num = idx + 1; });
+    }
+
+    function animateBowl() {
+      ctx.clearRect(0, 0, 240, 240);
+
+      // انعكاس زجاجي علوي
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(90, 58, 42, 18, -0.45, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.fill();
+      ctx.restore();
+
+      for (let i = 0; i < balls.length; i++) {
+        const b = balls[i];
+
+        // إضافة طاقة خلط عند التدوير أو جاذبية خفيفة عند السكون
+        if (bowlTurbulence > 1) {
+          b.vx += (Math.random() - 0.5) * bowlTurbulence;
+          b.vy += (Math.random() - 0.5) * bowlTurbulence - 0.35;
+        } else {
+          b.vy += 0.14; // جاذبية لأسفل الوعاء
+          b.vx *= 0.985;
+          b.vy *= 0.985;
+        }
+
+        const maxSpeed = bowlTurbulence > 1 ? 11 : 2.5;
+        const speed = Math.hypot(b.vx, b.vy);
+        if (speed > maxSpeed) {
+          b.vx = (b.vx / speed) * maxSpeed;
+          b.vy = (b.vy / speed) * maxSpeed;
+        }
+
+        b.x += b.vx;
+        b.y += b.vy;
+
+        // الارتداد من جدار الوعاء الدائري
+        const dx = b.x - CENTER;
+        const dy = b.y - CENTER;
+        const dist = Math.hypot(dx, dy);
+        const maxDist = R_BOWL - b.r;
+        if (dist > maxDist) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          b.x = CENTER + nx * maxDist;
+          b.y = CENTER + ny * maxDist;
+          const dot = b.vx * nx + b.vy * ny;
+          b.vx -= 1.85 * dot * nx;
+          b.vy -= 1.85 * dot * ny;
+        }
+      }
+
+      // تصادم الكرات ببعضها
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = a.r + b.r;
+          if (dist > 0 && dist < minDist) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = (minDist - dist) * 0.5;
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+
+            const dvx = b.vx - a.vx;
+            const dvy = b.vy - a.vy;
+            const imp = dvx * nx + dvy * ny;
+            if (imp < 0) {
+              a.vx += imp * nx;
+              a.vy += imp * ny;
+              b.vx -= imp * nx;
+              b.vy -= imp * ny;
+            }
+          }
+        }
+      }
+
+      // رسم الكرات
+      for (const b of balls) {
+        ctx.save();
+        const grad = ctx.createRadialGradient(b.x - 5, b.y - 5, 2, b.x, b.y, b.r);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.35, b.color);
+        grad.addColorStop(1, "#0f172a");
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // دائرة بيضاء صغيرة للرقم وسط الكرة
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 9px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(b.num), b.x, b.y + 0.5);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateBowl);
+    }
+    requestAnimationFrame(animateBowl);
 
     function createEmptyBracket() {
       return Array.from({ length: 8 }, (_, idx) => ({
@@ -353,11 +612,22 @@
       toast.textContent = msg;
       toast.style.display = "block";
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { toast.style.display = "none"; }, 2800);
+      showToast._t = setTimeout(() => { toast.style.display = "none"; }, 3000);
     }
 
-    function extractPlayersFromMatches(matchesData) {
-      const list = Array.isArray(matchesData) ? matchesData : Object.values(matchesData || {});
+    function findMatchesArray(rootObj) {
+      if (!rootObj) return [];
+      if (Array.isArray(rootObj)) return rootObj;
+      if (Array.isArray(rootObj.matches)) return rootObj.matches;
+      if (rootObj.matches && typeof rootObj.matches === "object") return Object.values(rootObj.matches);
+      for (const val of Object.values(rootObj)) {
+        if (Array.isArray(val) && val.length > 0 && typeof val[0] === "object") return val;
+      }
+      return [];
+    }
+
+    function extractPlayersFromMatches(rootObj) {
+      const list = findMatchesArray(rootObj);
       const winners = [];
       const losersStats = new Map();
 
@@ -373,14 +643,14 @@
 
       for (const m of list) {
         if (!m) continue;
-        const p1 = (m.player1 || m.p1 || m.team1 || "").trim();
-        const p2 = (m.player2 || m.p2 || m.team2 || "").trim();
-        const sets = Array.isArray(m.sets) ? m.sets : [];
+        const p1 = (m.player1 || m.p1 || m.team1 || m.home || "").trim();
+        const p2 = (m.player2 || m.p2 || m.team2 || m.away || "").trim();
+        const sets = Array.isArray(m.sets) ? m.sets : (m.scores && Array.isArray(m.scores) ? m.scores : []);
 
         let s1 = 0, s2 = 0, pts1 = 0, pts2 = 0;
         for (const s of sets) {
-          const a = Number(s?.p1 ?? s?.s1 ?? s?.[0] ?? 0);
-          const b = Number(s?.p2 ?? s?.s2 ?? s?.[1] ?? 0);
+          const a = Number(s?.p1 ?? s?.s1 ?? s?.a ?? s?.[0] ?? 0);
+          const b = Number(s?.p2 ?? s?.s2 ?? s?.b ?? s?.[1] ?? 0);
           if (!Number.isNaN(a) && !Number.isNaN(b) && (a > 0 || b > 0)) {
             pts1 += a; pts2 += b;
             if (a > b) s1++;
@@ -397,7 +667,15 @@
           const l1 = ensureLoser(p1);
           if (l1) { l1.setsWon += s1; l1.pointsFor += pts1; l1.pointDiff += (pts1 - pts2); }
         } else if (m.winner) {
-          winners.push(String(m.winner).trim());
+          const w = String(m.winner).trim();
+          winners.push(w);
+          const loserName = w === p1 ? p2 : (w === p2 ? p1 : "");
+          const lObj = ensureLoser(loserName);
+          if (lObj) {
+            lObj.setsWon += (w === p1 ? s2 : s1);
+            lObj.pointsFor += (w === p1 ? pts2 : pts1);
+            lObj.pointDiff += (w === p1 ? (pts2 - pts1) : (pts1 - pts2));
+          }
         }
       }
 
@@ -412,7 +690,7 @@
     }
 
     function rebuildPool() {
-      const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawMatches);
+      const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawRootData);
       const combined = [];
 
       for (const name of uniqueWinners) {
@@ -441,19 +719,22 @@
     function getAvailableSlots() {
       const slots = [];
       for (const m of bracket) {
-        if (!m.p1) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", label: `المباراة رقم (${m.matchNumber}) — الطرف الأول` });
-        if (!m.p2) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", label: `المباراة رقم (${m.matchNumber}) — الطرف الثاني` });
+        if (!m.p1) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", label: `المباراة (${m.matchNumber}) — الطرف الأول` });
+        if (!m.p2) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", label: `المباراة (${m.matchNumber}) — الطرف الثاني` });
       }
       return slots;
     }
 
     function renderPool() {
       const placed = getPlacedNamesSet();
+      const unplacedCount = pool.filter(p => !placed.has(p.name)).length;
+      syncBallsVisual(unplacedCount);
+
       poolCountEl.textContent = `${pool.length} / 16`;
       playerPoolEl.innerHTML = "";
 
       if (pool.length === 0) {
-        playerPoolEl.innerHTML = `<div class="sub">لا توجد نتائج فائزين مسجلة بعد في Firebase؛ يمكنك إضافة الأسماء يدوياً للبدء.</div>`;
+        playerPoolEl.innerHTML = `<div class="sub">بانتظار حسم المباريات في الموقع الرئيسي أو إضافة أسماء تجريبية من الأسفل.</div>`;
         return;
       }
 
@@ -466,7 +747,7 @@
         if (p.type === "manual" && !isPlaced) {
           const delBtn = document.createElement("button");
           delBtn.textContent = "×";
-          delBtn.title = "حذف اللاعب اليدوي";
+          delBtn.title = "حذف اللاعب";
           delBtn.onclick = () => {
             manualPlayers = manualPlayers.filter(x => x !== p.name);
             rebuildPool();
@@ -484,7 +765,7 @@
 
       for (const m of bracket) {
         const card = document.createElement("div");
-        card.className = "match-card";
+        card.className = `match-card ${lastUpdatedMatch === m.matchNumber ? "highlight" : ""}`;
         card.innerHTML = `
           <div class="match-title">
             <span>المباراة رقم (${m.matchNumber})</span>
@@ -519,9 +800,24 @@
       updateButtons();
     }
 
-    function spinAnimation(durationMs, onTick, onFinish) {
+    function showBallPop(tagText, mainText, isSlotMode) {
+      drawnBallTag.textContent = tagText;
+      drawnBallText.textContent = mainText;
+      drawnBallCard.classList.toggle("slot-mode", Boolean(isSlotMode));
+      drawnBallOverlay.classList.add("show");
+    }
+
+    function hideBallPop() {
+      drawnBallOverlay.classList.remove("show");
+    }
+
+    function spinBowlAnimation(durationMs, statusLabel, onTick, onFinish) {
       isSpinning = true;
+      hideBallPop();
+      bowlTurbulence = 3.6; // تقليب سريع للكرات داخل الوعاء
+      bowlStatusText.textContent = statusLabel;
       updateButtons();
+
       const start = performance.now();
       function frame(now) {
         const elapsed = now - start;
@@ -529,10 +825,11 @@
           onTick();
           requestAnimationFrame(frame);
         } else {
-          const result = onFinish();
+          bowlTurbulence = 0.35; // تهدئة الكرات بعد خروج الكرة
+          bowlStatusText.textContent = "تم سحب الكرة!";
+          onFinish();
           isSpinning = false;
           updateButtons();
-          return result;
         }
       }
       requestAnimationFrame(frame);
@@ -543,8 +840,9 @@
       const candidates = pool.filter(p => !placed.has(p.name));
       if (candidates.length === 0) return;
 
-      spinAnimation(
-        850,
+      spinBowlAnimation(
+        1300,
+        "جاري تدوير الكرات لاختيار اللاعب...",
         () => {
           const rand = candidates[Math.floor(Math.random() * candidates.length)];
           currentPlayerEl.textContent = rand.name;
@@ -553,7 +851,8 @@
           const chosen = candidates[Math.floor(Math.random() * candidates.length)];
           pendingPlayer = chosen.name;
           currentPlayerEl.textContent = chosen.name;
-          currentSlotEl.textContent = "جاهز لسحب المباراة والطرف";
+          currentSlotEl.textContent = "اضغط سحب رقم المباراة والطرف";
+          showBallPop("اللاعب المسحوب", chosen.name, false);
           if (callback) callback(chosen.name);
         }
       );
@@ -563,8 +862,9 @@
       const slots = getAvailableSlots();
       if (!pendingPlayer || slots.length === 0) return;
 
-      spinAnimation(
-        850,
+      spinBowlAnimation(
+        1300,
+        "جاري تدوير الكرات لتحديد المباراة والطرف...",
         () => {
           const randSlot = slots[Math.floor(Math.random() * slots.length)];
           currentSlotEl.textContent = randSlot.label;
@@ -572,7 +872,9 @@
         () => {
           const chosenSlot = slots[Math.floor(Math.random() * slots.length)];
           bracket[chosenSlot.matchIndex][chosenSlot.side] = pendingPlayer;
+          lastUpdatedMatch = chosenSlot.matchNumber;
           currentSlotEl.textContent = chosenSlot.label;
+          showBallPop(pendingPlayer, chosenSlot.label, true);
           pendingPlayer = null;
           renderAll();
           if (callback) callback(chosenSlot);
@@ -589,15 +891,15 @@
         const remainingPlayers = pool.filter(p => !placed.has(p.name));
         const remainingSlots = getAvailableSlots();
         if (remainingPlayers.length === 0 || remainingSlots.length === 0) {
-          showToast("اكتملت القرعة لجميع اللاعبين المتاحين");
+          showToast("اكتملت القرعة لجميع اللاعبين المتاحين!");
           return;
         }
         drawRandomPlayer(() => {
           setTimeout(() => {
             drawRandomSlot(() => {
-              setTimeout(runPair, 350);
+              setTimeout(runPair, 900);
             });
-          }, 250);
+          }, 800);
         });
       };
       runPair();
@@ -607,10 +909,31 @@
       if (isSpinning) return;
       bracket = createEmptyBracket();
       pendingPlayer = null;
+      lastUpdatedMatch = null;
+      hideBallPop();
+      bowlStatusText.textContent = "الكرات جاهزة داخل الوعاء";
       currentPlayerEl.textContent = "—";
       currentSlotEl.textContent = "—";
       renderAll();
-      showToast("تم تصفير جدول القرعة");
+      showToast("تم تصفير جدول القرعة محلياً");
+    });
+
+    clearSavedDrawBtn.addEventListener("click", async () => {
+      if (isSpinning) return;
+      try {
+        await remove(drawRef);
+        bracket = createEmptyBracket();
+        manualPlayers = [];
+        pendingPlayer = null;
+        lastUpdatedMatch = null;
+        hideBallPop();
+        currentPlayerEl.textContent = "—";
+        currentSlotEl.textContent = "—";
+        rebuildPool();
+        showToast("تم مسح القرعة التجريبية من Firebase بالكامل");
+      } catch (err) {
+        showToast("تعذر المسح من السحابة: " + err.message);
+      }
     });
 
     addManualBtn.addEventListener("click", () => {
@@ -663,10 +986,10 @@
       showToast("تم تحديث قائمة اللاعبين");
     });
 
-    onValue(matchesRef, (snap) => {
+    onValue(rootRef, (snap) => {
       syncBadge.textContent = "متصل بـ Firebase";
       syncBadge.classList.remove("offline");
-      rawMatches = snap.val() || [];
+      rawRootData = snap.val() || {};
       rebuildPool();
     }, () => {
       syncBadge.textContent = "غير متصل بـ Firebase";
