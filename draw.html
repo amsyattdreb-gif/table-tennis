@@ -43,7 +43,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
@@ -112,6 +112,27 @@
       background: var(--amber-soft);
       color: #92400e;
       border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .view-notice {
+      background: #e0f2fe;
+      border: 1px solid rgba(2, 132, 199, 0.35);
+      color: var(--sky-dark);
+      border-radius: 14px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .view-notice.admin-active {
+      background: var(--emerald-soft);
+      border-color: rgba(5, 150, 105, 0.35);
+      color: #065f46;
     }
 
     .quota-strip {
@@ -529,6 +550,11 @@
       </div>
     </header>
 
+    <div id="viewNotice" class="view-notice">
+      <span id="viewNoticeText">👁️ وضع التصفح فقط: يمكنك الاطلاع على الجداول والمواعيد، وأدوات السحب والتعديل متاحة للمشرف فقط.</span>
+      <button id="adminToggleBtn" class="btn-ghost" style="padding:6px 12px;font-size:0.82rem;">🔐 دخول المشرف</button>
+    </div>
+
     <section class="quota-strip">
       <div class="quota-card">
         <span class="q-label">🏅 فائزو الدور الثاني</span>
@@ -648,8 +674,12 @@
     const db = getDatabase(app);
     const matchesRef = ref(db, "table_tennis_tournament/matches");
     const drawRef = ref(db, "table_tennis_tournament/round32_draw");
+    const pinRef = ref(db, "table_tennis_tournament/pin");
 
     const syncBadge = document.getElementById("syncBadge");
+    const viewNotice = document.getElementById("viewNotice");
+    const viewNoticeText = document.getElementById("viewNoticeText");
+    const adminToggleBtn = document.getElementById("adminToggleBtn");
     const playerPoolEl = document.getElementById("playerPool");
     const poolCountEl = document.getElementById("poolCount");
     const winnersCountEl = document.getElementById("winnersCount");
@@ -679,6 +709,8 @@
     const drawnBallTag = document.getElementById("drawnBallTag");
     const drawnBallText = document.getElementById("drawnBallText");
 
+    let isAdmin = sessionStorage.getItem("tt_is_admin") === "1";
+    let adminPin = "1234";
     let rawMatchesData = [];
     let manualPlayers = [];
     let pool = [];
@@ -840,6 +872,44 @@
       showToast._t = setTimeout(() => { toast.style.display = "none"; }, 3000);
     }
 
+    function applyAdminModeUI() {
+      sessionStorage.setItem("tt_is_admin", isAdmin ? "1" : "0");
+      viewNotice.classList.toggle("admin-active", isAdmin);
+      if (isAdmin) {
+        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: يمكنك إضافة اللاعبين، إجراء القرعة، وحفظ البيانات.";
+        adminToggleBtn.textContent = "خروج المشرف (تصفح فقط)";
+      } else {
+        viewNoticeText.textContent = "👁️ وضع التصفح فقط: متاح للجميع للاطلاع على القوائم والمواعيد، والتعديل متاح للمشرف فقط.";
+        adminToggleBtn.textContent = "🔐 دخول المشرف";
+      }
+      manualInput.disabled = !isAdmin;
+      addManualBtn.disabled = !isAdmin;
+      resetDrawBtn.disabled = !isAdmin;
+      saveDrawBtn.disabled = !isAdmin;
+      clearSavedDrawBtn.disabled = !isAdmin;
+      renderPool();
+      updateButtons();
+    }
+
+    adminToggleBtn.addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        pendingPlayer = null;
+        applyAdminModeUI();
+        showToast("تم التحويل إلى وضع التصفح فقط");
+      } else {
+        const entered = prompt("أدخل رمز المشرف السري:");
+        if (entered === null) return;
+        if (entered.trim() === String(adminPin)) {
+          isAdmin = true;
+          applyAdminModeUI();
+          showToast("تم تفعيل صلاحية المشرف على صفحة القرعة");
+        } else {
+          showToast("رمز المشرف غير صحيح");
+        }
+      }
+    });
+
     function parseScore(val) {
       if (val === "" || val === null || val === undefined) return null;
       const n = Number(val);
@@ -955,7 +1025,7 @@
       playerPoolEl.innerHTML = "";
 
       if (pool.length === 0) {
-        playerPoolEl.innerHTML = `<div class="sub">سيتم سحب فائزي الدور الثاني وأفضل 6 خاسرين تلقائياً من Firebase، ويمكنك إضافة لاعبين يدوياً لإكمال 32 لاعباً.</div>`;
+        playerPoolEl.innerHTML = `<div class="sub">سيتم سحب فائزي الدور الثاني وأفضل 6 خاسرين تلقائياً من Firebase، ويمكن للمشرف إضافة لاعبين يدوياً لإكمال 32 لاعباً.</div>`;
         return;
       }
 
@@ -965,7 +1035,7 @@
         div.className = `chip ${p.type} ${isPlaced ? "placed" : ""}`;
         const tag = p.type === "winner" ? "فائز" : p.type === "loser" ? "أفضل خاسر" : "يدوي";
         div.innerHTML = `<span>${p.name} <small>(${tag})</small></span>`;
-        if (p.type === "manual" && !isPlaced) {
+        if (isAdmin && p.type === "manual" && !isPlaced) {
           const delBtn = document.createElement("button");
           delBtn.textContent = "×";
           delBtn.title = "حذف اللاعب";
@@ -1105,9 +1175,14 @@
       const unplacedPlayers = pool.filter(p => !placed.has(p.name) && p.name !== pendingPlayer);
       const slots = getAvailableSlots();
 
-      pickPlayerBtn.disabled = isSpinning || Boolean(pendingPlayer) || unplacedPlayers.length === 0 || slots.length === 0;
-      pickSlotBtn.disabled = isSpinning || !pendingPlayer || slots.length === 0;
-      autoStepBtn.disabled = isSpinning || slots.length === 0 || (pool.filter(p => !placed.has(p.name)).length === 0);
+      pickPlayerBtn.disabled = !isAdmin || isSpinning || Boolean(pendingPlayer) || unplacedPlayers.length === 0 || slots.length === 0;
+      pickSlotBtn.disabled = !isAdmin || isSpinning || !pendingPlayer || slots.length === 0;
+      autoStepBtn.disabled = !isAdmin || isSpinning || slots.length === 0 || (pool.filter(p => !placed.has(p.name)).length === 0);
+      resetDrawBtn.disabled = !isAdmin || isSpinning;
+      saveDrawBtn.disabled = !isAdmin;
+      clearSavedDrawBtn.disabled = !isAdmin;
+      manualInput.disabled = !isAdmin;
+      addManualBtn.disabled = !isAdmin;
     }
 
     function renderAll() {
@@ -1153,6 +1228,7 @@
     }
 
     function drawRandomPlayer(callback) {
+      if (!isAdmin) return;
       const placed = getPlacedNamesSet();
       const candidates = pool.filter(p => !placed.has(p.name));
       if (candidates.length === 0) return;
@@ -1176,6 +1252,7 @@
     }
 
     function drawRandomSlot(callback) {
+      if (!isAdmin) return;
       const slots = getAvailableSlots();
       if (!pendingPlayer || slots.length === 0) return;
 
@@ -1203,7 +1280,9 @@
     pickSlotBtn.addEventListener("click", () => drawRandomSlot());
 
     autoStepBtn.addEventListener("click", () => {
+      if (!isAdmin) return;
       const runPair = () => {
+        if (!isAdmin) return;
         const placed = getPlacedNamesSet();
         const remainingPlayers = pool.filter(p => !placed.has(p.name));
         const remainingSlots = getAvailableSlots();
@@ -1223,7 +1302,7 @@
     });
 
     resetDrawBtn.addEventListener("click", () => {
-      if (isSpinning) return;
+      if (!isAdmin || isSpinning) return;
       bracket = createEmptyBracket();
       pendingPlayer = null;
       lastUpdatedMatch = null;
@@ -1236,7 +1315,7 @@
     });
 
     clearSavedDrawBtn.addEventListener("click", async () => {
-      if (isSpinning) return;
+      if (!isAdmin || isSpinning) return;
       try {
         await remove(drawRef);
         bracket = createEmptyBracket();
@@ -1254,6 +1333,7 @@
     });
 
     addManualBtn.addEventListener("click", () => {
+      if (!isAdmin) return;
       const val = manualInput.value.trim();
       if (!val) return;
       if (pool.length >= 32 && !pool.some(x => x.name === val)) {
@@ -1273,6 +1353,7 @@
     });
 
     saveDrawBtn.addEventListener("click", async () => {
+      if (!isAdmin) return;
       try {
         await set(drawRef, {
           updatedAt: new Date().toISOString(),
@@ -1338,6 +1419,10 @@
       showToast("تم تحديث قائمة المشاركين");
     });
 
+    onValue(pinRef, (snap) => {
+      if (snap.val()) adminPin = String(snap.val());
+    });
+
     onValue(matchesRef, (snap) => {
       syncBadge.textContent = "متصل بـ Firebase";
       syncBadge.classList.remove("offline");
@@ -1365,6 +1450,7 @@
       }
     });
 
+    applyAdminModeUI();
     renderAll();
   </script>
 </body>
