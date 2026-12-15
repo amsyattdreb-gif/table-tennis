@@ -541,7 +541,7 @@
         </div>
         <div>
           <h1>قرعة دور الـ 32 والأدوار الإقصائية — بطولة تنس الطاولة</h1>
-          <div class="sub">32 لاعباً (22 فائزاً + أفضل 6 خاسرين + 6 إضافات يدوية) موزعين على 16 مباراة بالقرعة ثم تأهل تلقائي للنهائي</div>
+          <div class="sub">32 لاعباً (22 فائزاً + أفضل 4 خاسرين + 6 إضافات يدوية) موزعين على 16 مباراة بالقرعة ثم تأهل تلقائي للنهائي</div>
         </div>
       </div>
       <div class="header-actions">
@@ -562,7 +562,7 @@
       </div>
       <div class="quota-card">
         <span class="q-label">⭐ أفضل الخاسرين</span>
-        <span class="q-val" id="losersCount">0 / 6</span>
+        <span class="q-val" id="losersCount">0 / 4</span>
       </div>
       <div class="quota-card">
         <span class="q-label">✍️ إضافة يدوية</span>
@@ -581,7 +581,7 @@
           <span class="pill" id="poolCount">0 / 32</span>
         </h2>
         <div class="sub" style="margin-bottom:10px;">
-          أخضر: فائز من الدور الثاني (حتى 22) | أزرق: أفضل 6 خاسرين | أصفر: إضافة يدوية (حتى 6 لإكمال 32)
+          أخضر: فائز من الدور الثاني (حتى 22) | أزرق: أفضل 4 خاسرين | أصفر: إضافة يدوية (حتى 6 لإكمال 32)
         </div>
         <div id="playerPool" class="player-list"></div>
         <div class="add-row">
@@ -912,12 +912,21 @@
 
     function parseScore(val) {
       if (val === "" || val === null || val === undefined) return null;
-      const n = Number(val);
+      const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+      const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+      const str = String(val).trim()
+        .replace(/[٠-٩]/g, d => String(arabicDigits.indexOf(d)))
+        .replace(/[۰-۹]/g, d => String(persianDigits.indexOf(d)));
+      if (str === "" || str === "-") return null;
+      const n = Number(str);
       return Number.isNaN(n) ? null : n;
     }
 
     function extractPlayersFromMatches(matchesData) {
-      const list = Array.isArray(matchesData) ? matchesData : Object.values(matchesData || {});
+      const list = Array.isArray(matchesData)
+        ? matchesData.filter(Boolean)
+        : Object.values(matchesData || {}).filter(Boolean);
+
       const winners = [];
       const losersStats = new Map();
 
@@ -931,15 +940,10 @@
         return losersStats.get(clean);
       };
 
-      const hasRound2 = list.some(m => m && m.round && String(m.round).includes("الثاني"));
-      const targetMatches = hasRound2
-        ? list.filter(m => m && m.round && String(m.round).includes("الثاني"))
-        : list;
-
-      for (const m of targetMatches) {
-        if (!m) continue;
+      for (const m of list) {
         const p1 = (m.player1 || "").trim();
         const p2 = (m.player2 || "").trim();
+        if (!p1 && !p2) continue;
 
         const setPairs = [
           [parseScore(m.s1p1), parseScore(m.s1p2)],
@@ -947,9 +951,10 @@
           [parseScore(m.s3p1), parseScore(m.s3p2)]
         ];
 
-        let s1 = 0, s2 = 0, pts1 = 0, pts2 = 0;
+        let s1 = 0, s2 = 0, pts1 = 0, pts2 = 0, playedSets = 0;
         for (const [a, b] of setPairs) {
           if (a !== null && b !== null && (a > 0 || b > 0)) {
+            playedSets++;
             pts1 += a;
             pts2 += b;
             if (a > b) s1++;
@@ -957,11 +962,13 @@
           }
         }
 
-        if (s1 >= 2 && p1) {
+        if (playedSets === 0) continue;
+
+        if (s1 > s2 && p1) {
           winners.push(p1);
           const l2 = ensureLoser(p2);
           if (l2) { l2.setsWon += s2; l2.pointsFor += pts2; l2.pointDiff += (pts2 - pts1); }
-        } else if (s2 >= 2 && p2) {
+        } else if (s2 > s1 && p2) {
           winners.push(p2);
           const l1 = ensureLoser(p1);
           if (l1) { l1.setsWon += s1; l1.pointsFor += pts1; l1.pointDiff += (pts1 - pts2); }
@@ -969,28 +976,28 @@
       }
 
       const uniqueWinners = [...new Set(winners)].filter(Boolean).slice(0, 22);
-      const top6Losers = [...losersStats.values()]
+      const top4Losers = [...losersStats.values()]
         .filter(x => !uniqueWinners.includes(x.name))
         .sort((a, b) => (b.setsWon - a.setsWon) || (b.pointDiff - a.pointDiff) || (b.pointsFor - a.pointsFor))
-        .slice(0, 6)
+        .slice(0, 4)
         .map(x => x.name);
 
-      return { uniqueWinners, top6Losers };
+      return { uniqueWinners, top4Losers };
     }
 
     function rebuildPool() {
-      const { uniqueWinners, top6Losers } = extractPlayersFromMatches(rawMatchesData);
+      const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawMatchesData);
       const validManual = manualPlayers
-        .filter(name => !uniqueWinners.includes(name) && !top6Losers.includes(name))
+        .filter(name => !uniqueWinners.includes(name) && !top4Losers.includes(name))
         .slice(0, 6);
 
       winnersCountEl.textContent = `${uniqueWinners.length} / 22`;
-      losersCountEl.textContent = `${top6Losers.length} / 6`;
+      losersCountEl.textContent = `${top4Losers.length} / 4`;
       manualCountEl.textContent = `${validManual.length} / 6`;
 
       const combined = [];
       for (const name of uniqueWinners) combined.push({ name, type: "winner" });
-      for (const name of top6Losers) combined.push({ name, type: "loser" });
+      for (const name of top4Losers) combined.push({ name, type: "loser" });
       for (const name of validManual) combined.push({ name, type: "manual" });
 
       pool = combined.slice(0, 32);
@@ -1025,7 +1032,7 @@
       playerPoolEl.innerHTML = "";
 
       if (pool.length === 0) {
-        playerPoolEl.innerHTML = `<div class="sub">سيتم سحب فائزي الدور الثاني وأفضل 6 خاسرين تلقائياً من Firebase، ويمكن للمشرف إضافة لاعبين يدوياً لإكمال 32 لاعباً.</div>`;
+        playerPoolEl.innerHTML = `<div class="sub">سيتم سحب فائزي الدور الثاني وأفضل 4 خاسرين تلقائياً من Firebase، ويمكن للمشرف إضافة 6 لاعبين يدوياً لإكمال 32 لاعباً.</div>`;
         return;
       }
 
