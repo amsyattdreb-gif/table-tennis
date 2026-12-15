@@ -17,6 +17,8 @@
       --emerald-soft: #dcfce7;
       --amber: #d97706;
       --amber-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
       --rose: #dc2626;
       --rose-soft: #fee2e2;
       --border: rgba(15, 23, 42, 0.11);
@@ -29,20 +31,20 @@
       background: var(--bg-grad);
       color: var(--ink);
       min-height: 100vh;
-      padding: 12px 16px 24px;
+      padding: 12px 16px 26px;
     }
-    .container { max-width: 1380px; margin: 0 auto; }
+    .container { max-width: 1400px; margin: 0 auto; }
 
     header {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 10px;
       box-shadow: var(--shadow);
       position: relative;
@@ -57,14 +59,10 @@
       width: 6px;
       background: linear-gradient(180deg, var(--sky), var(--emerald), var(--amber));
     }
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
     .brand-emblem {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: linear-gradient(135deg, #e0f2fe, #dcfce7);
       border: 1px solid rgba(2, 132, 199, 0.22);
@@ -72,53 +70,43 @@
       place-items: center;
       flex-shrink: 0;
     }
-    h1 { margin: 0 0 2px; font-size: 1.2rem; color: var(--ink); }
-    .sub { color: var(--muted); font-size: 0.82rem; font-weight: 500; }
+    h1 { margin: 0 0 2px; font-size: 1.15rem; color: var(--ink); }
+    .sub { color: var(--muted); font-size: 0.8rem; font-weight: 500; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
+      gap: 5px;
+      padding: 7px 12px;
       border-radius: 10px;
       background: #e0f2fe;
       color: var(--sky-dark);
       border: 1px solid rgba(2, 132, 199, 0.3);
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.84rem;
-      transition: all 0.16s ease;
+      font-size: 0.82rem;
     }
     .back-btn:hover { background: #bae6fd; }
     .badge {
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       background: var(--emerald-soft);
       color: #065f46;
       border: 1px solid rgba(5, 150, 105, 0.3);
     }
-    .badge.offline {
-      background: var(--amber-soft);
-      color: #92400e;
-      border-color: rgba(217, 119, 6, 0.35);
-    }
+    .badge.offline { background: var(--amber-soft); color: #92400e; border-color: rgba(217, 119, 6, 0.35); }
 
     .view-notice {
       background: #e0f2fe;
       border: 1px solid rgba(2, 132, 199, 0.35);
       color: var(--sky-dark);
       border-radius: 12px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       margin-bottom: 10px;
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
@@ -132,52 +120,84 @@
       color: #065f46;
     }
 
+    /* بطاقة اللائحة الفنية المصغرة القابلة للطي */
+    .charter-box {
+      background: var(--surface);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      font-size: 0.8rem;
+    }
+    .charter-summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--sky-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+    .charter-summary::-webkit-details-marker { display: none; }
+    .charter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .charter-item {
+      background: var(--surface-soft);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
     .quota-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    @media (max-width: 720px) {
-      .quota-strip { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 720px) { .quota-strip { grid-template-columns: repeat(2, 1fr); } }
     .quota-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 12px;
+      border-radius: 11px;
+      padding: 7px 11px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
-    .quota-card .q-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
-    .quota-card .q-val { font-size: 1.02rem; font-weight: 900; color: var(--sky-dark); }
+    .quota-card .q-label { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .quota-card .q-val { font-size: 0.98rem; font-weight: 900; color: var(--sky-dark); }
 
-    /* صف القرعة الرئيسي المدمج: الكرات + قائمة اللاعبين + جدول دور 32 في رؤية متقاربة */
+    /* مسرح القرعة المباشرة المدمج */
     .live-draw-stage {
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 365px 1fr;
       gap: 12px;
       margin-bottom: 14px;
       align-items: start;
     }
-    @media (max-width: 1040px) {
-      .live-draw-stage { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1060px) { .live-draw-stage { grid-template-columns: 1fr; } }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
     .panel h2 {
       margin: 0 0 8px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -185,12 +205,68 @@
       gap: 6px;
     }
     .pill {
-      font-size: 0.75rem;
-      padding: 3px 10px;
+      font-size: 0.73rem;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #e0f2fe;
       color: var(--sky-dark);
       font-weight: 800;
+    }
+
+    /* شريط التحكم في نظام المستويات والمؤثرات */
+    .mode-bar {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mode-label { font-size: 0.75rem; font-weight: 800; color: var(--ink); }
+    select {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(2, 132, 199, 0.35);
+      background: #ffffff;
+      color: var(--sky-dark);
+      cursor: pointer;
+      flex: 1;
+    }
+    .fx-toggles {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+    .fx-btn {
+      flex: 1;
+      font-size: 0.74rem;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .fx-btn.on {
+      background: #e0f2fe;
+      border-color: rgba(2, 132, 199, 0.45);
+      color: var(--sky-dark);
     }
 
     .player-list {
@@ -199,18 +275,18 @@
       gap: 5px;
       max-height: 155px;
       overflow-y: auto;
-      padding: 8px;
+      padding: 7px;
       background: var(--surface-soft);
-      border-radius: 11px;
+      border-radius: 10px;
       border: 1px solid var(--border);
     }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       border: 1px solid transparent;
     }
@@ -218,31 +294,37 @@
     .chip.loser { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
     .chip.manual { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
     .chip.replaced { box-shadow: inset 0 0 0 1.5px rgba(2, 132, 199, 0.55); }
-    .chip.placed { opacity: 0.42; text-decoration: line-through; }
+    .chip.placed { opacity: 0.4; text-decoration: line-through; }
+    .tier-badge {
+      font-size: 0.66rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 900;
+      cursor: pointer;
+      border: none;
+    }
+    .tier-badge.t1 { background: #7c3aed; color: #ffffff; }
+    .tier-badge.t2 { background: #0284c7; color: #ffffff; }
     .chip button.chip-action {
       background: rgba(15, 23, 42, 0.08);
       border: none;
       color: inherit;
       cursor: pointer;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 0 4px;
       border-radius: 5px;
       font-weight: 900;
     }
 
     .losers-transparency {
-      margin-top: 8px;
+      margin-top: 7px;
       background: #f0f9ff;
       border: 1px solid rgba(2, 132, 199, 0.22);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.75rem;
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 0.73rem;
     }
-    .losers-transparency-title {
-      font-weight: 900;
-      color: var(--sky-dark);
-      margin-bottom: 4px;
-    }
+    .losers-transparency-title { font-weight: 900; color: var(--sky-dark); margin-bottom: 3px; }
     .loser-stat-row {
       display: flex;
       justify-content: space-between;
@@ -257,56 +339,56 @@
       display: none;
       background: #fffbeb;
       border: 1px solid #f59e0b;
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-top: 8px;
-      gap: 6px;
+      border-radius: 9px;
+      padding: 7px 9px;
+      margin-top: 7px;
+      gap: 5px;
       flex-wrap: wrap;
       align-items: center;
     }
     .replace-box.show { display: flex; }
-    .replace-title {
-      width: 100%;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #92400e;
-    }
+    .replace-title { width: 100%; font-size: 0.76rem; font-weight: 800; color: #92400e; }
 
-    .add-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
+    .add-row { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
     input, button {
       font-family: inherit;
       border-radius: 9px;
       border: 1px solid var(--border);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
     input[type="text"] {
       flex: 1;
-      min-width: 130px;
-      padding: 7px 10px;
+      min-width: 120px;
+      padding: 6px 9px;
       background: var(--surface-soft);
       color: var(--ink);
     }
     button {
-      padding: 7px 11px;
+      padding: 7px 10px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.2s ease;
+      transition: transform 0.08s ease, opacity 0.2s ease, background 0.2s ease;
     }
     button:active:not(:disabled) { transform: scale(0.97); }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
 
     .btn-primary { background: var(--sky); color: #ffffff; border: none; }
     .btn-success { background: var(--emerald); color: #ffffff; border: none; }
+    .btn-stop {
+      background: #e11d48 !important;
+      color: #ffffff !important;
+      border: none !important;
+      animation: pulseStop 0.85s infinite alternate;
+    }
+    @keyframes pulseStop {
+      from { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      to { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+    }
     .btn-warn { background: var(--amber); color: #ffffff; border: none; }
     .btn-ghost { background: var(--surface-soft); color: var(--ink); }
     .btn-danger { background: var(--rose-soft); color: var(--rose); border-color: #fca5a5; }
 
-    /* وعاء الكرات المدمج */
+    /* وعاء الكرات */
     .bowl-wrapper {
       display: flex;
       flex-direction: column;
@@ -314,8 +396,8 @@
       background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
       border: 1px solid rgba(2, 132, 199, 0.22);
       border-radius: 13px;
-      padding: 10px;
-      margin-bottom: 10px;
+      padding: 9px;
+      margin-bottom: 8px;
     }
     .bowl-header {
       width: 100%;
@@ -323,19 +405,19 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 4px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
     }
     .bowl-stage {
       position: relative;
-      width: 176px;
-      height: 176px;
-      margin: 2px auto 8px;
+      width: 170px;
+      height: 170px;
+      margin: 2px auto 7px;
     }
     canvas#lotteryBowl {
-      width: 176px;
-      height: 176px;
+      width: 170px;
+      height: 170px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #ffffff 0%, #e0f2fe 58%, #bae6fd 100%);
       border: 3px solid #38bdf8;
@@ -351,19 +433,16 @@
       pointer-events: none;
       opacity: 0;
       transform: scale(0.35);
-      transition: all 0.3s cubic-bezier(0.22, 1.25, 0.36, 1);
+      transition: all 0.28s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
-    .drawn-ball-overlay.show {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .drawn-ball-overlay.show { opacity: 1; transform: scale(1); }
     .drawn-ball-card {
       background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fffbeb 70%, #fde68a 100%);
       color: var(--ink);
       border: 3px solid var(--amber);
       border-radius: 50%;
-      width: 132px;
-      height: 132px;
+      width: 128px;
+      height: 128px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -376,22 +455,22 @@
       background: radial-gradient(circle at 30% 25%, #ffffff 0%, #ecfdf5 70%, #a7f3d0 100%);
       border-color: var(--emerald);
     }
-    .drawn-ball-tag { font-size: 0.66rem; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
-    .drawn-ball-text { font-size: 0.86rem; font-weight: 900; color: var(--ink); line-height: 1.25; }
+    .drawn-ball-tag { font-size: 0.64rem; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+    .drawn-ball-text { font-size: 0.84rem; font-weight: 900; color: var(--ink); line-height: 1.22; }
 
     .rule-toggle {
       width: 100%;
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 9px;
+      padding: 5px 8px;
       border-radius: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .rule-toggle input { width: 14px; height: 14px; cursor: pointer; }
 
@@ -406,42 +485,41 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 7px 8px;
+      padding: 6px 7px;
       text-align: center;
     }
-    .roulette-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; font-weight: 700; }
-    .roulette-value { font-size: 0.88rem; font-weight: 900; color: var(--sky-dark); min-height: 20px; }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      justify-content: center;
+    .roulette-box.spinning-box {
+      border-color: var(--amber);
+      background: #fffbeb;
     }
+    .roulette-label { font-size: 0.68rem; color: var(--muted); margin-bottom: 2px; font-weight: 700; }
+    .roulette-value { font-size: 0.85rem; font-weight: 900; color: var(--sky-dark); min-height: 20px; }
 
-    /* شبكة مباريات دور الـ 32 المصغرة لتظهر كاملة بوضوح أثناء القرعة */
+    .controls { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+
+    /* شبكة مباريات دور الـ 32 المصغرة */
     .matches-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
-    @media (max-width: 1200px) {
-      .matches-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .matches-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1200px) { .matches-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .matches-grid { grid-template-columns: 1fr; } }
     .match-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 8px 9px;
+      padding: 7px 9px;
       transition: all 0.2s ease;
+    }
+    .match-card.opening-match {
+      border-color: rgba(217, 119, 6, 0.5);
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%);
     }
     .match-card.highlight {
       border-color: var(--emerald);
       background: #f0fdf4;
-      box-shadow: 0 0 0 2.5px rgba(5, 150, 105, 0.22);
+      box-shadow: 0 0 0 2.5px rgba(5, 150, 105, 0.25);
     }
     .match-title {
       font-weight: 900;
@@ -450,10 +528,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+    }
+    .opening-tag {
+      font-size: 0.64rem;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 1px 5px;
+      border-radius: 5px;
     }
     .match-date-badge {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: #92400e;
       background: var(--amber-soft);
       border: 1px solid #fcd34d;
@@ -472,7 +558,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 26px;
+      min-height: 25px;
       gap: 4px;
     }
     .slot:last-child { margin-bottom: 0; }
@@ -486,12 +572,12 @@
       box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.35);
     }
     @keyframes popSlot {
-      0% { transform: scale(0.96); }
-      60% { transform: scale(1.03); }
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.04); }
       100% { transform: scale(1); }
     }
-    .slot-side { font-size: 0.66rem; color: var(--muted); font-weight: 700; flex-shrink: 0; }
-    .slot-name { font-weight: 800; color: var(--ink); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-side { font-size: 0.65rem; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .slot-name { font-weight: 800; color: var(--ink); font-size: 0.79rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* شجرة الأدوار التالية */
     .knockout-stages {
@@ -500,23 +586,15 @@
       gap: 10px;
       margin-top: 8px;
     }
-    @media (max-width: 1150px) {
-      .knockout-stages { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 650px) {
-      .knockout-stages { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1150px) { .knockout-stages { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 650px) { .knockout-stages { grid-template-columns: 1fr; } }
     .stage-col {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 10px;
     }
-    .stage-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-    }
+    .stage-header { border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px; }
     .stage-header h3 { margin: 0 0 2px; font-size: 0.9rem; color: var(--sky-dark); font-weight: 900; }
     .stage-header .stage-date { font-size: 0.73rem; color: #92400e; font-weight: 800; }
     .ko-match {
@@ -553,6 +631,14 @@
     .ko-team small { color: var(--muted); font-weight: 700; font-size: 0.68rem; flex-shrink: 0; }
     .final-box { border: 2px solid #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
 
+    /* طبقة احتفالية القصاصات */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 120;
+    }
+
     .toast {
       position: fixed;
       bottom: 16px;
@@ -571,6 +657,8 @@
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
+
   <div class="container">
     <header>
       <div class="brand-box">
@@ -583,13 +671,13 @@
         </div>
         <div>
           <h1>قرعة دور الـ 32 والأدوار الإقصائية — بطولة تنس الطاولة</h1>
-          <div class="sub">32 لاعباً (22 فائزاً + أفضل 4 خاسرين + 6 إضافات يدوية) موزعين على 16 مباراة بالقرعة ثم تأهل تلقائي للنهائي</div>
+          <div class="sub">32 لاعباً (22 فائزاً + أفضل 4 خاسرين + 6 إضافات يدوية) • نظام قرعة تفاعلي حي</div>
         </div>
       </div>
       <div class="header-actions">
-        <button id="focusDrawBtn" class="btn-ghost" title="ضبط الرؤية على وعاء القرعة وجدول دور 32">🎯 رؤية القرعة والتسكين</button>
-        <a href="index.html" class="back-btn">🏠 العودة للصفحة الرئيسية</a>
-        <div id="syncBadge" class="badge offline">جاري الاتصال بـ Firebase...</div>
+        <button id="focusDrawBtn" class="btn-ghost" title="تركيز الرؤية على منطقة القرعة والتسكين">🎯 رؤية القرعة والتسكين</button>
+        <a href="index.html" class="back-btn">🏠 الرئيسية</a>
+        <div id="syncBadge" class="badge offline">جاري الاتصال...</div>
       </div>
     </header>
 
@@ -597,6 +685,20 @@
       <span id="viewNoticeText">👁️ وضع التصفح فقط: يمكنك الاطلاع على الجداول والمواعيد، وأدوات السحب والتعديل متاحة للمشرف فقط.</span>
       <button id="adminToggleBtn" class="btn-ghost" style="padding:5px 11px;font-size:0.78rem;">🔐 دخول المشرف</button>
     </div>
+
+    <!-- بطاقة اللائحة الفنية المصغرة -->
+    <details class="charter-box">
+      <summary class="charter-summary">
+        <span>📜 اللائحة الفنية ونظام القرعة والتأهل (اضغط للعرض / الإخفاء)</span>
+        <span class="pill">الأربعاء 16 ديسمبر 2026</span>
+      </summary>
+      <div class="charter-grid">
+        <div class="charter-item"><strong>1. تكوين الـ 32 لاعباً:</strong> 22 فائزاً من الدور الثاني + أفضل 4 خاسرين + 6 إضافات يدوية.</div>
+        <div class="charter-item"><strong>2. معيار أفضل 4 خاسرين:</strong> عدد الأشواط المكتسبة، ثم فارق النقاط، ثم إجمالي النقاط المسجلة.</div>
+        <div class="charter-item"><strong>3. خيارات التصنيف:</strong> قرعة عشوائية مفتوحة، أو تصنيف لمستويين (المستوى الأول 16 لاعباً والمستوى الثاني 16 لاعباً) تلقائياً أو باختيار المشرف.</div>
+        <div class="charter-item"><strong>4. نظام السحب الحي:</strong> اضغط لبدء دوران الكرات، واضغط مرة أخرى لإيقاف السحب وتثبيت اللاعب أو موقع المباراة.</div>
+      </div>
+    </details>
 
     <section class="quota-strip">
       <div class="quota-card">
@@ -617,7 +719,6 @@
       </div>
     </section>
 
-    <!-- مرحلة القرعة المباشرة: وعاء الكرات + قائمة اللاعبين بجانب جدول الـ 16 مباراة -->
     <div id="liveDrawSection" class="live-draw-stage">
       <div>
         <section class="panel" style="margin-bottom:10px;">
@@ -626,14 +727,30 @@
             <span class="pill" id="drawnCount">0 / 32 مسكّن</span>
           </h2>
 
+          <!-- خيارات التصنيف والمؤثرات الصوتية والحركية -->
+          <div class="mode-bar">
+            <div class="mode-row">
+              <span class="mode-label">⚖️ نظام القرعة:</span>
+              <select id="seedingModeSelect">
+                <option value="random">عشوائية مفتوحة (وعاء واحد للجميع)</option>
+                <option value="auto_seeded">مستويات تلقائية حسب النتائج (م1 × م2)</option>
+                <option value="manual_seeded">مستويات يدوية باختيار المشرف (م1 × م2)</option>
+              </select>
+            </div>
+            <div class="fx-toggles">
+              <button type="button" id="toggleSoundBtn" class="fx-btn on">🔊 الصوت: مفعّل</button>
+              <button type="button" id="toggleMotionBtn" class="fx-btn on">✨ الحركة: مفعّلة</button>
+            </div>
+          </div>
+
           <div class="bowl-wrapper">
             <div class="bowl-header">
-              <span id="bowlStatusText">الكرات جاهزة داخل الوعاء</span>
+              <span id="bowlStatusText">جاهز لبدء الدوران</span>
               <span id="ballsInBowlCount">0 كرة</span>
             </div>
 
             <div class="bowl-stage">
-              <canvas id="lotteryBowl" width="176" height="176"></canvas>
+              <canvas id="lotteryBowl" width="170" height="170"></canvas>
               <div id="drawnBallOverlay" class="drawn-ball-overlay">
                 <div id="drawnBallCard" class="drawn-ball-card">
                   <div id="drawnBallTag" class="drawn-ball-tag">كرة القرعة</div>
@@ -648,20 +765,20 @@
             </label>
 
             <div class="roulette-grid">
-              <div class="roulette-box">
+              <div class="roulette-box" id="playerBoxCard">
                 <div class="roulette-label">1) اللاعب المسحوب</div>
                 <div class="roulette-value" id="currentPlayerDisplay">—</div>
               </div>
-              <div class="roulette-box">
+              <div class="roulette-box" id="slotBoxCard">
                 <div class="roulette-label">2) المباراة والطرف</div>
                 <div class="roulette-value" id="currentSlotDisplay">—</div>
               </div>
             </div>
 
             <div class="controls">
-              <button class="btn-primary" id="pickPlayerBtn">🎱 سحب لاعب</button>
-              <button class="btn-success" id="pickSlotBtn" disabled>🎯 سحب الموقع</button>
-              <button class="btn-warn" id="autoStepBtn">⚡ سحب متتابع</button>
+              <button class="btn-primary" id="pickPlayerBtn">🎱 ابدأ دوران سحب اللاعب</button>
+              <button class="btn-success" id="pickSlotBtn" disabled>🎯 ابدأ دوران سحب الموقع</button>
+              <button class="btn-warn" id="autoStepBtn">⚡ سحب آلي للكل</button>
               <button class="btn-ghost" id="undoLastBtn" disabled>↩ تراجع</button>
               <button class="btn-danger" id="resetDrawBtn">↺ تصفير</button>
             </div>
@@ -676,9 +793,12 @@
 
         <section class="panel" style="margin-bottom:0;">
           <h2>
-            <span>قائمة المشاركين</span>
+            <span>قائمة المشاركين والمستويات</span>
             <span class="pill" id="poolCount">0 / 32</span>
           </h2>
+          <div class="sub" style="margin-bottom:6px;font-size:0.74rem;">
+            م1: المستوى الأول (16) • م2: المستوى الثاني (16) • اضغط ⇄ لاستبدال لاعب
+          </div>
           <div id="playerPool" class="player-list"></div>
           <div id="losersTransparencyBox" class="losers-transparency"></div>
 
@@ -734,7 +854,7 @@
     const drawRef = ref(db, "table_tennis_tournament/round32_draw");
     const pinRef = ref(db, "table_tennis_tournament/pin");
 
-    const DRAFT_STORAGE_KEY = "tt_round32_draft_v1";
+    const DRAFT_STORAGE_KEY = "tt_round32_draft_v2";
 
     const syncBadge = document.getElementById("syncBadge");
     const focusDrawBtn = document.getElementById("focusDrawBtn");
@@ -754,6 +874,8 @@
     const knockoutContainerEl = document.getElementById("knockoutContainer");
     const currentPlayerEl = document.getElementById("currentPlayerDisplay");
     const currentSlotEl = document.getElementById("currentSlotDisplay");
+    const playerBoxCard = document.getElementById("playerBoxCard");
+    const slotBoxCard = document.getElementById("slotBoxCard");
     const pickPlayerBtn = document.getElementById("pickPlayerBtn");
     const pickSlotBtn = document.getElementById("pickSlotBtn");
     const autoStepBtn = document.getElementById("autoStepBtn");
@@ -766,6 +888,9 @@
     const addManualBtn = document.getElementById("addManualBtn");
     const reloadFirebaseBtn = document.getElementById("reloadFirebaseBtn");
     const avoidRematchToggle = document.getElementById("avoidRematchToggle");
+    const seedingModeSelect = document.getElementById("seedingModeSelect");
+    const toggleSoundBtn = document.getElementById("toggleSoundBtn");
+    const toggleMotionBtn = document.getElementById("toggleMotionBtn");
 
     const replaceBox = document.getElementById("replaceBox");
     const replaceTitle = document.getElementById("replaceTitle");
@@ -782,6 +907,11 @@
 
     let isAdmin = sessionStorage.getItem("tt_is_admin") === "1";
     let adminPin = "1234";
+    let soundEnabled = true;
+    let motionEnabled = true;
+    let seedingMode = "random"; // "random" | "auto_seeded" | "manual_seeded"
+    let manualTierOverrides = new Map(); // playerName -> 1 | 2
+
     let rawMatchesData = [];
     let manualPlayers = [];
     let replacementsMap = new Map();
@@ -789,41 +919,167 @@
     let latestTop4LoserObjects = [];
     let activeReplaceOriginal = null;
     let pool = [];
-    let pendingPlayer = null;
-    let isSpinning = false;
+    let pendingPlayer = null; // { name, tier }
+    let spinMode = null; // null | "player" | "slot" | "auto"
+    let spinIntervalId = null;
+    let currentSpinPreview = null;
     let lastUpdatedSlotKey = null;
     let lastUpdatedMatch = null;
     let drawHistoryStack = [];
     let bracket = createEmptyBracket();
 
-    focusDrawBtn.addEventListener("click", () => {
-      liveDrawSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    /* ---- محرك الصوت التفاعلي (Web Audio API) ---- */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTickSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520 + Math.random() * 240, ctx.currentTime);
+      gain.gain.setValueAtTime(0.05, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.05);
+    }
+
+    function playRevealSound(isPlacement) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const notes = isPlacement ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37, 659.25];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        const t0 = ctx.currentTime + idx * 0.065;
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.09, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.24);
+      });
+    }
+
+    /* ---- احتفالية قصاصات خفيفة عند التسكين ---- */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfettiBurst() {
+      if (!motionEnabled) return;
+      const colors = ["#0284c7", "#059669", "#f59e0b", "#e11d48", "#7c3aed"];
+      for (let i = 0; i < 42; i++) {
+        confettiParticles.push({
+          x: window.innerWidth * 0.55 + (Math.random() - 0.5) * 260,
+          y: window.innerHeight * 0.35,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -Math.random() * 7 - 2,
+          size: 5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          alpha: 1
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.alpha -= 0.022;
+        if (p.alpha <= 0) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+        cCtx.globalAlpha = p.alpha;
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+      }
+      cCtx.globalAlpha = 1;
+      requestAnimationFrame(animateConfetti);
+    }
+    requestAnimationFrame(animateConfetti);
+
+    toggleSoundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      toggleSoundBtn.classList.toggle("on", soundEnabled);
+      toggleSoundBtn.textContent = soundEnabled ? "🔊 الصوت: مفعّل" : "🔇 الصوت: مكتوم";
+      if (soundEnabled) playTickSound();
     });
 
+    toggleMotionBtn.addEventListener("click", () => {
+      motionEnabled = !motionEnabled;
+      toggleMotionBtn.classList.toggle("on", motionEnabled);
+      toggleMotionBtn.textContent = motionEnabled ? "✨ الحركة: مفعّلة" : "⏸️ الحركة: متوقفة";
+    });
+
+    seedingModeSelect.addEventListener("change", () => {
+      if (!isAdmin || spinMode) return;
+      seedingMode = seedingModeSelect.value;
+      saveDraftLocally();
+      rebuildPool();
+      const labels = {
+        random: "تم التفعيل: قرعة عشوائية مفتوحة",
+        auto_seeded: "تم التفعيل: مستويات تلقائية حسب النتائج (م1 × م2)",
+        manual_seeded: "تم التفعيل: مستويات يدوية — اضغط شارة (م1/م2) على اللاعب لتبديل مستواه"
+      };
+      showToast(labels[seedingMode]);
+    });
+
+    focusDrawBtn.addEventListener("click", () => {
+      liveDrawSection.scrollIntoView({ behavior: motionEnabled ? "smooth" : "auto", block: "start" });
+    });
+
+    /* ---- وعاء الكرات التفاعلي ---- */
     const canvas = document.getElementById("lotteryBowl");
     const ctx = canvas.getContext("2d");
-    const SIZE = 176;
-    const R_BOWL = 82;
-    const CENTER = 88;
+    const SIZE = 170;
+    const R_BOWL = 79;
+    const CENTER = 85;
     const BALL_COLORS = [
       "#0284c7", "#059669", "#d97706", "#e11d48",
       "#7c3aed", "#0d9488", "#ea580c", "#2563eb"
     ];
     let balls = [];
-    let bowlTurbulence = 0.3;
+    let bowlTurbulence = 0.25;
 
     function syncBallsVisual(count) {
       const target = Math.max(0, Math.min(32, count));
       ballsInBowlCount.textContent = `${target} كرة`;
       while (balls.length < target) {
         const angle = Math.random() * Math.PI * 2;
-        const dist = Math.random() * 48;
+        const dist = Math.random() * 46;
         balls.push({
           x: CENTER + Math.cos(angle) * dist,
           y: CENTER + Math.sin(angle) * dist,
           vx: (Math.random() - 0.5) * 2.2,
           vy: (Math.random() - 0.5) * 2.2,
-          r: 10,
+          r: 9.8,
           num: balls.length + 1,
           color: BALL_COLORS[balls.length % BALL_COLORS.length]
         });
@@ -834,27 +1090,28 @@
 
     function animateBowl() {
       ctx.clearRect(0, 0, SIZE, SIZE);
+      const effectiveTurb = motionEnabled ? bowlTurbulence : 0.05;
 
       for (let i = 0; i < balls.length; i++) {
         const b = balls[i];
-        if (bowlTurbulence > 1) {
-          b.vx += (Math.random() - 0.5) * bowlTurbulence;
-          b.vy += (Math.random() - 0.5) * bowlTurbulence - 0.25;
-        } else {
-          b.vy += 0.12;
-          b.vx *= 0.985;
-          b.vy *= 0.985;
+        if (motionEnabled) {
+          if (effectiveTurb > 1) {
+            b.vx += (Math.random() - 0.5) * effectiveTurb;
+            b.vy += (Math.random() - 0.5) * effectiveTurb - 0.25;
+          } else {
+            b.vy += 0.12;
+            b.vx *= 0.985;
+            b.vy *= 0.985;
+          }
+          const maxSpeed = effectiveTurb > 1 ? 8.8 : 1.8;
+          const speed = Math.hypot(b.vx, b.vy);
+          if (speed > maxSpeed) {
+            b.vx = (b.vx / speed) * maxSpeed;
+            b.vy = (b.vy / speed) * maxSpeed;
+          }
+          b.x += b.vx;
+          b.y += b.vy;
         }
-
-        const maxSpeed = bowlTurbulence > 1 ? 8.5 : 1.9;
-        const speed = Math.hypot(b.vx, b.vy);
-        if (speed > maxSpeed) {
-          b.vx = (b.vx / speed) * maxSpeed;
-          b.vy = (b.vy / speed) * maxSpeed;
-        }
-
-        b.x += b.vx;
-        b.y += b.vy;
 
         const dx = b.x - CENTER;
         const dy = b.y - CENTER;
@@ -886,16 +1143,6 @@
             a.y -= ny * overlap;
             b.x += nx * overlap;
             b.y += ny * overlap;
-
-            const dvx = b.vx - a.vx;
-            const dvy = b.vy - a.vy;
-            const imp = dvx * nx + dvy * ny;
-            if (imp < 0) {
-              a.vx += imp * nx;
-              a.vy += imp * ny;
-              b.vx -= imp * nx;
-              b.vy -= imp * ny;
-            }
           }
         }
       }
@@ -912,7 +1159,7 @@
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(b.x, b.y, 5.2, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, 5, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255,255,255,0.94)";
         ctx.fill();
 
@@ -949,6 +1196,8 @@
         localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
           bracket,
           manualPlayers,
+          seedingMode,
+          manualTiers: Object.fromEntries(manualTierOverrides),
           replacements: Object.fromEntries(replacementsMap)
         }));
       } catch {}
@@ -959,11 +1208,14 @@
         const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.bracket) && parsed.bracket.length === 16) {
-          bracket = parsed.bracket;
+        if (parsed && Array.isArray(parsed.bracket) && parsed.bracket.length === 16) bracket = parsed.bracket;
+        if (Array.isArray(parsed.manualPlayers)) manualPlayers = parsed.manualPlayers;
+        if (parsed.seedingMode) {
+          seedingMode = parsed.seedingMode;
+          seedingModeSelect.value = seedingMode;
         }
-        if (Array.isArray(parsed.manualPlayers)) {
-          manualPlayers = parsed.manualPlayers;
+        if (parsed.manualTiers && typeof parsed.manualTiers === "object") {
+          manualTierOverrides = new Map(Object.entries(parsed.manualTiers).map(([k, v]) => [k, Number(v)]));
         }
         if (parsed.replacements && typeof parsed.replacements === "object") {
           replacementsMap = new Map(Object.entries(parsed.replacements));
@@ -983,10 +1235,10 @@
       sessionStorage.setItem("tt_is_admin", isAdmin ? "1" : "0");
       viewNotice.classList.toggle("admin-active", isAdmin);
       if (isAdmin) {
-        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: يمكنك إجراء القرعة والتسكين المباشر والتعديل والحفظ.";
+        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: اختر نظام المستويات، ابدأ دوران السحب وأوقفه متى شئت، ثم احفظ.";
         adminToggleBtn.textContent = "خروج المشرف (تصفح فقط)";
       } else {
-        viewNoticeText.textContent = "👁️ وضع التصفح فقط: متاح للجميع للاطلاع على القوائم والمواعيد، والتعديل متاح للمشرف فقط.";
+        viewNoticeText.textContent = "👁️ وضع التصفح فقط: متاح للجميع للاطلاع على الجداول والمواعيد، والتعديل متاح للمشرف فقط.";
         adminToggleBtn.textContent = "🔐 دخول المشرف";
         closeReplaceBox();
       }
@@ -996,12 +1248,14 @@
       saveDrawBtn.disabled = !isAdmin;
       clearSavedDrawBtn.disabled = !isAdmin;
       avoidRematchToggle.disabled = !isAdmin;
+      seedingModeSelect.disabled = !isAdmin;
       renderPool();
       updateButtons();
     }
 
     adminToggleBtn.addEventListener("click", () => {
       if (isAdmin) {
+        stopActiveSpin(true);
         isAdmin = false;
         pendingPlayer = null;
         applyAdminModeUI();
@@ -1044,6 +1298,7 @@
             .filter(Boolean);
 
       const winners = [];
+      const winnerPerfMap = new Map();
       const losersStats = new Map();
       previousOpponentsMap = new Map();
 
@@ -1095,10 +1350,12 @@
 
         if (s1 > s2 && p1) {
           if (!winners.includes(p1)) winners.push(p1);
+          winnerPerfMap.set(p1, { setsDiff: s1 - s2, pointDiff: pts1 - pts2, pointsFor: pts1 });
           const l2 = ensureLoser(p2);
           if (l2) { l2.setsWon += s2; l2.pointsFor += pts2; l2.pointDiff += (pts2 - pts1); }
         } else if (s2 > s1 && p2) {
           if (!winners.includes(p2)) winners.push(p2);
+          winnerPerfMap.set(p2, { setsDiff: s2 - s1, pointDiff: pts2 - pts1, pointsFor: pts2 });
           const l1 = ensureLoser(p1);
           if (l1) { l1.setsWon += s1; l1.pointsFor += pts1; l1.pointDiff += (pts1 - pts2); }
         }
@@ -1113,7 +1370,7 @@
       latestTop4LoserObjects = top4Objects;
       const top4Losers = top4Objects.map(x => x.name);
 
-      return { uniqueWinners, top4Losers };
+      return { uniqueWinners, top4Losers, winnerPerfMap };
     }
 
     function applyReplacementToBracket(oldName, newName) {
@@ -1121,9 +1378,14 @@
         if (m.p1 === oldName) m.p1 = newName;
         if (m.p2 === oldName) m.p2 = newName;
       }
-      if (pendingPlayer === oldName) {
-        pendingPlayer = newName;
+      if (pendingPlayer && pendingPlayer.name === oldName) {
+        pendingPlayer.name = newName;
         currentPlayerEl.textContent = newName;
+      }
+      if (manualTierOverrides.has(oldName)) {
+        const t = manualTierOverrides.get(oldName);
+        manualTierOverrides.delete(oldName);
+        manualTierOverrides.set(newName, t);
       }
       saveDraftLocally();
     }
@@ -1166,7 +1428,7 @@
     cancelReplaceBtn.addEventListener("click", closeReplaceBox);
 
     function rebuildPool() {
-      const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawMatchesData);
+      const { uniqueWinners, top4Losers, winnerPerfMap } = extractPlayersFromMatches(rawMatchesData);
       const validManual = manualPlayers
         .map(normalizePlayerName)
         .filter(name => name && !uniqueWinners.includes(name) && !top4Losers.includes(name))
@@ -1176,31 +1438,55 @@
       losersCountEl.textContent = `${top4Losers.length} / 4`;
       manualCountEl.textContent = `${validManual.length} / 6`;
 
+      // ترتيب الفائزين تلقائياً حسب قوة الأداء لتحديد أفضل 16 للمستوى الأول
+      const rankedWinners = [...uniqueWinners].sort((a, b) => {
+        const pa = winnerPerfMap.get(a) || { setsDiff: 0, pointDiff: 0, pointsFor: 0 };
+        const pb = winnerPerfMap.get(b) || { setsDiff: 0, pointDiff: 0, pointsFor: 0 };
+        return (pb.setsDiff - pa.setsDiff) || (pb.pointDiff - pa.pointDiff) || (pb.pointsFor - pa.pointsFor);
+      });
+      const autoTop16Set = new Set(rankedWinners.slice(0, 16));
+
       const combined = [];
       for (const orig of uniqueWinners) {
         const replaced = replacementsMap.get(orig);
+        const displayName = replaced || orig;
+        const autoTier = autoTop16Set.has(orig) ? 1 : 2;
+        const finalTier = seedingMode === "manual_seeded"
+          ? (manualTierOverrides.get(displayName) || autoTier)
+          : autoTier;
+
         combined.push({
-          name: replaced || orig,
+          name: displayName,
           originalName: orig,
           isReplaced: Boolean(replaced),
-          type: "winner"
+          type: "winner",
+          tier: finalTier
         });
       }
       for (const orig of top4Losers) {
         const replaced = replacementsMap.get(orig);
+        const displayName = replaced || orig;
+        const finalTier = seedingMode === "manual_seeded"
+          ? (manualTierOverrides.get(displayName) || 2)
+          : 2;
         combined.push({
-          name: replaced || orig,
+          name: displayName,
           originalName: orig,
           isReplaced: Boolean(replaced),
-          type: "loser"
+          type: "loser",
+          tier: finalTier
         });
       }
       for (const name of validManual) {
+        const finalTier = seedingMode === "manual_seeded"
+          ? (manualTierOverrides.get(name) || 2)
+          : 2;
         combined.push({
           name,
           originalName: name,
           isReplaced: false,
-          type: "manual"
+          type: "manual",
+          tier: finalTier
         });
       }
 
@@ -1218,14 +1504,22 @@
       return set;
     }
 
-    function getAvailableSlots(playerNameForFilter = null) {
-      const allSlots = [];
+    function getAvailableSlots(playerObj = null) {
+      const isSeeded = seedingMode !== "random";
+      let allSlots = [];
       for (const m of bracket) {
         if (!m.p1) allSlots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", opponent: m.p2, label: `مباراة (${m.matchNumber}) — 1` });
         if (!m.p2) allSlots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", opponent: m.p1, label: `مباراة (${m.matchNumber}) — 2` });
       }
-      if (playerNameForFilter && avoidRematchToggle.checked) {
-        const prevSet = previousOpponentsMap.get(playerNameForFilter);
+
+      if (isSeeded && playerObj) {
+        const targetSide = playerObj.tier === 1 ? "p1" : "p2";
+        const tierSlots = allSlots.filter(s => s.side === targetSide);
+        if (tierSlots.length > 0) allSlots = tierSlots;
+      }
+
+      if (playerObj && avoidRematchToggle.checked) {
+        const prevSet = previousOpponentsMap.get(playerObj.name);
         if (prevSet && prevSet.size > 0) {
           const nonRematchSlots = allSlots.filter(s => !s.opponent || !prevSet.has(s.opponent));
           if (nonRematchSlots.length > 0) return nonRematchSlots;
@@ -1271,13 +1565,36 @@
         return;
       }
 
+      const showTiers = seedingMode !== "random";
+
       for (const p of pool) {
         const div = document.createElement("div");
         const isPlaced = placed.has(p.name);
         div.className = `chip ${p.type} ${p.isReplaced ? "replaced" : ""} ${isPlaced ? "placed" : ""}`;
         const tag = p.type === "winner" ? "فائز" : p.type === "loser" ? "خاسر" : "يدوي";
-        const subNote = p.isReplaced ? ` <small>[بديل ${p.originalName}]</small>` : "";
-        div.innerHTML = `<span>${p.name} <small>(${tag})</small>${subNote}</span>`;
+
+        if (showTiers) {
+          const tBtn = document.createElement("button");
+          tBtn.type = "button";
+          tBtn.className = `tier-badge t${p.tier}`;
+          tBtn.textContent = `م${p.tier}`;
+          tBtn.title = seedingMode === "manual_seeded"
+            ? "اضغط لتبديل مستوى اللاعب (م1 ↔ م2)"
+            : (p.tier === 1 ? "المستوى الأول (تلقائي)" : "المستوى الثاني (تلقائي)");
+          if (isAdmin && seedingMode === "manual_seeded" && !isPlaced) {
+            tBtn.onclick = () => {
+              const nextTier = p.tier === 1 ? 2 : 1;
+              manualTierOverrides.set(p.name, nextTier);
+              saveDraftLocally();
+              rebuildPool();
+            };
+          }
+          div.appendChild(tBtn);
+        }
+
+        const span = document.createElement("span");
+        span.innerHTML = `${p.name} <small>(${tag})</small>`;
+        div.appendChild(span);
 
         if (isAdmin && (p.type === "winner" || p.type === "loser")) {
           const repBtn = document.createElement("button");
@@ -1330,20 +1647,21 @@
         const k1 = `${idx}-p1`;
         const k2 = `${idx}-p2`;
         const dateStr = getRound32Schedule(m.matchNumber);
+        const isOpening = m.matchNumber === 1;
         const card = document.createElement("div");
-        card.className = `match-card ${lastUpdatedMatch === m.matchNumber ? "highlight" : ""}`;
+        card.className = `match-card ${isOpening ? "opening-match" : ""} ${lastUpdatedMatch === m.matchNumber ? "highlight" : ""}`;
         card.innerHTML = `
           <div class="match-title">
             <span>مباراة (${m.matchNumber})</span>
-            <span style="font-size:0.68rem;color:var(--muted);">دور 32</span>
+            ${isOpening ? `<span class="opening-tag">⭐ الافتتاحية</span>` : `<span style="font-size:0.68rem;color:var(--muted);">دور 32</span>`}
           </div>
           <div class="match-date-badge">📅 ${dateStr}</div>
           <div class="slot ${m.p1 ? "filled" : ""} ${lastUpdatedSlotKey === k1 ? "just-filled" : ""}">
-            <span class="slot-name">${m.p1 || "..."}</span>
+            <span class="slot-name">${m.p1 || (seedingMode !== "random" ? "المستوى 1..." : "...")}</span>
             <span class="slot-side">1</span>
           </div>
           <div class="slot ${m.p2 ? "filled" : ""} ${lastUpdatedSlotKey === k2 ? "just-filled" : ""}">
-            <span class="slot-name">${m.p2 || "..."}</span>
+            <span class="slot-name">${m.p2 || (seedingMode !== "random" ? "المستوى 2..." : "...")}</span>
             <span class="slot-side">2</span>
           </div>
         `;
@@ -1385,9 +1703,7 @@
       const m = bracket[matchNum - 1];
       if (m && m.p1 && m.p2) {
         const realWinner = findWinnerInSavedMatches(m.p1, m.p2);
-        if (realWinner) {
-          return { text: `🏆 ${realWinner}`, resolved: true };
-        }
+        if (realWinner) return { text: `🏆 ${realWinner}`, resolved: true };
       }
       return { text: `فائز ${matchNum} دور 32`, resolved: false };
     }
@@ -1491,19 +1807,31 @@
 
     function updateButtons() {
       const placed = getPlacedNamesSet();
-      const unplacedPlayers = pool.filter(p => !placed.has(p.name) && p.name !== pendingPlayer);
-      const slots = getAvailableSlots();
+      const unplacedPlayers = pool.filter(p => !placed.has(p.name) && (!pendingPlayer || p.name !== pendingPlayer.name));
+      const slots = getAvailableSlots(pendingPlayer);
+      const isSpinningPlayer = spinMode === "player";
+      const isSpinningSlot = spinMode === "slot";
+      const isAuto = spinMode === "auto";
 
-      pickPlayerBtn.disabled = !isAdmin || isSpinning || Boolean(pendingPlayer) || unplacedPlayers.length === 0 || slots.length === 0;
-      pickSlotBtn.disabled = !isAdmin || isSpinning || !pendingPlayer || slots.length === 0;
-      autoStepBtn.disabled = !isAdmin || isSpinning || slots.length === 0 || (pool.filter(p => !placed.has(p.name)).length === 0);
-      undoLastBtn.disabled = !isAdmin || isSpinning || (drawHistoryStack.length === 0 && !pendingPlayer);
-      resetDrawBtn.disabled = !isAdmin || isSpinning;
-      saveDrawBtn.disabled = !isAdmin;
-      clearSavedDrawBtn.disabled = !isAdmin;
-      manualInput.disabled = !isAdmin;
-      addManualBtn.disabled = !isAdmin;
-      confirmReplaceBtn.disabled = !isAdmin;
+      // تحديث زر سحب اللاعب (يبدأ الدوران أو يوقفه)
+      pickPlayerBtn.classList.toggle("btn-stop", isSpinningPlayer);
+      pickPlayerBtn.textContent = isSpinningPlayer ? "⏹️ إيقاف وتثبيت اللاعب" : "🎱 ابدأ دوران سحب اللاعب";
+      pickPlayerBtn.disabled = !isAdmin || isSpinningSlot || isAuto || (!isSpinningPlayer && (Boolean(pendingPlayer) || unplacedPlayers.length === 0 || slots.length === 0));
+
+      // تحديث زر سحب الموقع (يبدأ الدوران أو يوقفه)
+      pickSlotBtn.classList.toggle("btn-stop", isSpinningSlot);
+      pickSlotBtn.textContent = isSpinningSlot ? "⏹️ إيقاف وتثبيت الموقع" : "🎯 ابدأ دوران سحب الموقع";
+      pickSlotBtn.disabled = !isAdmin || isSpinningPlayer || isAuto || (!isSpinningSlot && (!pendingPlayer || slots.length === 0));
+
+      autoStepBtn.disabled = !isAdmin || Boolean(spinMode) || slots.length === 0 || (pool.filter(p => !placed.has(p.name)).length === 0);
+      undoLastBtn.disabled = !isAdmin || Boolean(spinMode) || (drawHistoryStack.length === 0 && !pendingPlayer);
+      resetDrawBtn.disabled = !isAdmin || Boolean(spinMode);
+      saveDrawBtn.disabled = !isAdmin || Boolean(spinMode);
+      clearSavedDrawBtn.disabled = !isAdmin || Boolean(spinMode);
+      seedingModeSelect.disabled = !isAdmin || Boolean(spinMode);
+      manualInput.disabled = !isAdmin || Boolean(spinMode);
+      addManualBtn.disabled = !isAdmin || Boolean(spinMode);
+      confirmReplaceBtn.disabled = !isAdmin || Boolean(spinMode);
     }
 
     function renderAll() {
@@ -1524,93 +1852,145 @@
       drawnBallOverlay.classList.remove("show");
     }
 
-    function spinBowlAnimation(durationMs, statusLabel, onTick, onFinish) {
-      isSpinning = true;
-      hideBallPop();
-      bowlTurbulence = 3.5;
-      bowlStatusText.textContent = statusLabel;
-      updateButtons();
-
-      const start = performance.now();
-      function frame(now) {
-        const elapsed = now - start;
-        if (elapsed < durationMs) {
-          onTick();
-          requestAnimationFrame(frame);
-        } else {
-          bowlTurbulence = 0.3;
-          bowlStatusText.textContent = "تم اختيار الكرة!";
-          onFinish();
-          isSpinning = false;
-          updateButtons();
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-
-    function drawRandomPlayer(callback) {
-      if (!isAdmin) return;
+    /* ---- منطق الدوران المستمر (اضغط ليدور - اضغط ليقف) ---- */
+    function startPlayerSpin() {
       const placed = getPlacedNamesSet();
       const candidates = pool.filter(p => !placed.has(p.name));
       if (candidates.length === 0) return;
 
-      spinBowlAnimation(
-        950,
-        "سحب اسم اللاعب...",
-        () => {
-          const rand = candidates[Math.floor(Math.random() * candidates.length)];
-          currentPlayerEl.textContent = rand.name;
-        },
-        () => {
-          const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-          pendingPlayer = chosen.name;
-          currentPlayerEl.textContent = chosen.name;
-          currentSlotEl.textContent = "اسحب الموقع الآن";
-          showBallPop("اللاعب", chosen.name, false);
-          if (callback) callback(chosen.name);
-        }
-      );
+      spinMode = "player";
+      hideBallPop();
+      bowlTurbulence = 3.6;
+      bowlStatusText.textContent = "🔄 الكرات تدور... اضغط الزر لإيقاف السحب!";
+      playerBoxCard.classList.add("spinning-box");
+      updateButtons();
+
+      spinIntervalId = setInterval(() => {
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        currentSpinPreview = pick;
+        const tierLabel = seedingMode !== "random" ? ` (م${pick.tier})` : "";
+        currentPlayerEl.textContent = `${pick.name}${tierLabel}`;
+        playTickSound();
+      }, 75);
     }
 
-    function drawRandomSlot(callback) {
-      if (!isAdmin) return;
+    function stopPlayerSpin() {
+      if (spinMode !== "player") return;
+      clearInterval(spinIntervalId);
+      spinIntervalId = null;
+      spinMode = null;
+      bowlTurbulence = 0.25;
+      playerBoxCard.classList.remove("spinning-box");
+
+      const placed = getPlacedNamesSet();
+      const candidates = pool.filter(p => !placed.has(p.name));
+      const chosen = currentSpinPreview && !placed.has(currentSpinPreview.name)
+        ? currentSpinPreview
+        : candidates[Math.floor(Math.random() * candidates.length)];
+
+      if (chosen) {
+        pendingPlayer = chosen;
+        const tierLabel = seedingMode !== "random" ? ` (م${chosen.tier})` : "";
+        currentPlayerEl.textContent = `${chosen.name}${tierLabel}`;
+        currentSlotEl.textContent = "اضغط لبدء دوران سحب الموقع";
+        bowlStatusText.textContent = "تم تثبيت اللاعب!";
+        showBallPop(seedingMode !== "random" ? `المستوى ${chosen.tier}` : "اللاعب المختار", chosen.name, false);
+        playRevealSound(false);
+      }
+      currentSpinPreview = null;
+      updateButtons();
+    }
+
+    function startSlotSpin() {
+      if (!pendingPlayer) return;
       const slots = getAvailableSlots(pendingPlayer);
-      if (!pendingPlayer || slots.length === 0) return;
+      if (slots.length === 0) return;
 
-      spinBowlAnimation(
-        950,
-        "سحب رقم المباراة والطرف...",
-        () => {
-          const randSlot = slots[Math.floor(Math.random() * slots.length)];
-          currentSlotEl.textContent = randSlot.label;
-        },
-        () => {
-          const chosenSlot = slots[Math.floor(Math.random() * slots.length)];
-          drawHistoryStack.push({
-            player: pendingPlayer,
-            matchIndex: chosenSlot.matchIndex,
-            side: chosenSlot.side
-          });
-          bracket[chosenSlot.matchIndex][chosenSlot.side] = pendingPlayer;
-          lastUpdatedMatch = chosenSlot.matchNumber;
-          lastUpdatedSlotKey = `${chosenSlot.matchIndex}-${chosenSlot.side}`;
-          currentSlotEl.textContent = chosenSlot.label;
-          showBallPop(pendingPlayer, chosenSlot.label, true);
-          pendingPlayer = null;
-          saveDraftLocally();
-          renderAll();
-          if (callback) callback(chosenSlot);
-        }
-      );
+      spinMode = "slot";
+      hideBallPop();
+      bowlTurbulence = 3.6;
+      bowlStatusText.textContent = "🔄 جاري تحديد المباراة... اضغط لإيقاف!";
+      slotBoxCard.classList.add("spinning-box");
+      updateButtons();
+
+      spinIntervalId = setInterval(() => {
+        const pickSlot = slots[Math.floor(Math.random() * slots.length)];
+        currentSpinPreview = pickSlot;
+        currentSlotEl.textContent = pickSlot.label;
+        playTickSound();
+      }, 75);
     }
 
-    pickPlayerBtn.addEventListener("click", () => drawRandomPlayer());
-    pickSlotBtn.addEventListener("click", () => drawRandomSlot());
+    function stopSlotSpin() {
+      if (spinMode !== "slot" || !pendingPlayer) return;
+      clearInterval(spinIntervalId);
+      spinIntervalId = null;
+      spinMode = null;
+      bowlTurbulence = 0.25;
+      slotBoxCard.classList.remove("spinning-box");
+
+      const slots = getAvailableSlots(pendingPlayer);
+      const chosenSlot = currentSpinPreview && slots.some(s => s.matchIndex === currentSpinPreview.matchIndex && s.side === currentSpinPreview.side)
+        ? currentSpinPreview
+        : slots[Math.floor(Math.random() * slots.length)];
+
+      if (chosenSlot) {
+        drawHistoryStack.push({
+          player: pendingPlayer.name,
+          matchIndex: chosenSlot.matchIndex,
+          side: chosenSlot.side
+        });
+        bracket[chosenSlot.matchIndex][chosenSlot.side] = pendingPlayer.name;
+        lastUpdatedMatch = chosenSlot.matchNumber;
+        lastUpdatedSlotKey = `${chosenSlot.matchIndex}-${chosenSlot.side}`;
+        currentSlotEl.textContent = chosenSlot.label;
+        bowlStatusText.textContent = "تم التسكين في الجدول!";
+        showBallPop(pendingPlayer.name, chosenSlot.label, true);
+        playRevealSound(true);
+        launchConfettiBurst();
+        pendingPlayer = null;
+        saveDraftLocally();
+        renderAll();
+      }
+      currentSpinPreview = null;
+      updateButtons();
+    }
+
+    function stopActiveSpin(silent = false) {
+      if (spinIntervalId) {
+        clearInterval(spinIntervalId);
+        spinIntervalId = null;
+      }
+      spinMode = null;
+      bowlTurbulence = 0.25;
+      playerBoxCard.classList.remove("spinning-box");
+      slotBoxCard.classList.remove("spinning-box");
+      currentSpinPreview = null;
+      if (!silent) updateButtons();
+    }
+
+    pickPlayerBtn.addEventListener("click", () => {
+      if (!isAdmin) return;
+      if (spinMode === "player") {
+        stopPlayerSpin();
+      } else if (!spinMode) {
+        startPlayerSpin();
+      }
+    });
+
+    pickSlotBtn.addEventListener("click", () => {
+      if (!isAdmin) return;
+      if (spinMode === "slot") {
+        stopSlotSpin();
+      } else if (!spinMode) {
+        startSlotSpin();
+      }
+    });
 
     undoLastBtn.addEventListener("click", () => {
-      if (!isAdmin || isSpinning) return;
+      if (!isAdmin || spinMode) return;
       if (pendingPlayer) {
-        const canceledName = pendingPlayer;
+        const canceledName = pendingPlayer.name;
         pendingPlayer = null;
         hideBallPop();
         currentPlayerEl.textContent = "—";
@@ -1635,36 +2015,40 @@
     });
 
     autoStepBtn.addEventListener("click", () => {
-      if (!isAdmin) return;
+      if (!isAdmin || spinMode) return;
       const runPair = () => {
         if (!isAdmin) return;
         const placed = getPlacedNamesSet();
         const remainingPlayers = pool.filter(p => !placed.has(p.name));
-        const remainingSlots = getAvailableSlots();
-        if (remainingPlayers.length === 0 || remainingSlots.length === 0) {
+        if (remainingPlayers.length === 0 || getAvailableSlots().length === 0) {
+          stopActiveSpin();
           showToast("اكتملت قرعة دور الـ 32 بنجاح!");
           return;
         }
-        drawRandomPlayer(() => {
+        startPlayerSpin();
+        setTimeout(() => {
+          stopPlayerSpin();
           setTimeout(() => {
-            drawRandomSlot(() => {
-              setTimeout(runPair, 650);
-            });
-          }, 550);
-        });
+            startSlotSpin();
+            setTimeout(() => {
+              stopSlotSpin();
+              setTimeout(runPair, 500);
+            }, 650);
+          }, 450);
+        }, 650);
       };
       runPair();
     });
 
     resetDrawBtn.addEventListener("click", () => {
-      if (!isAdmin || isSpinning) return;
+      if (!isAdmin || spinMode) return;
       bracket = createEmptyBracket();
       drawHistoryStack = [];
       pendingPlayer = null;
       lastUpdatedMatch = null;
       lastUpdatedSlotKey = null;
       hideBallPop();
-      bowlStatusText.textContent = "الكرات جاهزة داخل الوعاء";
+      bowlStatusText.textContent = "جاهز لبدء الدوران";
       currentPlayerEl.textContent = "—";
       currentSlotEl.textContent = "—";
       saveDraftLocally();
@@ -1673,13 +2057,14 @@
     });
 
     clearSavedDrawBtn.addEventListener("click", async () => {
-      if (!isAdmin || isSpinning) return;
+      if (!isAdmin || spinMode) return;
       try {
         await remove(drawRef);
         localStorage.removeItem(DRAFT_STORAGE_KEY);
         bracket = createEmptyBracket();
         drawHistoryStack = [];
         manualPlayers = [];
+        manualTierOverrides.clear();
         replacementsMap.clear();
         closeReplaceBox();
         pendingPlayer = null;
@@ -1696,7 +2081,7 @@
     });
 
     addManualBtn.addEventListener("click", () => {
-      if (!isAdmin) return;
+      if (!isAdmin || spinMode) return;
       const val = normalizePlayerName(manualInput.value);
       if (!val) return;
       if (pool.length >= 32 && !pool.some(x => x.name === val)) {
@@ -1717,10 +2102,11 @@
     });
 
     saveDrawBtn.addEventListener("click", async () => {
-      if (!isAdmin) return;
+      if (!isAdmin || spinMode) return;
       try {
         await set(drawRef, {
           updatedAt: new Date().toISOString(),
+          seedingMode,
           pool,
           replacements: Object.fromEntries(replacementsMap),
           matches: bracket
@@ -1817,11 +2203,20 @@
           p1: m.p1 || null,
           p2: m.p2 || null
         }));
+        if (saved.seedingMode) {
+          seedingMode = saved.seedingMode;
+          seedingModeSelect.value = seedingMode;
+        }
         if (saved.replacements && typeof saved.replacements === "object") {
           replacementsMap = new Map(Object.entries(saved.replacements));
         }
         if (Array.isArray(saved.pool)) {
           manualPlayers = saved.pool.filter(p => p.type === "manual").map(p => p.name);
+          saved.pool.forEach(p => {
+            if (p && p.name && (p.tier === 1 || p.tier === 2)) {
+              manualTierOverrides.set(p.name, p.tier);
+            }
+          });
         }
         rebuildPool();
       }
