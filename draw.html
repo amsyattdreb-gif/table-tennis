@@ -922,17 +922,23 @@
       return Number.isNaN(n) ? null : n;
     }
 
+    function normalizePlayerName(name) {
+      return String(name || "").replace(/\s+/g, " ").trim();
+    }
+
     function extractPlayersFromMatches(matchesData) {
       const list = Array.isArray(matchesData)
         ? matchesData.filter(Boolean)
-        : Object.values(matchesData || {}).filter(Boolean);
+        : Object.keys(matchesData || {})
+            .sort((a, b) => Number(a) - Number(b))
+            .map(k => matchesData[k])
+            .filter(Boolean);
 
       const winners = [];
       const losersStats = new Map();
 
       const ensureLoser = (name) => {
-        if (!name || typeof name !== "string") return null;
-        const clean = name.trim();
+        const clean = normalizePlayerName(name);
         if (!clean || clean.includes("متأهل") || clean.includes("فائز")) return null;
         if (!losersStats.has(clean)) {
           losersStats.set(clean, { name: clean, setsWon: 0, pointDiff: 0, pointsFor: 0 });
@@ -941,8 +947,8 @@
       };
 
       for (const m of list) {
-        const p1 = (m.player1 || "").trim();
-        const p2 = (m.player2 || "").trim();
+        const p1 = normalizePlayerName(m.player1);
+        const p2 = normalizePlayerName(m.player2);
         if (!p1 && !p2) continue;
 
         const setPairs = [
@@ -951,31 +957,35 @@
           [parseScore(m.s3p1), parseScore(m.s3p2)]
         ];
 
-        let s1 = 0, s2 = 0, pts1 = 0, pts2 = 0, playedSets = 0;
+        let s1 = 0, s2 = 0, pts1 = 0, pts2 = 0, hasAnyScore = false;
         for (const [a, b] of setPairs) {
-          if (a !== null && b !== null && (a > 0 || b > 0)) {
-            playedSets++;
-            pts1 += a;
-            pts2 += b;
-            if (a > b) s1++;
-            else if (b > a) s2++;
+          if (a !== null || b !== null) {
+            const valA = a ?? 0;
+            const valB = b ?? 0;
+            if (valA > 0 || valB > 0) {
+              hasAnyScore = true;
+              pts1 += valA;
+              pts2 += valB;
+              if (valA > valB) s1++;
+              else if (valB > valA) s2++;
+            }
           }
         }
 
-        if (playedSets === 0) continue;
+        if (!hasAnyScore) continue;
 
         if (s1 > s2 && p1) {
-          winners.push(p1);
+          if (!winners.includes(p1)) winners.push(p1);
           const l2 = ensureLoser(p2);
           if (l2) { l2.setsWon += s2; l2.pointsFor += pts2; l2.pointDiff += (pts2 - pts1); }
         } else if (s2 > s1 && p2) {
-          winners.push(p2);
+          if (!winners.includes(p2)) winners.push(p2);
           const l1 = ensureLoser(p1);
           if (l1) { l1.setsWon += s1; l1.pointsFor += pts1; l1.pointDiff += (pts1 - pts2); }
         }
       }
 
-      const uniqueWinners = [...new Set(winners)].filter(Boolean).slice(0, 22);
+      const uniqueWinners = winners.slice(0, 22);
       const top4Losers = [...losersStats.values()]
         .filter(x => !uniqueWinners.includes(x.name))
         .sort((a, b) => (b.setsWon - a.setsWon) || (b.pointDiff - a.pointDiff) || (b.pointsFor - a.pointsFor))
@@ -988,7 +998,8 @@
     function rebuildPool() {
       const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawMatchesData);
       const validManual = manualPlayers
-        .filter(name => !uniqueWinners.includes(name) && !top4Losers.includes(name))
+        .map(normalizePlayerName)
+        .filter(name => name && !uniqueWinners.includes(name) && !top4Losers.includes(name))
         .slice(0, 6);
 
       winnersCountEl.textContent = `${uniqueWinners.length} / 22`;
@@ -1341,7 +1352,7 @@
 
     addManualBtn.addEventListener("click", () => {
       if (!isAdmin) return;
-      const val = manualInput.value.trim();
+      const val = normalizePlayerName(manualInput.value);
       if (!val) return;
       if (pool.length >= 32 && !pool.some(x => x.name === val)) {
         showToast("اكتمل الحد الأقصى لقائمة القرعة (32 لاعباً)");
