@@ -195,7 +195,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      max-height: 310px;
+      max-height: 320px;
       overflow-y: auto;
       padding: 12px;
       background: var(--surface-soft);
@@ -215,15 +215,39 @@
     .chip.winner { background: #dcfce7; color: #065f46; border-color: #86efac; }
     .chip.loser { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
     .chip.manual { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .chip.replaced { box-shadow: inset 0 0 0 1.5px rgba(2, 132, 199, 0.55); }
     .chip.placed { opacity: 0.45; text-decoration: line-through; }
-    .chip button {
-      background: none;
+    .chip button.chip-action {
+      background: rgba(15, 23, 42, 0.08);
       border: none;
       color: inherit;
       cursor: pointer;
-      font-size: 1rem;
-      padding: 0 2px;
+      font-size: 0.85rem;
+      padding: 1px 5px;
+      border-radius: 6px;
       font-weight: 900;
+    }
+    .chip button.chip-action:hover {
+      background: rgba(15, 23, 42, 0.16);
+    }
+
+    .replace-box {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .replace-box.show { display: flex; }
+    .replace-title {
+      width: 100%;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #92400e;
     }
 
     .add-row {
@@ -581,9 +605,18 @@
           <span class="pill" id="poolCount">0 / 32</span>
         </h2>
         <div class="sub" style="margin-bottom:10px;">
-          أخضر: فائز من الدور الثاني (حتى 22) | أزرق: أفضل 4 خاسرين | أصفر: إضافة يدوية (حتى 6 لإكمال 32)
+          أخضر: فائز (حتى 22) | أزرق: أفضل 4 خاسرين | أصفر: إضافة يدوية (حتى 6) — اضغط ⇄ لاستبدال لاعب
         </div>
         <div id="playerPool" class="player-list"></div>
+
+        <!-- صندوق استبدال لاعب فائز أو أفضل خاسر -->
+        <div id="replaceBox" class="replace-box">
+          <div class="replace-title" id="replaceTitle">استبدال لاعب:</div>
+          <input type="text" id="replaceInput" placeholder="اكتب اسم اللاعب البديل..." />
+          <button class="btn-success" id="confirmReplaceBtn">✓ اعتماد البديل</button>
+          <button class="btn-ghost" id="cancelReplaceBtn">إلغاء</button>
+        </div>
+
         <div class="add-row">
           <input type="text" id="manualNameInput" placeholder="أدخل اسم لاعب لإضافته يدوياً (إكمال 32)..." />
           <button class="btn-ghost" id="addManualBtn">+ إضافة لاعب</button>
@@ -702,6 +735,12 @@
     const addManualBtn = document.getElementById("addManualBtn");
     const reloadFirebaseBtn = document.getElementById("reloadFirebaseBtn");
 
+    const replaceBox = document.getElementById("replaceBox");
+    const replaceTitle = document.getElementById("replaceTitle");
+    const replaceInput = document.getElementById("replaceInput");
+    const confirmReplaceBtn = document.getElementById("confirmReplaceBtn");
+    const cancelReplaceBtn = document.getElementById("cancelReplaceBtn");
+
     const bowlStatusText = document.getElementById("bowlStatusText");
     const ballsInBowlCount = document.getElementById("ballsInBowlCount");
     const drawnBallOverlay = document.getElementById("drawnBallOverlay");
@@ -713,6 +752,8 @@
     let adminPin = "1234";
     let rawMatchesData = [];
     let manualPlayers = [];
+    let replacementsMap = new Map(); // originalName -> replacementName
+    let activeReplaceOriginal = null;
     let pool = [];
     let pendingPlayer = null;
     let isSpinning = false;
@@ -876,11 +917,12 @@
       sessionStorage.setItem("tt_is_admin", isAdmin ? "1" : "0");
       viewNotice.classList.toggle("admin-active", isAdmin);
       if (isAdmin) {
-        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: يمكنك إضافة اللاعبين، إجراء القرعة، وحفظ البيانات.";
+        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: يمكنك استبدال اللاعبين، إضافة لاعبين، إجراء القرعة، وحفظ البيانات.";
         adminToggleBtn.textContent = "خروج المشرف (تصفح فقط)";
       } else {
         viewNoticeText.textContent = "👁️ وضع التصفح فقط: متاح للجميع للاطلاع على القوائم والمواعيد، والتعديل متاح للمشرف فقط.";
         adminToggleBtn.textContent = "🔐 دخول المشرف";
+        closeReplaceBox();
       }
       manualInput.disabled = !isAdmin;
       addManualBtn.disabled = !isAdmin;
@@ -995,6 +1037,54 @@
       return { uniqueWinners, top4Losers };
     }
 
+    function applyReplacementToBracket(oldName, newName) {
+      for (const m of bracket) {
+        if (m.p1 === oldName) m.p1 = newName;
+        if (m.p2 === oldName) m.p2 = newName;
+      }
+      if (pendingPlayer === oldName) {
+        pendingPlayer = newName;
+        currentPlayerEl.textContent = newName;
+      }
+    }
+
+    function openReplaceBox(originalName, currentDisplayName, roleLabel) {
+      if (!isAdmin) return;
+      activeReplaceOriginal = originalName;
+      replaceTitle.textContent = `استبدال (${roleLabel}): ${currentDisplayName}`;
+      replaceInput.value = "";
+      replaceBox.classList.add("show");
+      replaceInput.focus();
+    }
+
+    function closeReplaceBox() {
+      activeReplaceOriginal = null;
+      replaceInput.value = "";
+      replaceBox.classList.remove("show");
+    }
+
+    confirmReplaceBtn.addEventListener("click", () => {
+      if (!isAdmin || !activeReplaceOriginal) return;
+      const newName = normalizePlayerName(replaceInput.value);
+      if (!newName) {
+        showToast("يرجى كتابة اسم اللاعب البديل");
+        return;
+      }
+      const prevName = replacementsMap.get(activeReplaceOriginal) || activeReplaceOriginal;
+      replacementsMap.set(activeReplaceOriginal, newName);
+      applyReplacementToBracket(prevName, newName);
+      closeReplaceBox();
+      rebuildPool();
+      showToast(`تم استبدال ${prevName} باللاعب ${newName}`);
+    });
+
+    replaceInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") confirmReplaceBtn.click();
+      if (e.key === "Escape") closeReplaceBox();
+    });
+
+    cancelReplaceBtn.addEventListener("click", closeReplaceBox);
+
     function rebuildPool() {
       const { uniqueWinners, top4Losers } = extractPlayersFromMatches(rawMatchesData);
       const validManual = manualPlayers
@@ -1007,9 +1097,32 @@
       manualCountEl.textContent = `${validManual.length} / 6`;
 
       const combined = [];
-      for (const name of uniqueWinners) combined.push({ name, type: "winner" });
-      for (const name of top4Losers) combined.push({ name, type: "loser" });
-      for (const name of validManual) combined.push({ name, type: "manual" });
+      for (const orig of uniqueWinners) {
+        const replaced = replacementsMap.get(orig);
+        combined.push({
+          name: replaced || orig,
+          originalName: orig,
+          isReplaced: Boolean(replaced),
+          type: "winner"
+        });
+      }
+      for (const orig of top4Losers) {
+        const replaced = replacementsMap.get(orig);
+        combined.push({
+          name: replaced || orig,
+          originalName: orig,
+          isReplaced: Boolean(replaced),
+          type: "loser"
+        });
+      }
+      for (const name of validManual) {
+        combined.push({
+          name,
+          originalName: name,
+          isReplaced: false,
+          type: "manual"
+        });
+      }
 
       pool = combined.slice(0, 32);
       totalPoolStatEl.textContent = `${pool.length} / 32`;
@@ -1050,11 +1163,38 @@
       for (const p of pool) {
         const div = document.createElement("div");
         const isPlaced = placed.has(p.name);
-        div.className = `chip ${p.type} ${isPlaced ? "placed" : ""}`;
+        div.className = `chip ${p.type} ${p.isReplaced ? "replaced" : ""} ${isPlaced ? "placed" : ""}`;
         const tag = p.type === "winner" ? "فائز" : p.type === "loser" ? "أفضل خاسر" : "يدوي";
-        div.innerHTML = `<span>${p.name} <small>(${tag})</small></span>`;
+        const subNote = p.isReplaced ? ` <small>[بديل ${p.originalName}]</small>` : "";
+        div.innerHTML = `<span>${p.name} <small>(${tag})</small>${subNote}</span>`;
+
+        if (isAdmin && (p.type === "winner" || p.type === "loser")) {
+          const repBtn = document.createElement("button");
+          repBtn.className = "chip-action";
+          repBtn.textContent = "⇄";
+          repBtn.title = "استبدال اللاعب باسم آخر";
+          repBtn.onclick = () => openReplaceBox(p.originalName, p.name, tag);
+          div.appendChild(repBtn);
+
+          if (p.isReplaced) {
+            const undoBtn = document.createElement("button");
+            undoBtn.className = "chip-action";
+            undoBtn.textContent = "↩";
+            undoBtn.title = "إرجاع الاسم الأصلي";
+            undoBtn.onclick = () => {
+              const currentReplacedName = replacementsMap.get(p.originalName);
+              replacementsMap.delete(p.originalName);
+              if (currentReplacedName) applyReplacementToBracket(currentReplacedName, p.originalName);
+              rebuildPool();
+              showToast(`تم إرجاع الاسم الأصلي: ${p.originalName}`);
+            };
+            div.appendChild(undoBtn);
+          }
+        }
+
         if (isAdmin && p.type === "manual" && !isPlaced) {
           const delBtn = document.createElement("button");
+          delBtn.className = "chip-action";
           delBtn.textContent = "×";
           delBtn.title = "حذف اللاعب";
           delBtn.onclick = () => {
@@ -1201,6 +1341,7 @@
       clearSavedDrawBtn.disabled = !isAdmin;
       manualInput.disabled = !isAdmin;
       addManualBtn.disabled = !isAdmin;
+      confirmReplaceBtn.disabled = !isAdmin;
     }
 
     function renderAll() {
@@ -1338,6 +1479,8 @@
         await remove(drawRef);
         bracket = createEmptyBracket();
         manualPlayers = [];
+        replacementsMap.clear();
+        closeReplaceBox();
         pendingPlayer = null;
         lastUpdatedMatch = null;
         hideBallPop();
@@ -1376,6 +1519,7 @@
         await set(drawRef, {
           updatedAt: new Date().toISOString(),
           pool,
+          replacements: Object.fromEntries(replacementsMap),
           matches: bracket
         });
         showToast("تم حفظ قرعة دور الـ 32 في Firebase بنجاح");
@@ -1461,6 +1605,9 @@
           p1: m.p1 || null,
           p2: m.p2 || null
         }));
+        if (saved.replacements && typeof saved.replacements === "object") {
+          replacementsMap = new Map(Object.entries(saved.replacements));
+        }
         if (Array.isArray(saved.pool)) {
           manualPlayers = saved.pool.filter(p => p.type === "manual").map(p => p.name);
         }
