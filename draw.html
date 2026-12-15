@@ -285,7 +285,7 @@
     }
     .charter-item { background: var(--surface-soft); padding: 5px 8px; border-radius: 7px; }
 
-    /* مسرح القرعة والتسكين: وعاء مكبّر + جدول دور الـ 32 مدمج للرؤية الكاملة في شاشة واحدة */
+    /* مسرح القرعة والتسكين */
     .live-draw-stage {
       display: grid;
       grid-template-columns: 345px 1fr;
@@ -408,6 +408,10 @@
       background: radial-gradient(circle at 30% 25%, #ffffff 0%, #ecfdf5 70%, #a7f3d0 100%);
       border-color: var(--emerald);
     }
+    .drawn-ball-card.mystery-spin {
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f5f9 75%, #cbd5e1 100%);
+      border-color: #0284c7;
+    }
     .drawn-ball-tag { font-size: 0.62rem; font-weight: 800; color: var(--muted); margin-bottom: 1px; }
     .drawn-ball-text { font-size: 0.82rem; font-weight: 900; color: var(--ink); line-height: 1.2; }
 
@@ -507,7 +511,7 @@
     .match-card.highlight {
       border-color: var(--emerald);
       background: #f0fdf4;
-      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
+      box-shadow: 0 0 0 2.5px rgba(5, 150, 105, 0.32);
     }
     .match-title {
       font-weight: 900;
@@ -555,14 +559,15 @@
       border-color: #34d399;
       background: #dcfce7;
     }
-    .slot.just-filled {
-      animation: popSlot 0.45s ease;
-      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.35);
+    .slot.target-landing-fx {
+      animation: landingBeacon 1.15s ease-out;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.45);
     }
-    @keyframes popSlot {
-      0% { transform: scale(0.95); }
-      60% { transform: scale(1.03); }
-      100% { transform: scale(1); }
+    @keyframes landingBeacon {
+      0% { transform: scale(0.92); background: #fef08a; box-shadow: 0 0 0 7px rgba(217, 119, 6, 0.5); }
+      45% { transform: scale(1.06); background: #bbf7d0; box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.45); }
+      100% { transform: scale(1); background: #dcfce7; box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25); }
     }
     .slot-side { font-size: 0.58rem; color: var(--muted); font-weight: 700; flex-shrink: 0; }
     .slot-name { font-weight: 800; color: var(--ink); font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -729,7 +734,7 @@
       </div>
     </details>
 
-    <!-- 3) مسرح القرعة والتسكين الرئيسي: وعاء مكبّر + جدول دور الـ 32 كامل في الشاشة -->
+    <!-- 3) مسرح القرعة والتسكين الرئيسي -->
     <div id="liveDrawSection" class="live-draw-stage">
       <section class="panel" style="margin-bottom:0;">
         <h2>
@@ -838,7 +843,7 @@
     const drawRef = ref(db, "table_tennis_tournament/round32_draw");
     const pinRef = ref(db, "table_tennis_tournament/pin");
 
-    const DRAFT_STORAGE_KEY = "tt_round32_draft_v4";
+    const DRAFT_STORAGE_KEY = "tt_round32_draft_v5";
 
     const syncBadge = document.getElementById("syncBadge");
     const focusDrawBtn = document.getElementById("focusDrawBtn");
@@ -958,6 +963,7 @@
       });
     }
 
+    /* ---- احتفالية مركزة عند موقع التسكين المحدد ---- */
     const confettiCanvas = document.getElementById("confettiCanvas");
     const cCtx = confettiCanvas.getContext("2d");
     let confettiParticles = [];
@@ -968,16 +974,23 @@
     window.addEventListener("resize", resizeConfetti);
     resizeConfetti();
 
-    function launchConfettiBurst() {
+    function launchConfettiAtElement(el) {
       if (!motionEnabled) return;
+      let cx = window.innerWidth * 0.65;
+      let cy = window.innerHeight * 0.45;
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        cx = rect.left + rect.width * 0.5;
+        cy = rect.top + rect.height * 0.5;
+      }
       const colors = ["#0284c7", "#059669", "#f59e0b", "#e11d48", "#7c3aed"];
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 34; i++) {
         confettiParticles.push({
-          x: window.innerWidth * 0.55 + (Math.random() - 0.5) * 260,
-          y: window.innerHeight * 0.35,
-          vx: (Math.random() - 0.5) * 9,
-          vy: -Math.random() * 7 - 2,
-          size: 5 + Math.random() * 5,
+          x: cx + (Math.random() - 0.5) * 44,
+          y: cy + (Math.random() - 0.5) * 16,
+          vx: (Math.random() - 0.5) * 7,
+          vy: -Math.random() * 6 - 1.5,
+          size: 5 + Math.random() * 4,
           color: colors[i % colors.length],
           alpha: 1
         });
@@ -990,8 +1003,8 @@
         const p = confettiParticles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.28;
-        p.alpha -= 0.022;
+        p.vy += 0.26;
+        p.alpha -= 0.024;
         if (p.alpha <= 0) {
           confettiParticles.splice(i, 1);
           continue;
@@ -1581,11 +1594,11 @@
             ${isOpening ? `<span class="opening-tag">⭐ الافتتاح</span>` : `<span style="font-size:0.6rem;color:var(--muted);">د32</span>`}
           </div>
           <div class="match-date-badge">📅 ${dateStr}</div>
-          <div class="slot ${m.p1 ? "filled" : ""} ${lastUpdatedSlotKey === k1 ? "just-filled" : ""}">
+          <div class="slot ${m.p1 ? "filled" : ""} ${lastUpdatedSlotKey === k1 ? "target-landing-fx" : ""}" data-slot-key="${k1}">
             <span class="slot-name">${m.p1 || (seedingMode !== "random" ? "م1..." : "...")}</span>
             <span class="slot-side">1</span>
           </div>
-          <div class="slot ${m.p2 ? "filled" : ""} ${lastUpdatedSlotKey === k2 ? "just-filled" : ""}">
+          <div class="slot ${m.p2 ? "filled" : ""} ${lastUpdatedSlotKey === k2 ? "target-landing-fx" : ""}" data-slot-key="${k2}">
             <span class="slot-name">${m.p2 || (seedingMode !== "random" ? "م2..." : "...")}</span>
             <span class="slot-side">2</span>
           </div>
@@ -1725,34 +1738,35 @@
       updateButtons();
     }
 
-    function showBallPop(tagText, mainText, isSlotMode) {
+    function showBallPop(tagText, mainText, isSlotMode, isMysterySpin = false) {
       drawnBallTag.textContent = tagText;
       drawnBallText.textContent = mainText;
-      drawnBallCard.classList.toggle("slot-mode", Boolean(isSlotMode));
+      drawnBallCard.classList.toggle("slot-mode", Boolean(isSlotMode) && !isMysterySpin);
+      drawnBallCard.classList.toggle("mystery-spin", Boolean(isMysterySpin));
       drawnBallOverlay.classList.add("show");
     }
 
     function hideBallPop() { drawnBallOverlay.classList.remove("show"); }
 
+    /* ---- إخفاء الاسم أثناء دوران اللاعب ولا يظهر إلا عند الإيقاف ---- */
     function startPlayerSpin() {
       const placed = getPlacedNamesSet();
       const candidates = pool.filter(p => !placed.has(p.name));
       if (candidates.length === 0) return;
 
       spinMode = "player";
-      hideBallPop();
       bowlTurbulence = 3.5;
-      bowlStatusText.textContent = "🔄 يدور... اضغط للتثبيت";
+      bowlStatusText.textContent = "🔄 الكرات تدور... اضغط للتثبيت";
       playerBoxCard.classList.add("spinning-box");
+      currentPlayerEl.textContent = "🔄 جاري السحب...";
+      showBallPop("سحب اللاعب", "؟", false, true);
       updateButtons();
 
       spinIntervalId = setInterval(() => {
         const pick = candidates[Math.floor(Math.random() * candidates.length)];
         currentSpinPreview = pick;
-        const tierLabel = seedingMode !== "random" ? ` (م${pick.tier})` : "";
-        currentPlayerEl.textContent = `${pick.name}${tierLabel}`;
         playTickSound();
-      }, 75);
+      }, 85);
     }
 
     function stopPlayerSpin() {
@@ -1774,34 +1788,36 @@
         const tierLabel = seedingMode !== "random" ? ` (م${chosen.tier})` : "";
         currentPlayerEl.textContent = `${chosen.name}${tierLabel}`;
         currentSlotEl.textContent = "اضغط دوران الموقع";
-        bowlStatusText.textContent = "تم تثبيت اللاعب";
-        showBallPop(seedingMode !== "random" ? `المستوى ${chosen.tier}` : "اللاعب", chosen.name, false);
+        bowlStatusText.textContent = "تم كشف اللاعب وتثبيته";
+        showBallPop(seedingMode !== "random" ? `المستوى ${chosen.tier}` : "اللاعب المختار", chosen.name, false, false);
         playRevealSound(false);
       }
       currentSpinPreview = null;
       updateButtons();
     }
 
+    /* ---- إخفاء رقم المباراة والموقع أثناء الدوران ولا يظهر إلا عند الإيقاف ---- */
     function startSlotSpin() {
       if (!pendingPlayer) return;
       const slots = getAvailableSlots(pendingPlayer);
       if (slots.length === 0) return;
 
       spinMode = "slot";
-      hideBallPop();
       bowlTurbulence = 3.5;
-      bowlStatusText.textContent = "🔄 يدور... اضغط للتثبيت";
+      bowlStatusText.textContent = "🔄 تحديد الموقع... اضغط للتثبيت";
       slotBoxCard.classList.add("spinning-box");
+      currentSlotEl.textContent = "🔄 جاري التحديد...";
+      showBallPop(pendingPlayer.name, "؟", true, true);
       updateButtons();
 
       spinIntervalId = setInterval(() => {
         const pickSlot = slots[Math.floor(Math.random() * slots.length)];
         currentSpinPreview = pickSlot;
-        currentSlotEl.textContent = pickSlot.label;
         playTickSound();
-      }, 75);
+      }, 85);
     }
 
+    /* ---- كشف الموقع وتوجيه المؤثر الحركي إلى موقع التسكين نفسه ---- */
     function stopSlotSpin() {
       if (spinMode !== "slot" || !pendingPlayer) return;
       clearInterval(spinIntervalId);
@@ -1816,18 +1832,27 @@
         : slots[Math.floor(Math.random() * slots.length)];
 
       if (chosenSlot) {
-        drawHistoryStack.push({ player: pendingPlayer.name, matchIndex: chosenSlot.matchIndex, side: chosenSlot.side });
-        bracket[chosenSlot.matchIndex][chosenSlot.side] = pendingPlayer.name;
+        const landedPlayerName = pendingPlayer.name;
+        const slotKey = `${chosenSlot.matchIndex}-${chosenSlot.side}`;
+        drawHistoryStack.push({ player: landedPlayerName, matchIndex: chosenSlot.matchIndex, side: chosenSlot.side });
+        bracket[chosenSlot.matchIndex][chosenSlot.side] = landedPlayerName;
         lastUpdatedMatch = chosenSlot.matchNumber;
-        lastUpdatedSlotKey = `${chosenSlot.matchIndex}-${chosenSlot.side}`;
+        lastUpdatedSlotKey = slotKey;
         currentSlotEl.textContent = chosenSlot.label;
-        bowlStatusText.textContent = "تم التسكين";
-        showBallPop(pendingPlayer.name, chosenSlot.label, true);
+        bowlStatusText.textContent = "تم التسكين في الجدول";
+        showBallPop(landedPlayerName, chosenSlot.label, true, false);
         playRevealSound(true);
-        launchConfettiBurst();
         pendingPlayer = null;
         saveDraftLocally();
         renderAll();
+
+        const targetEl = matchesGridEl.querySelector(`[data-slot-key="${slotKey}"]`);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: motionEnabled ? "smooth" : "auto", block: "nearest" });
+          launchConfettiAtElement(targetEl);
+        } else {
+          launchConfettiAtElement(null);
+        }
       }
       currentSpinPreview = null;
       updateButtons();
@@ -1895,10 +1920,10 @@
             startSlotSpin();
             setTimeout(() => {
               stopSlotSpin();
-              setTimeout(runPair, 450);
-            }, 600);
-          }, 400);
-        }, 600);
+              setTimeout(runPair, 550);
+            }, 650);
+          }, 450);
+        }, 650);
       };
       runPair();
     });
