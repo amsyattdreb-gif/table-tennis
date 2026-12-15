@@ -20,7 +20,7 @@
       --rose: #dc2626;
       --rose-soft: #fee2e2;
       --border: rgba(15, 23, 42, 0.11);
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; }
     body {
@@ -29,21 +29,21 @@
       background: var(--bg-grad);
       color: var(--ink);
       min-height: 100vh;
-      padding: 20px;
+      padding: 12px 16px 24px;
     }
-    .container { max-width: 1320px; margin: 0 auto; }
+    .container { max-width: 1380px; margin: 0 auto; }
 
     header {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 24px;
+      border-radius: 16px;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 10px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
@@ -54,55 +54,52 @@
       inset-inline-start: 0;
       top: 0;
       bottom: 0;
-      width: 7px;
+      width: 6px;
       background: linear-gradient(180deg, var(--sky), var(--emerald), var(--amber));
     }
     .brand-box {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .brand-emblem {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #e0f2fe, #dcfce7);
       border: 1px solid rgba(2, 132, 199, 0.22);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    h1 { margin: 0 0 4px; font-size: 1.45rem; color: var(--ink); }
-    .sub { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+    h1 { margin: 0 0 2px; font-size: 1.2rem; color: var(--ink); }
+    .sub { color: var(--muted); font-size: 0.82rem; font-weight: 500; }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 12px;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
       background: #e0f2fe;
       color: var(--sky-dark);
       border: 1px solid rgba(2, 132, 199, 0.3);
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       transition: all 0.16s ease;
     }
-    .back-btn:hover {
-      background: #bae6fd;
-      transform: translateY(-1px);
-    }
+    .back-btn:hover { background: #bae6fd; }
     .badge {
-      padding: 9px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 800;
       background: var(--emerald-soft);
       color: #065f46;
@@ -118,10 +115,10 @@
       background: #e0f2fe;
       border: 1px solid rgba(2, 132, 199, 0.35);
       color: var(--sky-dark);
-      border-radius: 14px;
-      padding: 11px 16px;
-      margin-bottom: 18px;
-      font-size: 0.9rem;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
@@ -137,54 +134,59 @@
 
     .quota-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) {
+      .quota-strip { grid-template-columns: repeat(2, 1fr); }
     }
     .quota-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 8px 12px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .quota-card .q-label { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
-    .quota-card .q-val { font-size: 1.25rem; font-weight: 900; color: var(--sky-dark); }
+    .quota-card .q-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .quota-card .q-val { font-size: 1.02rem; font-weight: 900; color: var(--sky-dark); }
 
-    .grid-top {
+    /* صف القرعة الرئيسي المدمج: الكرات + قائمة اللاعبين + جدول دور 32 في رؤية متقاربة */
+    .live-draw-stage {
       display: grid;
-      grid-template-columns: 1.05fr 1.35fr;
-      gap: 18px;
-      margin-bottom: 22px;
+      grid-template-columns: 340px 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: start;
     }
-    @media (max-width: 980px) {
-      .grid-top { grid-template-columns: 1fr; }
+    @media (max-width: 1040px) {
+      .live-draw-stage { grid-template-columns: 1fr; }
     }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 22px;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
     .panel h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
+      margin: 0 0 8px;
+      font-size: 1rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .pill {
-      font-size: 0.82rem;
-      padding: 4px 12px;
+      font-size: 0.75rem;
+      padding: 3px 10px;
       border-radius: 999px;
       background: #e0f2fe;
       color: var(--sky-dark);
@@ -194,21 +196,21 @@
     .player-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      max-height: 290px;
+      gap: 5px;
+      max-height: 155px;
       overflow-y: auto;
-      padding: 12px;
+      padding: 8px;
       background: var(--surface-soft);
-      border-radius: 14px;
+      border-radius: 11px;
       border: 1px solid var(--border);
     }
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       font-weight: 700;
       border: 1px solid transparent;
     }
@@ -216,45 +218,37 @@
     .chip.loser { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
     .chip.manual { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
     .chip.replaced { box-shadow: inset 0 0 0 1.5px rgba(2, 132, 199, 0.55); }
-    .chip.placed { opacity: 0.45; text-decoration: line-through; }
+    .chip.placed { opacity: 0.42; text-decoration: line-through; }
     .chip button.chip-action {
       background: rgba(15, 23, 42, 0.08);
       border: none;
       color: inherit;
       cursor: pointer;
-      font-size: 0.85rem;
-      padding: 1px 5px;
-      border-radius: 6px;
+      font-size: 0.76rem;
+      padding: 0 4px;
+      border-radius: 5px;
       font-weight: 900;
     }
-    .chip button.chip-action:hover {
-      background: rgba(15, 23, 42, 0.16);
-    }
 
-    /* بطاقة شفافية أفضل 4 خاسرين */
     .losers-transparency {
-      margin-top: 12px;
+      margin-top: 8px;
       background: #f0f9ff;
-      border: 1px solid rgba(2, 132, 199, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.75rem;
     }
     .losers-transparency-title {
       font-weight: 900;
       color: var(--sky-dark);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-bottom: 4px;
     }
     .loser-stat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 0;
+      padding: 2px 0;
       border-bottom: 1px dashed rgba(15, 23, 42, 0.08);
-      color: var(--ink);
       font-weight: 600;
     }
     .loser-stat-row:last-child { border-bottom: none; }
@@ -263,51 +257,46 @@
       display: none;
       background: #fffbeb;
       border: 1px solid #f59e0b;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      gap: 8px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       align-items: center;
     }
     .replace-box.show { display: flex; }
     .replace-title {
       width: 100%;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: #92400e;
     }
 
     .add-row {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 6px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
     input, button {
       font-family: inherit;
-      border-radius: 11px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      font-size: 0.93rem;
+      font-size: 0.84rem;
     }
     input[type="text"] {
       flex: 1;
-      min-width: 180px;
-      padding: 10px 13px;
+      min-width: 130px;
+      padding: 7px 10px;
       background: var(--surface-soft);
       color: var(--ink);
     }
-    input[type="text"]:focus {
-      outline: 2px solid rgba(2, 132, 199, 0.35);
-      border-color: var(--sky);
-    }
     button {
-      padding: 10px 14px;
+      padding: 7px 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.08s ease, opacity 0.2s ease;
     }
-    button:hover:not(:disabled) { box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12); }
     button:active:not(:disabled) { transform: scale(0.97); }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
 
@@ -317,41 +306,40 @@
     .btn-ghost { background: var(--surface-soft); color: var(--ink); }
     .btn-danger { background: var(--rose-soft); color: var(--rose); border-color: #fca5a5; }
 
+    /* وعاء الكرات المدمج */
     .bowl-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
       background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
       border: 1px solid rgba(2, 132, 199, 0.22);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      border-radius: 13px;
+      padding: 10px;
+      margin-bottom: 10px;
     }
     .bowl-header {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.86rem;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
     }
     .bowl-stage {
       position: relative;
-      width: 236px;
-      height: 236px;
-      margin: 4px auto 12px;
+      width: 176px;
+      height: 176px;
+      margin: 2px auto 8px;
     }
     canvas#lotteryBowl {
-      width: 236px;
-      height: 236px;
+      width: 176px;
+      height: 176px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #ffffff 0%, #e0f2fe 58%, #bae6fd 100%);
-      border: 4px solid #38bdf8;
-      box-shadow:
-        inset 0 0 24px rgba(2, 132, 199, 0.18),
-        0 10px 24px rgba(2, 132, 199, 0.16);
+      border: 3px solid #38bdf8;
+      box-shadow: inset 0 0 18px rgba(2, 132, 199, 0.18), 0 8px 18px rgba(2, 132, 199, 0.14);
       display: block;
     }
     .drawn-ball-overlay {
@@ -363,7 +351,7 @@
       pointer-events: none;
       opacity: 0;
       transform: scale(0.35);
-      transition: all 0.35s cubic-bezier(0.22, 1.25, 0.36, 1);
+      transition: all 0.3s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
     .drawn-ball-overlay.show {
       opacity: 1;
@@ -372,139 +360,145 @@
     .drawn-ball-card {
       background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fffbeb 70%, #fde68a 100%);
       color: var(--ink);
-      border: 4px solid var(--amber);
+      border: 3px solid var(--amber);
       border-radius: 50%;
-      width: 168px;
-      height: 168px;
+      width: 132px;
+      height: 132px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 12px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      padding: 8px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
     }
     .drawn-ball-card.slot-mode {
       background: radial-gradient(circle at 30% 25%, #ffffff 0%, #ecfdf5 70%, #a7f3d0 100%);
       border-color: var(--emerald);
     }
-    .drawn-ball-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .drawn-ball-text {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--ink);
-      line-height: 1.3;
-    }
+    .drawn-ball-tag { font-size: 0.66rem; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+    .drawn-ball-text { font-size: 0.86rem; font-weight: 900; color: var(--ink); line-height: 1.25; }
 
     .rule-toggle {
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 0.83rem;
+      gap: 6px;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 10px;
-      margin-bottom: 10px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      margin-bottom: 8px;
     }
-    .rule-toggle input { width: 16px; height: 16px; cursor: pointer; }
+    .rule-toggle input { width: 14px; height: 14px; cursor: pointer; }
 
     .roulette-grid {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 600px) {
-      .roulette-grid { grid-template-columns: 1fr; }
+      gap: 6px;
+      margin-bottom: 8px;
     }
     .roulette-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
+      border-radius: 9px;
+      padding: 7px 8px;
       text-align: center;
     }
-    .roulette-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
-    .roulette-value { font-size: 1.05rem; font-weight: 900; color: var(--sky-dark); min-height: 26px; }
+    .roulette-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; font-weight: 700; }
+    .roulette-value { font-size: 0.88rem; font-weight: 900; color: var(--sky-dark); min-height: 20px; }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 5px;
       justify-content: center;
     }
 
+    /* شبكة مباريات دور الـ 32 المصغرة لتظهر كاملة بوضوح أثناء القرعة */
     .matches-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 1200px) {
+      .matches-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .matches-grid { grid-template-columns: 1fr; }
     }
     .match-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
-      transition: all 0.22s ease;
+      border-radius: 11px;
+      padding: 8px 9px;
+      transition: all 0.2s ease;
     }
     .match-card.highlight {
       border-color: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+      background: #f0fdf4;
+      box-shadow: 0 0 0 2.5px rgba(5, 150, 105, 0.22);
     }
     .match-title {
       font-weight: 900;
       color: var(--sky-dark);
-      margin-bottom: 5px;
+      margin-bottom: 2px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.98rem;
+      font-size: 0.82rem;
     }
     .match-date-badge {
-      font-size: 0.78rem;
+      font-size: 0.68rem;
       color: #92400e;
       background: var(--amber-soft);
       border: 1px solid #fcd34d;
-      padding: 4px 9px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-bottom: 5px;
       display: inline-block;
       font-weight: 700;
     }
     .slot {
       background: var(--surface);
-      border: 1px dashed rgba(2, 132, 199, 0.35);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 7px;
+      border: 1px dashed rgba(2, 132, 199, 0.32);
+      border-radius: 7px;
+      padding: 4px 7px;
+      margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 40px;
+      min-height: 26px;
+      gap: 4px;
     }
+    .slot:last-child { margin-bottom: 0; }
     .slot.filled {
       border-style: solid;
       border-color: #34d399;
-      background: #ecfdf5;
+      background: #dcfce7;
     }
-    .slot-side { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
-    .slot-name { font-weight: 800; color: var(--ink); font-size: 0.92rem; }
+    .slot.just-filled {
+      animation: popSlot 0.45s ease;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.35);
+    }
+    @keyframes popSlot {
+      0% { transform: scale(0.96); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .slot-side { font-size: 0.66rem; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .slot-name { font-weight: 800; color: var(--ink); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    /* شجرة الأدوار التالية */
     .knockout-stages {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 8px;
     }
     @media (max-width: 1150px) {
       .knockout-stages { grid-template-columns: repeat(2, 1fr); }
@@ -515,90 +509,64 @@
     .stage-col {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 13px;
+      padding: 10px;
     }
     .stage-header {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 9px;
-      margin-bottom: 11px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .stage-header h3 {
-      margin: 0 0 4px;
-      font-size: 1rem;
-      color: var(--sky-dark);
-      font-weight: 900;
-    }
-    .stage-header .stage-date {
-      font-size: 0.79rem;
-      color: #92400e;
-      font-weight: 800;
-      line-height: 1.45;
-    }
+    .stage-header h3 { margin: 0 0 2px; font-size: 0.9rem; color: var(--sky-dark); font-weight: 900; }
+    .stage-header .stage-date { font-size: 0.73rem; color: #92400e; font-weight: 800; }
     .ko-match {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 11px;
-      margin-bottom: 9px;
+      border-radius: 9px;
+      padding: 7px 8px;
+      margin-bottom: 6px;
     }
     .ko-match-num {
-      font-size: 0.78rem;
+      font-size: 0.73rem;
       font-weight: 900;
       color: var(--emerald);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
       gap: 4px;
     }
-    .ko-match-subdate {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
+    .ko-match-subdate { font-size: 0.68rem; color: var(--muted); font-weight: 700; }
     .ko-team {
-      padding: 6px 8px;
-      border-radius: 8px;
+      padding: 4px 6px;
+      border-radius: 6px;
       background: var(--surface-soft);
-      margin-bottom: 4px;
-      font-size: 0.84rem;
+      margin-bottom: 3px;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
-    .ko-team.resolved {
-      background: #dcfce7;
-      color: #065f46;
-      border: 1px solid #86efac;
-    }
-    .ko-team small {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.73rem;
-      flex-shrink: 0;
-    }
-    .final-box {
-      border: 2px solid #f59e0b;
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
-    }
+    .ko-team.resolved { background: #dcfce7; color: #065f46; border: 1px solid #86efac; }
+    .ko-team small { color: var(--muted); font-weight: 700; font-size: 0.68rem; flex-shrink: 0; }
+    .final-box { border: 2px solid #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
+      bottom: 16px;
+      left: 16px;
       background: var(--ink);
       color: #ffffff;
       border: 2px solid var(--sky);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
       font-weight: 700;
       display: none;
       z-index: 99;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.25);
     }
   </style>
 </head>
@@ -607,7 +575,7 @@
     <header>
       <div class="brand-box">
         <div class="brand-emblem" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
             <ellipse cx="15" cy="14" rx="10" ry="8.5" transform="rotate(-28 15 14)" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
             <path d="M21 20L29 29" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
             <circle cx="26" cy="10" r="4.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
@@ -619,6 +587,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button id="focusDrawBtn" class="btn-ghost" title="ضبط الرؤية على وعاء القرعة وجدول دور 32">🎯 رؤية القرعة والتسكين</button>
         <a href="index.html" class="back-btn">🏠 العودة للصفحة الرئيسية</a>
         <div id="syncBadge" class="badge offline">جاري الاتصال بـ Firebase...</div>
       </div>
@@ -626,7 +595,7 @@
 
     <div id="viewNotice" class="view-notice">
       <span id="viewNoticeText">👁️ وضع التصفح فقط: يمكنك الاطلاع على الجداول والمواعيد، وأدوات السحب والتعديل متاحة للمشرف فقط.</span>
-      <button id="adminToggleBtn" class="btn-ghost" style="padding:6px 12px;font-size:0.82rem;">🔐 دخول المشرف</button>
+      <button id="adminToggleBtn" class="btn-ghost" style="padding:5px 11px;font-size:0.78rem;">🔐 دخول المشرف</button>
     </div>
 
     <section class="quota-strip">
@@ -648,97 +617,94 @@
       </div>
     </section>
 
-    <div class="grid-top">
-      <section class="panel" style="margin-bottom:0;">
-        <h2>
-          <span>قائمة المشاركين في دور الـ 32</span>
-          <span class="pill" id="poolCount">0 / 32</span>
-        </h2>
-        <div class="sub" style="margin-bottom:10px;">
-          أخضر: فائز (حتى 22) | أزرق: أفضل 4 خاسرين | أصفر: إضافة يدوية (حتى 6) — اضغط ⇄ لاستبدال لاعب
-        </div>
-        <div id="playerPool" class="player-list"></div>
+    <!-- مرحلة القرعة المباشرة: وعاء الكرات + قائمة اللاعبين بجانب جدول الـ 16 مباراة -->
+    <div id="liveDrawSection" class="live-draw-stage">
+      <div>
+        <section class="panel" style="margin-bottom:10px;">
+          <h2>
+            <span>وعاء السحب (دور الـ 32)</span>
+            <span class="pill" id="drawnCount">0 / 32 مسكّن</span>
+          </h2>
 
-        <!-- بطاقة شفافية أفضل 4 خاسرين -->
-        <div id="losersTransparencyBox" class="losers-transparency"></div>
+          <div class="bowl-wrapper">
+            <div class="bowl-header">
+              <span id="bowlStatusText">الكرات جاهزة داخل الوعاء</span>
+              <span id="ballsInBowlCount">0 كرة</span>
+            </div>
 
-        <!-- صندوق استبدال لاعب فائز أو أفضل خاسر -->
-        <div id="replaceBox" class="replace-box">
-          <div class="replace-title" id="replaceTitle">استبدال لاعب:</div>
-          <input type="text" id="replaceInput" placeholder="اكتب اسم اللاعب البديل..." />
-          <button class="btn-success" id="confirmReplaceBtn">✓ اعتماد البديل</button>
-          <button class="btn-ghost" id="cancelReplaceBtn">إلغاء</button>
-        </div>
-
-        <div class="add-row">
-          <input type="text" id="manualNameInput" placeholder="أدخل اسم لاعب لإضافته يدوياً (إكمال 32)..." />
-          <button class="btn-ghost" id="addManualBtn">+ إضافة لاعب</button>
-          <button class="btn-ghost" id="reloadFirebaseBtn" title="إعادة الجلب من Firebase">↻ تحديث</button>
-        </div>
-      </section>
-
-      <section class="panel" style="margin-bottom:0;">
-        <h2>
-          <span>وعاء السحب العشوائي (16 مباراة — دور الـ 32)</span>
-          <span class="pill" id="drawnCount">0 / 32 مسكّن</span>
-        </h2>
-
-        <div class="bowl-wrapper">
-          <div class="bowl-header">
-            <span id="bowlStatusText">الكرات جاهزة داخل الوعاء</span>
-            <span id="ballsInBowlCount">0 كرة داخل الوعاء</span>
-          </div>
-
-          <div class="bowl-stage">
-            <canvas id="lotteryBowl" width="236" height="236"></canvas>
-            <div id="drawnBallOverlay" class="drawn-ball-overlay">
-              <div id="drawnBallCard" class="drawn-ball-card">
-                <div id="drawnBallTag" class="drawn-ball-tag">كرة القرعة</div>
-                <div id="drawnBallText" class="drawn-ball-text">—</div>
+            <div class="bowl-stage">
+              <canvas id="lotteryBowl" width="176" height="176"></canvas>
+              <div id="drawnBallOverlay" class="drawn-ball-overlay">
+                <div id="drawnBallCard" class="drawn-ball-card">
+                  <div id="drawnBallTag" class="drawn-ball-tag">كرة القرعة</div>
+                  <div id="drawnBallText" class="drawn-ball-text">—</div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <label class="rule-toggle">
-            <input type="checkbox" id="avoidRematchToggle" checked />
-            <span>🛡️ منع مواجهة طرفي نفس المباراة السابقة في الدور الثاني تلقائياً</span>
-          </label>
+            <label class="rule-toggle">
+              <input type="checkbox" id="avoidRematchToggle" checked />
+              <span>🛡️ فصل طرفي نفس المباراة السابقة تلقائياً</span>
+            </label>
 
-          <div class="roulette-grid">
-            <div class="roulette-box">
-              <div class="roulette-label">1) اللاعب المسحوب من الوعاء</div>
-              <div class="roulette-value" id="currentPlayerDisplay">—</div>
+            <div class="roulette-grid">
+              <div class="roulette-box">
+                <div class="roulette-label">1) اللاعب المسحوب</div>
+                <div class="roulette-value" id="currentPlayerDisplay">—</div>
+              </div>
+              <div class="roulette-box">
+                <div class="roulette-label">2) المباراة والطرف</div>
+                <div class="roulette-value" id="currentSlotDisplay">—</div>
+              </div>
             </div>
-            <div class="roulette-box">
-              <div class="roulette-label">2) رقم المباراة (1–16) والطرف</div>
-              <div class="roulette-value" id="currentSlotDisplay">—</div>
+
+            <div class="controls">
+              <button class="btn-primary" id="pickPlayerBtn">🎱 سحب لاعب</button>
+              <button class="btn-success" id="pickSlotBtn" disabled>🎯 سحب الموقع</button>
+              <button class="btn-warn" id="autoStepBtn">⚡ سحب متتابع</button>
+              <button class="btn-ghost" id="undoLastBtn" disabled>↩ تراجع</button>
+              <button class="btn-danger" id="resetDrawBtn">↺ تصفير</button>
             </div>
           </div>
 
           <div class="controls">
-            <button class="btn-primary" id="pickPlayerBtn">🎱 سحب لاعب عشوائي</button>
-            <button class="btn-success" id="pickSlotBtn" disabled>🎯 سحب رقم المباراة والطرف</button>
-            <button class="btn-warn" id="autoStepBtn">⚡ سحب متتابع للكل</button>
-            <button class="btn-ghost" id="undoLastBtn" disabled>↩ تراجع عن آخر خطوة</button>
-            <button class="btn-danger" id="resetDrawBtn">↺ تصفير القرعة</button>
+            <button class="btn-ghost" id="saveDrawBtn">💾 حفظ في Firebase</button>
+            <button class="btn-danger" id="clearSavedDrawBtn">🗑️ مسح المحفوظ</button>
+            <button class="btn-ghost" id="copyWhatsappBtn">📋 نسخ واتساب</button>
           </div>
-        </div>
+        </section>
 
-        <div class="controls">
-          <button class="btn-ghost" id="saveDrawBtn">💾 حفظ القرعة في Firebase</button>
-          <button class="btn-danger" id="clearSavedDrawBtn">🗑️ مسح القرعة المحفوظة</button>
-          <button class="btn-ghost" id="copyWhatsappBtn">📋 نسخ الجداول والمواعيد للواتساب</button>
-        </div>
+        <section class="panel" style="margin-bottom:0;">
+          <h2>
+            <span>قائمة المشاركين</span>
+            <span class="pill" id="poolCount">0 / 32</span>
+          </h2>
+          <div id="playerPool" class="player-list"></div>
+          <div id="losersTransparencyBox" class="losers-transparency"></div>
+
+          <div id="replaceBox" class="replace-box">
+            <div class="replace-title" id="replaceTitle">استبدال لاعب:</div>
+            <input type="text" id="replaceInput" placeholder="اكتب اسم اللاعب البديل..." />
+            <button class="btn-success" id="confirmReplaceBtn">✓ اعتماد</button>
+            <button class="btn-ghost" id="cancelReplaceBtn">إلغاء</button>
+          </div>
+
+          <div class="add-row">
+            <input type="text" id="manualNameInput" placeholder="إضافة لاعب يدوياً..." />
+            <button class="btn-ghost" id="addManualBtn">+ إضافة</button>
+            <button class="btn-ghost" id="reloadFirebaseBtn" title="تحديث">↻</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-bottom:0;">
+        <h2>
+          <span>🏓 مواقع تسكين اللاعبين — مباريات دور الـ 32 (16 مباراة)</span>
+          <span class="pill">الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026</span>
+        </h2>
+        <div id="matchesGrid" class="matches-grid"></div>
       </section>
     </div>
-
-    <section class="panel">
-      <h2>
-        <span>🏓 مباريات دور الـ 32 (16 مباراة — بالقرعة)</span>
-        <span class="pill">الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026</span>
-      </h2>
-      <div id="matchesGrid" class="matches-grid"></div>
-    </section>
 
     <section class="panel">
       <h2>
@@ -771,6 +737,8 @@
     const DRAFT_STORAGE_KEY = "tt_round32_draft_v1";
 
     const syncBadge = document.getElementById("syncBadge");
+    const focusDrawBtn = document.getElementById("focusDrawBtn");
+    const liveDrawSection = document.getElementById("liveDrawSection");
     const viewNotice = document.getElementById("viewNotice");
     const viewNoticeText = document.getElementById("viewNoticeText");
     const adminToggleBtn = document.getElementById("adminToggleBtn");
@@ -823,14 +791,20 @@
     let pool = [];
     let pendingPlayer = null;
     let isSpinning = false;
+    let lastUpdatedSlotKey = null;
     let lastUpdatedMatch = null;
     let drawHistoryStack = [];
     let bracket = createEmptyBracket();
 
+    focusDrawBtn.addEventListener("click", () => {
+      liveDrawSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     const canvas = document.getElementById("lotteryBowl");
     const ctx = canvas.getContext("2d");
-    const R_BOWL = 112;
-    const CENTER = 118;
+    const SIZE = 176;
+    const R_BOWL = 82;
+    const CENTER = 88;
     const BALL_COLORS = [
       "#0284c7", "#059669", "#d97706", "#e11d48",
       "#7c3aed", "#0d9488", "#ea580c", "#2563eb"
@@ -840,41 +814,39 @@
 
     function syncBallsVisual(count) {
       const target = Math.max(0, Math.min(32, count));
-      ballsInBowlCount.textContent = `${target} كرة داخل الوعاء`;
+      ballsInBowlCount.textContent = `${target} كرة`;
       while (balls.length < target) {
         const angle = Math.random() * Math.PI * 2;
-        const dist = Math.random() * 68;
+        const dist = Math.random() * 48;
         balls.push({
           x: CENTER + Math.cos(angle) * dist,
           y: CENTER + Math.sin(angle) * dist,
-          vx: (Math.random() - 0.5) * 2.4,
-          vy: (Math.random() - 0.5) * 2.4,
-          r: 12.5,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: (Math.random() - 0.5) * 2.2,
+          r: 10,
           num: balls.length + 1,
           color: BALL_COLORS[balls.length % BALL_COLORS.length]
         });
       }
-      if (balls.length > target) {
-        balls.length = target;
-      }
+      if (balls.length > target) balls.length = target;
       balls.forEach((b, idx) => { b.num = idx + 1; });
     }
 
     function animateBowl() {
-      ctx.clearRect(0, 0, 236, 236);
+      ctx.clearRect(0, 0, SIZE, SIZE);
 
       for (let i = 0; i < balls.length; i++) {
         const b = balls[i];
         if (bowlTurbulence > 1) {
           b.vx += (Math.random() - 0.5) * bowlTurbulence;
-          b.vy += (Math.random() - 0.5) * bowlTurbulence - 0.3;
+          b.vy += (Math.random() - 0.5) * bowlTurbulence - 0.25;
         } else {
-          b.vy += 0.14;
+          b.vy += 0.12;
           b.vx *= 0.985;
           b.vy *= 0.985;
         }
 
-        const maxSpeed = bowlTurbulence > 1 ? 10.5 : 2.2;
+        const maxSpeed = bowlTurbulence > 1 ? 8.5 : 1.9;
         const speed = Math.hypot(b.vx, b.vy);
         if (speed > maxSpeed) {
           b.vx = (b.vx / speed) * maxSpeed;
@@ -930,7 +902,7 @@
 
       for (const b of balls) {
         ctx.save();
-        const grad = ctx.createRadialGradient(b.x - 4, b.y - 4, 2, b.x, b.y, b.r);
+        const grad = ctx.createRadialGradient(b.x - 3, b.y - 3, 1.5, b.x, b.y, b.r);
         grad.addColorStop(0, "#ffffff");
         grad.addColorStop(0.4, b.color);
         grad.addColorStop(1, "#0f172a");
@@ -940,12 +912,12 @@
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(b.x, b.y, 6.5, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, 5.2, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255,255,255,0.94)";
         ctx.fill();
 
         ctx.fillStyle = "#0f172a";
-        ctx.font = "bold 8px Arial";
+        ctx.font = "bold 7px Arial";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(String(b.num), b.x, b.y + 0.5);
@@ -1004,14 +976,14 @@
       toast.textContent = msg;
       toast.style.display = "block";
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { toast.style.display = "none"; }, 3000);
+      showToast._t = setTimeout(() => { toast.style.display = "none"; }, 2600);
     }
 
     function applyAdminModeUI() {
       sessionStorage.setItem("tt_is_admin", isAdmin ? "1" : "0");
       viewNotice.classList.toggle("admin-active", isAdmin);
       if (isAdmin) {
-        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: يمكنك استبدال اللاعبين، إضافة لاعبين، إجراء القرعة، والتراجع وحفظ البيانات.";
+        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: يمكنك إجراء القرعة والتسكين المباشر والتعديل والحفظ.";
         adminToggleBtn.textContent = "خروج المشرف (تصفح فقط)";
       } else {
         viewNoticeText.textContent = "👁️ وضع التصفح فقط: متاح للجميع للاطلاع على القوائم والمواعيد، والتعديل متاح للمشرف فقط.";
@@ -1249,8 +1221,8 @@
     function getAvailableSlots(playerNameForFilter = null) {
       const allSlots = [];
       for (const m of bracket) {
-        if (!m.p1) allSlots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", opponent: m.p2, label: `مباراة (${m.matchNumber}) — الطرف الأول` });
-        if (!m.p2) allSlots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", opponent: m.p1, label: `مباراة (${m.matchNumber}) — الطرف الثاني` });
+        if (!m.p1) allSlots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", opponent: m.p2, label: `مباراة (${m.matchNumber}) — 1` });
+        if (!m.p2) allSlots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", opponent: m.p1, label: `مباراة (${m.matchNumber}) — 2` });
       }
       if (playerNameForFilter && avoidRematchToggle.checked) {
         const prevSet = previousOpponentsMap.get(playerNameForFilter);
@@ -1274,15 +1246,13 @@
         return `
           <div class="loser-stat-row">
             <span>${idx + 1}. ${displayName}</span>
-            <span style="color:var(--sky-dark);">أشواط: ${item.setsWon} | فارق: ${diffSign} | نقاط: ${item.pointsFor}</span>
+            <span style="color:var(--sky-dark);">أشواط:${item.setsWon} | فارق:${diffSign} | نقاط:${item.pointsFor}</span>
           </div>
         `;
       }).join("");
 
       losersTransparencyBox.innerHTML = `
-        <div class="losers-transparency-title">
-          <span>📊 معيار اختيار أفضل 4 خاسرين (شفافية التأهل)</span>
-        </div>
+        <div class="losers-transparency-title">📊 ترتيب أفضل 4 خاسرين</div>
         ${rows}
       `;
     }
@@ -1296,7 +1266,7 @@
       playerPoolEl.innerHTML = "";
 
       if (pool.length === 0) {
-        playerPoolEl.innerHTML = `<div class="sub">سيتم سحب فائزي الدور الثاني وأفضل 4 خاسرين تلقائياً من Firebase، ويمكن للمشرف إضافة 6 لاعبين يدوياً لإكمال 32 لاعباً.</div>`;
+        playerPoolEl.innerHTML = `<div class="sub">يتم جلب الفائزين وأفضل 4 خاسرين تلقائياً من Firebase.</div>`;
         renderLosersTransparency();
         return;
       }
@@ -1305,7 +1275,7 @@
         const div = document.createElement("div");
         const isPlaced = placed.has(p.name);
         div.className = `chip ${p.type} ${p.isReplaced ? "replaced" : ""} ${isPlaced ? "placed" : ""}`;
-        const tag = p.type === "winner" ? "فائز" : p.type === "loser" ? "أفضل خاسر" : "يدوي";
+        const tag = p.type === "winner" ? "فائز" : p.type === "loser" ? "خاسر" : "يدوي";
         const subNote = p.isReplaced ? ` <small>[بديل ${p.originalName}]</small>` : "";
         div.innerHTML = `<span>${p.name} <small>(${tag})</small>${subNote}</span>`;
 
@@ -1356,22 +1326,25 @@
       matchesGridEl.innerHTML = "";
 
       for (const m of bracket) {
+        const idx = m.matchNumber - 1;
+        const k1 = `${idx}-p1`;
+        const k2 = `${idx}-p2`;
         const dateStr = getRound32Schedule(m.matchNumber);
         const card = document.createElement("div");
         card.className = `match-card ${lastUpdatedMatch === m.matchNumber ? "highlight" : ""}`;
         card.innerHTML = `
           <div class="match-title">
-            <span>مباراة رقم (${m.matchNumber})</span>
-            <span style="font-size:0.76rem;color:var(--muted);">دور الـ 32</span>
+            <span>مباراة (${m.matchNumber})</span>
+            <span style="font-size:0.68rem;color:var(--muted);">دور 32</span>
           </div>
           <div class="match-date-badge">📅 ${dateStr}</div>
-          <div class="slot ${m.p1 ? "filled" : ""}">
-            <span class="slot-name">${m.p1 || "بانتظار القرعة..."}</span>
-            <span class="slot-side">الطرف الأول</span>
+          <div class="slot ${m.p1 ? "filled" : ""} ${lastUpdatedSlotKey === k1 ? "just-filled" : ""}">
+            <span class="slot-name">${m.p1 || "..."}</span>
+            <span class="slot-side">1</span>
           </div>
-          <div class="slot ${m.p2 ? "filled" : ""}">
-            <span class="slot-name">${m.p2 || "بانتظار القرعة..."}</span>
-            <span class="slot-side">الطرف الثاني</span>
+          <div class="slot ${m.p2 ? "filled" : ""} ${lastUpdatedSlotKey === k2 ? "just-filled" : ""}">
+            <span class="slot-name">${m.p2 || "..."}</span>
+            <span class="slot-side">2</span>
           </div>
         `;
         matchesGridEl.appendChild(card);
@@ -1582,8 +1555,8 @@
       if (candidates.length === 0) return;
 
       spinBowlAnimation(
-        1150,
-        "جاري تدوير الكرات لاختيار اللاعب...",
+        950,
+        "سحب اسم اللاعب...",
         () => {
           const rand = candidates[Math.floor(Math.random() * candidates.length)];
           currentPlayerEl.textContent = rand.name;
@@ -1592,8 +1565,8 @@
           const chosen = candidates[Math.floor(Math.random() * candidates.length)];
           pendingPlayer = chosen.name;
           currentPlayerEl.textContent = chosen.name;
-          currentSlotEl.textContent = "اسحب رقم المباراة والطرف الآن";
-          showBallPop("اللاعب المختار", chosen.name, false);
+          currentSlotEl.textContent = "اسحب الموقع الآن";
+          showBallPop("اللاعب", chosen.name, false);
           if (callback) callback(chosen.name);
         }
       );
@@ -1605,8 +1578,8 @@
       if (!pendingPlayer || slots.length === 0) return;
 
       spinBowlAnimation(
-        1150,
-        "جاري تدوير الكرات لتحديد رقم المباراة والطرف...",
+        950,
+        "سحب رقم المباراة والطرف...",
         () => {
           const randSlot = slots[Math.floor(Math.random() * slots.length)];
           currentSlotEl.textContent = randSlot.label;
@@ -1620,6 +1593,7 @@
           });
           bracket[chosenSlot.matchIndex][chosenSlot.side] = pendingPlayer;
           lastUpdatedMatch = chosenSlot.matchNumber;
+          lastUpdatedSlotKey = `${chosenSlot.matchIndex}-${chosenSlot.side}`;
           currentSlotEl.textContent = chosenSlot.label;
           showBallPop(pendingPlayer, chosenSlot.label, true);
           pendingPlayer = null;
@@ -1650,6 +1624,7 @@
       if (!last) return;
       bracket[last.matchIndex][last.side] = null;
       lastUpdatedMatch = last.matchIndex + 1;
+      lastUpdatedSlotKey = null;
       hideBallPop();
       currentPlayerEl.textContent = "—";
       currentSlotEl.textContent = "—";
@@ -1673,9 +1648,9 @@
         drawRandomPlayer(() => {
           setTimeout(() => {
             drawRandomSlot(() => {
-              setTimeout(runPair, 800);
+              setTimeout(runPair, 650);
             });
-          }, 700);
+          }, 550);
         });
       };
       runPair();
@@ -1687,6 +1662,7 @@
       drawHistoryStack = [];
       pendingPlayer = null;
       lastUpdatedMatch = null;
+      lastUpdatedSlotKey = null;
       hideBallPop();
       bowlStatusText.textContent = "الكرات جاهزة داخل الوعاء";
       currentPlayerEl.textContent = "—";
@@ -1708,6 +1684,7 @@
         closeReplaceBox();
         pendingPlayer = null;
         lastUpdatedMatch = null;
+        lastUpdatedSlotKey = null;
         hideBallPop();
         currentPlayerEl.textContent = "—";
         currentSlotEl.textContent = "—";
