@@ -228,6 +228,10 @@
       padding: 8px 11px;
       gap: 8px;
     }
+    .player-line.winner-row {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(34, 197, 94, 0.1);
+    }
     .player-name-wrap {
       display: flex;
       align-items: center;
@@ -258,12 +262,15 @@
     }
     .winner-footer {
       margin-top: 8px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: #86efac;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+    .winner-footer.pending {
+      color: var(--muted);
     }
 
     /* حقول المشرف */
@@ -306,7 +313,7 @@
       color: var(--muted);
     }
     .admin-set-group input {
-      width: 40px;
+      width: 44px;
       padding: 4px;
       text-align: center;
       background: #0f172a;
@@ -351,7 +358,7 @@
           <span class="draw-status-tag" id="drawStatusTag">مفعّل للمشرف فقط</span>
         </div>
         <div class="draw-portal-meta">
-           القرعة يوم الأربعاء بتاريخ 16 ديسمبر 2026 الحصة الرابعة الساعة 10.30 ص
+           القرعة يوم الأربعاء 16 ديسمبر 2026 (بعد الفسحة) الحصة الرابعة الساعة 10.00 ص
         </div>
       </div>
       <div class="draw-portal-arrow" id="drawPortalArrow">🔒</div>
@@ -390,6 +397,7 @@
     let isAdmin = sessionStorage.getItem("tt_is_admin") === "1";
     let adminPin = "1234";
     let matchesData = [];
+    let isSaving = false;
 
     const connBadge = document.getElementById("connBadge");
     const loginBtn = document.getElementById("loginBtn");
@@ -409,6 +417,32 @@
       t.style.display = "block";
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+
+    function parseNum(v) {
+      if (v === null || v === undefined) return null;
+      const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+      const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+      const str = String(v).trim()
+        .replace(/[٠-٩]/g, d => String(arabicDigits.indexOf(d)))
+        .replace(/[۰-۹]/g, d => String(persianDigits.indexOf(d)));
+      if (str === "" || str === "-") return null;
+      const n = Number(str);
+      return Number.isNaN(n) ? null : n;
+    }
+
+    function normalizeMatches(raw) {
+      if (!raw) return [];
+      if (Array.isArray(raw)) {
+        return raw.filter(m => m !== null && typeof m === "object");
+      }
+      if (typeof raw === "object") {
+        return Object.keys(raw)
+          .sort((a, b) => Number(a) - Number(b))
+          .map(k => raw[k])
+          .filter(m => m !== null && typeof m === "object");
+      }
+      return [];
     }
 
     function updateAdminUI() {
@@ -457,22 +491,24 @@
       showToast("تم الخروج من وضع المشرف");
     });
 
-    function computeWinner(m) {
+    function computeMatchOutcome(m) {
       const sets = [
-        [Number(m.s1p1), Number(m.s1p2)],
-        [Number(m.s2p1), Number(m.s2p2)],
-        [Number(m.s3p1), Number(m.s3p2)]
+        [parseNum(m.s1p1), parseNum(m.s1p2)],
+        [parseNum(m.s2p1), parseNum(m.s2p2)],
+        [parseNum(m.s3p1), parseNum(m.s3p2)]
       ];
       let w1 = 0, w2 = 0;
       for (const [a, b] of sets) {
-        if (!Number.isNaN(a) && !Number.isNaN(b) && (a > 0 || b > 0)) {
+        if (a !== null && b !== null && (a > 0 || b > 0)) {
           if (a > b) w1++;
           else if (b > a) w2++;
         }
       }
-      if (w1 >= 2) return m.player1 || "—";
-      if (w2 >= 2) return m.player2 || "—";
-      return "—";
+      const p1 = (m.player1 || "").trim();
+      const p2 = (m.player2 || "").trim();
+      if (w1 >= 2) return { winner: p1 || "اللاعب الأول", side: 1, sets1: w1, sets2: w2 };
+      if (w2 >= 2) return { winner: p2 || "اللاعب الثاني", side: 2, sets1: w1, sets2: w2 };
+      return { winner: "—", side: 0, sets1: w1, sets2: w2 };
     }
 
     function isRoundTwoMatch(m, idx) {
@@ -502,19 +538,25 @@
 
         const card = document.createElement("div");
         card.className = "match-row-card";
-        const winner = computeWinner(m);
-        const p1Name = m.player1 || "—";
-        const p2Name = m.player2 || "—";
-        const p1Win = winner !== "—" && winner === p1Name;
-        const p2Win = winner !== "—" && winner === p2Name;
+        const outcome = computeMatchOutcome(m);
+        const winner = outcome.winner;
+        const p1Name = (m.player1 || "").trim() || "—";
+        const p2Name = (m.player2 || "").trim() || "—";
+        const p1Win = outcome.side === 1;
+        const p2Win = outcome.side === 2;
 
-        const s1a = (m.s1p1 !== undefined && m.s1p1 !== "") ? m.s1p1 : "-";
-        const s2a = (m.s2p1 !== undefined && m.s2p1 !== "") ? m.s2p1 : "-";
-        const s3a = (m.s3p1 !== undefined && m.s3p1 !== "") ? m.s3p1 : "-";
+        const fmtVal = (v) => {
+          const n = parseNum(v);
+          return n !== null ? String(n) : "-";
+        };
 
-        const s1b = (m.s1p2 !== undefined && m.s1p2 !== "") ? m.s1p2 : "-";
-        const s2b = (m.s2p2 !== undefined && m.s2p2 !== "") ? m.s2p2 : "-";
-        const s3b = (m.s3p2 !== undefined && m.s3p2 !== "") ? m.s3p2 : "-";
+        const s1a = fmtVal(m.s1p1);
+        const s2a = fmtVal(m.s2p1);
+        const s3a = fmtVal(m.s3p1);
+
+        const s1b = fmtVal(m.s1p2);
+        const s2b = fmtVal(m.s2p2);
+        const s3b = fmtVal(m.s3p2);
 
         if (!isAdmin) {
           card.innerHTML = `
@@ -524,7 +566,7 @@
               <span>${m.day || ""} ${m.date ? "• " + m.date : ""}</span>
             </div>
             <div class="stacked-body">
-              <div class="player-line">
+              <div class="player-line ${p1Win ? "winner-row" : ""}">
                 <div class="player-name-wrap ${p1Win ? "is-winner" : ""}">
                   <span>${p1Win ? "🏆" : "•"}</span>
                   <span>${p1Name}</span>
@@ -535,7 +577,7 @@
                   <span class="set-box">${s3a}</span>
                 </div>
               </div>
-              <div class="player-line">
+              <div class="player-line ${p2Win ? "winner-row" : ""}">
                 <div class="player-name-wrap ${p2Win ? "is-winner" : ""}">
                   <span>${p2Win ? "🏆" : "•"}</span>
                   <span>${p2Name}</span>
@@ -547,8 +589,9 @@
                 </div>
               </div>
             </div>
-            <div class="winner-footer">
+            <div class="winner-footer ${winner === "—" ? "pending" : ""}">
               <span>الفائز: <strong>${winner}</strong></span>
+              <span>${outcome.sets1} - ${outcome.sets2}</span>
             </div>
           `;
         } else {
@@ -556,24 +599,24 @@
             <div class="match-top-line">
               <span class="match-id-pill">مباراة #${m.id ?? idx + 1}</span>
               <span>${m.round || ""}</span>
-              <span>الفائز: <strong style="color:#4ade80">${winner}</strong></span>
+              <span>الفائز: <strong id="liveWinner_${idx}" style="color:${winner !== "—" ? "#4ade80" : "#94a3b8"}">${winner}</strong></span>
             </div>
             <div class="admin-grid">
               <div class="admin-field">
                 <label>اليوم</label>
-                <input data-i="${idx}" data-f="day" value="${m.day || ""}">
+                <input data-i="${idx}" data-f="day" value="${m.day ?? ""}">
               </div>
               <div class="admin-field">
                 <label>التاريخ</label>
-                <input data-i="${idx}" data-f="date" value="${m.date || ""}">
+                <input data-i="${idx}" data-f="date" value="${m.date ?? ""}">
               </div>
               <div class="admin-field">
                 <label>اللاعب الأول</label>
-                <input data-i="${idx}" data-f="player1" value="${m.player1 || ""}">
+                <input data-i="${idx}" data-f="player1" value="${m.player1 ?? ""}">
               </div>
               <div class="admin-field">
                 <label>اللاعب الثاني</label>
-                <input data-i="${idx}" data-f="player2" value="${m.player2 || ""}">
+                <input data-i="${idx}" data-f="player2" value="${m.player2 ?? ""}">
               </div>
             </div>
             <div class="admin-scores-row">
@@ -607,23 +650,53 @@
           inp.addEventListener("input", (e) => {
             const i = Number(e.target.dataset.i);
             const f = e.target.dataset.f;
+            if (!matchesData[i]) return;
             matchesData[i][f] = e.target.value;
+
+            const updated = computeMatchOutcome(matchesData[i]);
+            const winEl = document.getElementById(`liveWinner_${i}`);
+            if (winEl) {
+              winEl.textContent = updated.winner;
+              winEl.style.color = updated.winner !== "—" ? "#4ade80" : "#94a3b8";
+            }
           });
         });
       }
     }
 
     saveBtn.addEventListener("click", async () => {
-      if (!isAdmin) return;
+      if (!isAdmin || isSaving) return;
+      isSaving = true;
+      saveBtn.disabled = true;
+      saveBtn.textContent = "⏳ جاري الحفظ...";
       try {
+        const cleaned = matchesData.map((m, idx) => ({
+          ...m,
+          id: m.id ?? idx + 1,
+          player1: (m.player1 ?? "").trim(),
+          player2: (m.player2 ?? "").trim(),
+          day: (m.day ?? "").trim(),
+          date: (m.date ?? "").trim(),
+          s1p1: (m.s1p1 ?? "").toString().trim(),
+          s1p2: (m.s1p2 ?? "").toString().trim(),
+          s2p1: (m.s2p1 ?? "").toString().trim(),
+          s2p2: (m.s2p2 ?? "").toString().trim(),
+          s3p1: (m.s3p1 ?? "").toString().trim(),
+          s3p2: (m.s3p2 ?? "").toString().trim()
+        }));
+        matchesData = cleaned;
         await update(rootRef, {
-          matches: matchesData,
+          matches: cleaned,
           updatedAt: Date.now()
         });
         renderMatches();
         showToast("تم حفظ جميع التعديلات والنتائج في Firebase بنجاح");
       } catch (err) {
         showToast("خطأ أثناء الحفظ: " + err.message);
+      } finally {
+        isSaving = false;
+        saveBtn.disabled = false;
+        saveBtn.textContent = "💾 حفظ التعديلات";
       }
     });
 
@@ -633,8 +706,8 @@
       if (val) {
         if (val.title) document.getElementById("tournamentTitle").textContent = val.title;
         if (val.pin) adminPin = String(val.pin);
-        if (val.matches) {
-          matchesData = Array.isArray(val.matches) ? val.matches : Object.values(val.matches);
+        if (val.matches && !isSaving) {
+          matchesData = normalizeMatches(val.matches);
         }
       }
       renderMatches();
