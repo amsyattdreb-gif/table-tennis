@@ -143,13 +143,13 @@
       flex-shrink: 0;
     }
 
-    /* شريط المشرف */
+    /* شريط المشرف وتنبيه التكرار */
     .admin-bar {
       background: rgba(34, 197, 94, 0.12);
       border: 1px solid rgba(34, 197, 94, 0.35);
       border-radius: 14px;
       padding: 12px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: none;
       justify-content: space-between;
       align-items: center;
@@ -157,6 +157,20 @@
       gap: 10px;
     }
     .admin-bar.active { display: flex; }
+
+    .dup-alert {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      border-radius: 13px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+      line-height: 1.5;
+    }
+    .dup-alert.show { display: block; }
 
     /* فاصل مسمى مباريات الدور الثاني */
     .stage-banner {
@@ -193,6 +207,9 @@
       border-radius: 14px;
       padding: 12px 14px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+    .match-row-card.has-dup {
+      border-color: rgba(245, 158, 11, 0.55);
     }
     .match-top-line {
       display: flex;
@@ -358,7 +375,7 @@
           <span class="draw-status-tag" id="drawStatusTag">مفعّل للمشرف فقط</span>
         </div>
         <div class="draw-portal-meta">
-           القرعة يوم الأربعاء 16 ديسمبر 2026 (بعد الفسحة) الحصة الرابعة الساعة 10.00 ص
+          يوم القرعة الأربعاء بتاريخ 16 ديسمبر 2026 الحصة الرابعة الساعة 10.30 ص
         </div>
       </div>
       <div class="draw-portal-arrow" id="drawPortalArrow">🔒</div>
@@ -372,6 +389,9 @@
         <button id="logoutBtn" class="btn-logout">خروج المشرف</button>
       </div>
     </div>
+
+    <!-- تنبيه اكتشاف الأسماء المكررة -->
+    <div id="dupAlert" class="dup-alert"></div>
 
     <!-- قائمة المباريات -->
     <div id="matchesContainer" class="matches-list"></div>
@@ -402,6 +422,7 @@
     const connBadge = document.getElementById("connBadge");
     const loginBtn = document.getElementById("loginBtn");
     const adminBar = document.getElementById("adminBar");
+    const dupAlert = document.getElementById("dupAlert");
     const saveBtn = document.getElementById("saveBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const matchesContainer = document.getElementById("matchesContainer");
@@ -417,6 +438,10 @@
       t.style.display = "block";
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+
+    function cleanName(v) {
+      return String(v || "").replace(/\s+/g, " ").trim();
     }
 
     function parseNum(v) {
@@ -443,6 +468,44 @@
           .filter(m => m !== null && typeof m === "object");
       }
       return [];
+    }
+
+    function findDuplicatePlayers(list) {
+      const map = new Map();
+      list.forEach((m, idx) => {
+        if (!m) return;
+        const matchLabel = `#${m.id ?? idx + 1}`;
+        [cleanName(m.player1), cleanName(m.player2)].forEach(name => {
+          if (!name) return;
+          if (!map.has(name)) map.set(name, []);
+          map.get(name).push(matchLabel);
+        });
+      });
+
+      const duplicates = [];
+      const dupMatchSet = new Set();
+      for (const [name, matchLabels] of map.entries()) {
+        if (matchLabels.length > 1) {
+          duplicates.push({ name, matches: matchLabels });
+          matchLabels.forEach(lbl => dupMatchSet.add(lbl));
+        }
+      }
+      return { duplicates, dupMatchSet };
+    }
+
+    function updateDuplicateBanner(list) {
+      const { duplicates } = findDuplicatePlayers(list);
+      if (!isAdmin || duplicates.length === 0) {
+        dupAlert.classList.remove("show");
+        dupAlert.innerHTML = "";
+        return duplicates;
+      }
+      const items = duplicates
+        .map(d => `• <strong>${d.name}</strong> (تكرر في المباريات: ${d.matches.join("، ")})`)
+        .join("<br>");
+      dupAlert.innerHTML = `⚠️ تنبيه: تم اكتشاف تكرار أسماء لاعبين في الجدول:<br>${items}`;
+      dupAlert.classList.add("show");
+      return duplicates;
     }
 
     function updateAdminUI() {
@@ -504,8 +567,8 @@
           else if (b > a) w2++;
         }
       }
-      const p1 = (m.player1 || "").trim();
-      const p2 = (m.player2 || "").trim();
+      const p1 = cleanName(m.player1);
+      const p2 = cleanName(m.player2);
       if (w1 >= 2) return { winner: p1 || "اللاعب الأول", side: 1, sets1: w1, sets2: w2 };
       if (w2 >= 2) return { winner: p2 || "اللاعب الثاني", side: 2, sets1: w1, sets2: w2 };
       return { winner: "—", side: 0, sets1: w1, sets2: w2 };
@@ -521,6 +584,8 @@
     function renderMatches() {
       matchesContainer.innerHTML = "";
       let roundTwoBannerShown = false;
+      const { dupMatchSet } = findDuplicatePlayers(matchesData);
+      updateDuplicateBanner(matchesData);
 
       matchesData.forEach((m, idx) => {
         if (!m) return;
@@ -536,12 +601,15 @@
           matchesContainer.appendChild(banner);
         }
 
+        const matchLabel = `#${m.id ?? idx + 1}`;
+        const hasDup = isAdmin && dupMatchSet.has(matchLabel);
+
         const card = document.createElement("div");
-        card.className = "match-row-card";
+        card.className = `match-row-card ${hasDup ? "has-dup" : ""}`;
         const outcome = computeMatchOutcome(m);
         const winner = outcome.winner;
-        const p1Name = (m.player1 || "").trim() || "—";
-        const p2Name = (m.player2 || "").trim() || "—";
+        const p1Name = cleanName(m.player1) || "—";
+        const p2Name = cleanName(m.player2) || "—";
         const p1Win = outcome.side === 1;
         const p2Win = outcome.side === 2;
 
@@ -561,7 +629,7 @@
         if (!isAdmin) {
           card.innerHTML = `
             <div class="match-top-line">
-              <span class="match-id-pill">مباراة #${m.id ?? idx + 1}</span>
+              <span class="match-id-pill">مباراة ${matchLabel}</span>
               <span>${m.round || ""}</span>
               <span>${m.day || ""} ${m.date ? "• " + m.date : ""}</span>
             </div>
@@ -597,7 +665,7 @@
         } else {
           card.innerHTML = `
             <div class="match-top-line">
-              <span class="match-id-pill">مباراة #${m.id ?? idx + 1}</span>
+              <span class="match-id-pill">مباراة ${matchLabel}</span>
               <span>${m.round || ""}</span>
               <span>الفائز: <strong id="liveWinner_${idx}" style="color:${winner !== "—" ? "#4ade80" : "#94a3b8"}">${winner}</strong></span>
             </div>
@@ -659,6 +727,10 @@
               winEl.textContent = updated.winner;
               winEl.style.color = updated.winner !== "—" ? "#4ade80" : "#94a3b8";
             }
+
+            if (f === "player1" || f === "player2") {
+              updateDuplicateBanner(matchesData);
+            }
           });
         });
       }
@@ -666,6 +738,16 @@
 
     saveBtn.addEventListener("click", async () => {
       if (!isAdmin || isSaving) return;
+
+      const { duplicates } = findDuplicatePlayers(matchesData);
+      if (duplicates.length > 0) {
+        const summary = duplicates
+          .map(d => `- ${d.name} (المباريات: ${d.matches.join("، ")})`)
+          .join("\n");
+        const proceed = confirm(`يوجد تكرار في أسماء اللاعبين:\n${summary}\n\nهل تريد متابعة الحفظ رغم ذلك؟`);
+        if (!proceed) return;
+      }
+
       isSaving = true;
       saveBtn.disabled = true;
       saveBtn.textContent = "⏳ جاري الحفظ...";
@@ -673,16 +755,16 @@
         const cleaned = matchesData.map((m, idx) => ({
           ...m,
           id: m.id ?? idx + 1,
-          player1: (m.player1 ?? "").trim(),
-          player2: (m.player2 ?? "").trim(),
-          day: (m.day ?? "").trim(),
-          date: (m.date ?? "").trim(),
-          s1p1: (m.s1p1 ?? "").toString().trim(),
-          s1p2: (m.s1p2 ?? "").toString().trim(),
-          s2p1: (m.s2p1 ?? "").toString().trim(),
-          s2p2: (m.s2p2 ?? "").toString().trim(),
-          s3p1: (m.s3p1 ?? "").toString().trim(),
-          s3p2: (m.s3p2 ?? "").toString().trim()
+          player1: cleanName(m.player1),
+          player2: cleanName(m.player2),
+          day: String(m.day ?? "").trim(),
+          date: String(m.date ?? "").trim(),
+          s1p1: String(m.s1p1 ?? "").trim(),
+          s1p2: String(m.s1p2 ?? "").trim(),
+          s2p1: String(m.s2p1 ?? "").trim(),
+          s2p2: String(m.s2p2 ?? "").trim(),
+          s3p1: String(m.s3p1 ?? "").trim(),
+          s3p2: String(m.s3p2 ?? "").trim()
         }));
         matchesData = cleaned;
         await update(rootRef, {
