@@ -86,17 +86,10 @@
       color: var(--text);
       transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .draw-portal-card:not(.disabled):hover {
+    .draw-portal-card:hover {
       transform: translateY(-2px);
       border-color: #38bdf8;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-    }
-    .draw-portal-card.disabled {
-      opacity: 0.58;
-      cursor: not-allowed;
-      background: rgba(30, 41, 59, 0.75);
-      border-color: rgba(148, 163, 184, 0.22);
-      filter: grayscale(0.35);
     }
     .draw-portal-icon {
       width: 48px;
@@ -123,11 +116,11 @@
       font-size: 0.75rem;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
-    .draw-portal-card:not(.disabled) .draw-status-tag {
+    .draw-portal-card.is-admin-open .draw-status-tag {
       background: rgba(34, 197, 94, 0.2);
       color: #86efac;
       border-color: rgba(34, 197, 94, 0.4);
@@ -141,6 +134,66 @@
       font-size: 1.25rem;
       font-weight: 800;
       flex-shrink: 0;
+    }
+
+    /* شريط مؤشرات الجاهزية للقرعة */
+    .readiness-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .r-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .r-card .r-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .r-card .r-num { font-size: 1.1rem; font-weight: 900; color: var(--accent); }
+
+    /* شريط البحث والتصفية */
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 12px;
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .f-pill {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      background: #131c31;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .f-pill.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     /* شريط المشرف وتنبيه التكرار */
@@ -366,20 +419,51 @@
       </div>
     </header>
 
-    <!-- رابط قرعة دور الـ 32 (مفعل للمشرف فقط) -->
-    <a id="drawPortalLink" href="draw.html" class="draw-portal-card disabled" aria-disabled="true">
-      <div class="draw-portal-icon" id="drawPortalIcon">🔒</div>
+    <!-- بطاقة رابط صفحة قرعة دور الـ 32 والأدوار الإقصائية -->
+    <a id="drawPortalLink" href="draw.html" class="draw-portal-card">
+      <div class="draw-portal-icon" id="drawPortalIcon">🎱</div>
       <div class="draw-portal-content">
         <div class="draw-portal-title">
-          <span>قرعة دور الستة عشر (16)</span>
-          <span class="draw-status-tag" id="drawStatusTag">مفعّل للمشرف فقط</span>
+          <span>قرعة دور الـ 32 والأدوار الإقصائية</span>
+          <span class="draw-status-tag" id="drawStatusTag">متاح للتصفح للجميع</span>
         </div>
         <div class="draw-portal-meta">
           يوم القرعة الأربعاء بتاريخ 16 ديسمبر 2026 الحصة الرابعة الساعة 10.30 ص
         </div>
       </div>
-      <div class="draw-portal-arrow" id="drawPortalArrow">🔒</div>
+      <div class="draw-portal-arrow" id="drawPortalArrow">←</div>
     </a>
+
+    <!-- مؤشرات الجاهزية للقرعة -->
+    <section class="readiness-strip">
+      <div class="r-card">
+        <span class="r-lbl">🏓 إجمالي المباريات</span>
+        <span class="r-num" id="statTotalMatches">0</span>
+      </div>
+      <div class="r-card">
+        <span class="r-lbl">✅ مباريات محسومة</span>
+        <span class="r-num" id="statFinishedMatches">0</span>
+      </div>
+      <div class="r-card">
+        <span class="r-lbl">⏳ مباريات متبقية</span>
+        <span class="r-num" id="statRemainingMatches">0</span>
+      </div>
+      <div class="r-card">
+        <span class="r-lbl">🏅 جاهزية المتأهلين</span>
+        <span class="r-num" id="statWinnersReady">0 / 22</span>
+      </div>
+    </section>
+
+    <!-- شريط البحث والتصفية -->
+    <div class="filter-bar">
+      <input type="text" id="searchPlayerInput" class="search-box" placeholder="🔍 ابحث باسم لاعب لعرض مبارياته..." />
+      <div class="filter-pills">
+        <button class="f-pill active" data-filter="all">الكل</button>
+        <button class="f-pill" data-filter="round2">الدور الثاني</button>
+        <button class="f-pill" data-filter="pending">غير محسومة</button>
+        <button class="f-pill" data-filter="done">محسومة</button>
+      </div>
+    </div>
 
     <!-- شريط تحكم المشرف -->
     <div id="adminBar" class="admin-bar">
@@ -418,6 +502,8 @@
     let adminPin = "1234";
     let matchesData = [];
     let isSaving = false;
+    let currentFilter = "all";
+    let searchQuery = "";
 
     const connBadge = document.getElementById("connBadge");
     const loginBtn = document.getElementById("loginBtn");
@@ -426,11 +512,15 @@
     const saveBtn = document.getElementById("saveBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const matchesContainer = document.getElementById("matchesContainer");
+    const searchInput = document.getElementById("searchPlayerInput");
 
     const drawPortalLink = document.getElementById("drawPortalLink");
-    const drawPortalIcon = document.getElementById("drawPortalIcon");
     const drawStatusTag = document.getElementById("drawStatusTag");
-    const drawPortalArrow = document.getElementById("drawPortalArrow");
+
+    const statTotalMatches = document.getElementById("statTotalMatches");
+    const statFinishedMatches = document.getElementById("statFinishedMatches");
+    const statRemainingMatches = document.getElementById("statRemainingMatches");
+    const statWinnersReady = document.getElementById("statWinnersReady");
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -514,27 +604,14 @@
       loginBtn.style.display = isAdmin ? "none" : "inline-block";
 
       if (isAdmin) {
-        drawPortalLink.classList.remove("disabled");
-        drawPortalLink.setAttribute("aria-disabled", "false");
-        drawPortalIcon.textContent = "🎱";
-        drawStatusTag.textContent = "مفتوح للمشرف — اضغط للدخول";
-        drawPortalArrow.textContent = "←";
+        drawPortalLink.classList.add("is-admin-open");
+        drawStatusTag.textContent = "مفتوح للمشرف (سحب وتعديل)";
       } else {
-        drawPortalLink.classList.add("disabled");
-        drawPortalLink.setAttribute("aria-disabled", "true");
-        drawPortalIcon.textContent = "🔒";
-        drawStatusTag.textContent = "مفعّل للمشرف فقط";
-        drawPortalArrow.textContent = "🔒";
+        drawPortalLink.classList.remove("is-admin-open");
+        drawStatusTag.textContent = "متاح للتصفح للجميع";
       }
       renderMatches();
     }
-
-    drawPortalLink.addEventListener("click", (e) => {
-      if (!isAdmin) {
-        e.preventDefault();
-        showToast("رابط القرعة مفعّل للمشرف فقط، يرجى تسجيل دخول المشرف أولاً.");
-      }
-    });
 
     loginBtn.addEventListener("click", () => {
       const entered = prompt("أدخل رمز المشرف السري:");
@@ -542,7 +619,7 @@
       if (entered.trim() === String(adminPin)) {
         isAdmin = true;
         updateAdminUI();
-        showToast("تم تفعيل وضع المشرف وفتح رابط القرعة");
+        showToast("تم تفعيل وضع المشرف");
       } else {
         showToast("رمز المشرف غير صحيح");
       }
@@ -581,16 +658,66 @@
       return idx >= 16;
     }
 
+    function updateReadinessStats() {
+      const total = matchesData.length;
+      let finished = 0;
+      const winnersSet = new Set();
+
+      matchesData.forEach(m => {
+        if (!m) return;
+        const out = computeMatchOutcome(m);
+        if (out.side !== 0) {
+          finished++;
+          if (out.winner && out.winner !== "—") winnersSet.add(out.winner);
+        }
+      });
+
+      statTotalMatches.textContent = String(total);
+      statFinishedMatches.textContent = String(finished);
+      statRemainingMatches.textContent = String(Math.max(0, total - finished));
+      statWinnersReady.textContent = `${Math.min(22, winnersSet.size)} / 22`;
+    }
+
+    document.querySelectorAll(".f-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".f-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderMatches();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = cleanName(e.target.value).toLowerCase();
+      renderMatches();
+    });
+
     function renderMatches() {
       matchesContainer.innerHTML = "";
       let roundTwoBannerShown = false;
       const { dupMatchSet } = findDuplicatePlayers(matchesData);
       updateDuplicateBanner(matchesData);
+      updateReadinessStats();
 
       matchesData.forEach((m, idx) => {
         if (!m) return;
 
-        if (!roundTwoBannerShown && isRoundTwoMatch(m, idx)) {
+        const outcome = computeMatchOutcome(m);
+        const isDone = outcome.side !== 0;
+        const isR2 = isRoundTwoMatch(m, idx);
+        const p1Name = cleanName(m.player1) || "—";
+        const p2Name = cleanName(m.player2) || "—";
+
+        if (currentFilter === "round2" && !isR2) return;
+        if (currentFilter === "pending" && isDone) return;
+        if (currentFilter === "done" && !isDone) return;
+
+        if (searchQuery) {
+          const hay = `${p1Name} ${p2Name} ${m.day || ""} ${m.round || ""}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return;
+        }
+
+        if (!roundTwoBannerShown && isR2 && currentFilter === "all" && !searchQuery) {
           roundTwoBannerShown = true;
           const banner = document.createElement("div");
           banner.className = "stage-banner";
@@ -606,10 +733,7 @@
 
         const card = document.createElement("div");
         card.className = `match-row-card ${hasDup ? "has-dup" : ""}`;
-        const outcome = computeMatchOutcome(m);
         const winner = outcome.winner;
-        const p1Name = cleanName(m.player1) || "—";
-        const p2Name = cleanName(m.player2) || "—";
         const p1Win = outcome.side === 1;
         const p2Win = outcome.side === 2;
 
@@ -690,21 +814,21 @@
             <div class="admin-scores-row">
               <div class="admin-set-group">
                 <span>ش1:</span>
-                <input data-i="${idx}" data-f="s1p1" value="${m.s1p1 ?? ""}">
+                <input inputmode="numeric" data-i="${idx}" data-f="s1p1" value="${m.s1p1 ?? ""}">
                 <span>-</span>
-                <input data-i="${idx}" data-f="s1p2" value="${m.s1p2 ?? ""}">
+                <input inputmode="numeric" data-i="${idx}" data-f="s1p2" value="${m.s1p2 ?? ""}">
               </div>
               <div class="admin-set-group">
                 <span>ش2:</span>
-                <input data-i="${idx}" data-f="s2p1" value="${m.s2p1 ?? ""}">
+                <input inputmode="numeric" data-i="${idx}" data-f="s2p1" value="${m.s2p1 ?? ""}">
                 <span>-</span>
-                <input data-i="${idx}" data-f="s2p2" value="${m.s2p2 ?? ""}">
+                <input inputmode="numeric" data-i="${idx}" data-f="s2p2" value="${m.s2p2 ?? ""}">
               </div>
               <div class="admin-set-group">
                 <span>ش3:</span>
-                <input data-i="${idx}" data-f="s3p1" value="${m.s3p1 ?? ""}">
+                <input inputmode="numeric" data-i="${idx}" data-f="s3p1" value="${m.s3p1 ?? ""}">
                 <span>-</span>
-                <input data-i="${idx}" data-f="s3p2" value="${m.s3p2 ?? ""}">
+                <input inputmode="numeric" data-i="${idx}" data-f="s3p2" value="${m.s3p2 ?? ""}">
               </div>
             </div>
           `;
@@ -714,7 +838,7 @@
       });
 
       if (isAdmin) {
-        matchesContainer.querySelectorAll("input").forEach(inp => {
+        matchesContainer.querySelectorAll("input[data-i]").forEach(inp => {
           inp.addEventListener("input", (e) => {
             const i = Number(e.target.dataset.i);
             const f = e.target.dataset.f;
@@ -731,6 +855,7 @@
             if (f === "player1" || f === "player2") {
               updateDuplicateBanner(matchesData);
             }
+            updateReadinessStats();
           });
         });
       }
