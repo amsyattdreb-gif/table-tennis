@@ -195,7 +195,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      max-height: 320px;
+      max-height: 290px;
       overflow-y: auto;
       padding: 12px;
       background: var(--surface-soft);
@@ -231,6 +231,34 @@
       background: rgba(15, 23, 42, 0.16);
     }
 
+    /* بطاقة شفافية أفضل 4 خاسرين */
+    .losers-transparency {
+      margin-top: 12px;
+      background: #f0f9ff;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+    .losers-transparency-title {
+      font-weight: 900;
+      color: var(--sky-dark);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .loser-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.08);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .loser-stat-row:last-child { border-bottom: none; }
+
     .replace-box {
       display: none;
       background: #fffbeb;
@@ -262,14 +290,14 @@
       border: 1px solid var(--border);
       font-size: 0.93rem;
     }
-    input {
+    input[type="text"] {
       flex: 1;
       min-width: 180px;
       padding: 10px 13px;
       background: var(--surface-soft);
       color: var(--ink);
     }
-    input:focus {
+    input[type="text"]:focus {
       outline: 2px solid rgba(2, 132, 199, 0.35);
       border-color: var(--sky);
     }
@@ -372,6 +400,23 @@
       color: var(--ink);
       line-height: 1.3;
     }
+
+    .rule-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .rule-toggle input { width: 16px; height: 16px; cursor: pointer; }
 
     .roulette-grid {
       width: 100%;
@@ -524,6 +569,11 @@
       align-items: center;
       gap: 6px;
     }
+    .ko-team.resolved {
+      background: #dcfce7;
+      color: #065f46;
+      border: 1px solid #86efac;
+    }
     .ko-team small {
       color: var(--muted);
       font-weight: 700;
@@ -609,6 +659,9 @@
         </div>
         <div id="playerPool" class="player-list"></div>
 
+        <!-- بطاقة شفافية أفضل 4 خاسرين -->
+        <div id="losersTransparencyBox" class="losers-transparency"></div>
+
         <!-- صندوق استبدال لاعب فائز أو أفضل خاسر -->
         <div id="replaceBox" class="replace-box">
           <div class="replace-title" id="replaceTitle">استبدال لاعب:</div>
@@ -646,6 +699,11 @@
             </div>
           </div>
 
+          <label class="rule-toggle">
+            <input type="checkbox" id="avoidRematchToggle" checked />
+            <span>🛡️ منع مواجهة طرفي نفس المباراة السابقة في الدور الثاني تلقائياً</span>
+          </label>
+
           <div class="roulette-grid">
             <div class="roulette-box">
               <div class="roulette-label">1) اللاعب المسحوب من الوعاء</div>
@@ -661,6 +719,7 @@
             <button class="btn-primary" id="pickPlayerBtn">🎱 سحب لاعب عشوائي</button>
             <button class="btn-success" id="pickSlotBtn" disabled>🎯 سحب رقم المباراة والطرف</button>
             <button class="btn-warn" id="autoStepBtn">⚡ سحب متتابع للكل</button>
+            <button class="btn-ghost" id="undoLastBtn" disabled>↩ تراجع عن آخر خطوة</button>
             <button class="btn-danger" id="resetDrawBtn">↺ تصفير القرعة</button>
           </div>
         </div>
@@ -709,11 +768,14 @@
     const drawRef = ref(db, "table_tennis_tournament/round32_draw");
     const pinRef = ref(db, "table_tennis_tournament/pin");
 
+    const DRAFT_STORAGE_KEY = "tt_round32_draft_v1";
+
     const syncBadge = document.getElementById("syncBadge");
     const viewNotice = document.getElementById("viewNotice");
     const viewNoticeText = document.getElementById("viewNoticeText");
     const adminToggleBtn = document.getElementById("adminToggleBtn");
     const playerPoolEl = document.getElementById("playerPool");
+    const losersTransparencyBox = document.getElementById("losersTransparencyBox");
     const poolCountEl = document.getElementById("poolCount");
     const winnersCountEl = document.getElementById("winnersCount");
     const losersCountEl = document.getElementById("losersCount");
@@ -727,6 +789,7 @@
     const pickPlayerBtn = document.getElementById("pickPlayerBtn");
     const pickSlotBtn = document.getElementById("pickSlotBtn");
     const autoStepBtn = document.getElementById("autoStepBtn");
+    const undoLastBtn = document.getElementById("undoLastBtn");
     const resetDrawBtn = document.getElementById("resetDrawBtn");
     const saveDrawBtn = document.getElementById("saveDrawBtn");
     const clearSavedDrawBtn = document.getElementById("clearSavedDrawBtn");
@@ -734,6 +797,7 @@
     const manualInput = document.getElementById("manualNameInput");
     const addManualBtn = document.getElementById("addManualBtn");
     const reloadFirebaseBtn = document.getElementById("reloadFirebaseBtn");
+    const avoidRematchToggle = document.getElementById("avoidRematchToggle");
 
     const replaceBox = document.getElementById("replaceBox");
     const replaceTitle = document.getElementById("replaceTitle");
@@ -752,12 +816,15 @@
     let adminPin = "1234";
     let rawMatchesData = [];
     let manualPlayers = [];
-    let replacementsMap = new Map(); // originalName -> replacementName
+    let replacementsMap = new Map();
+    let previousOpponentsMap = new Map();
+    let latestTop4LoserObjects = [];
     let activeReplaceOriginal = null;
     let pool = [];
     let pendingPlayer = null;
     let isSpinning = false;
     let lastUpdatedMatch = null;
+    let drawHistoryStack = [];
     let bracket = createEmptyBracket();
 
     const canvas = document.getElementById("lotteryBowl");
@@ -905,6 +972,33 @@
       }));
     }
 
+    function saveDraftLocally() {
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+          bracket,
+          manualPlayers,
+          replacements: Object.fromEntries(replacementsMap)
+        }));
+      } catch {}
+    }
+
+    function loadDraftLocally() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.bracket) && parsed.bracket.length === 16) {
+          bracket = parsed.bracket;
+        }
+        if (Array.isArray(parsed.manualPlayers)) {
+          manualPlayers = parsed.manualPlayers;
+        }
+        if (parsed.replacements && typeof parsed.replacements === "object") {
+          replacementsMap = new Map(Object.entries(parsed.replacements));
+        }
+      } catch {}
+    }
+
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
@@ -917,7 +1011,7 @@
       sessionStorage.setItem("tt_is_admin", isAdmin ? "1" : "0");
       viewNotice.classList.toggle("admin-active", isAdmin);
       if (isAdmin) {
-        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: يمكنك استبدال اللاعبين، إضافة لاعبين، إجراء القرعة، وحفظ البيانات.";
+        viewNoticeText.textContent = "✅ وضع المشرف مفعّل: يمكنك استبدال اللاعبين، إضافة لاعبين، إجراء القرعة، والتراجع وحفظ البيانات.";
         adminToggleBtn.textContent = "خروج المشرف (تصفح فقط)";
       } else {
         viewNoticeText.textContent = "👁️ وضع التصفح فقط: متاح للجميع للاطلاع على القوائم والمواعيد، والتعديل متاح للمشرف فقط.";
@@ -929,6 +1023,7 @@
       resetDrawBtn.disabled = !isAdmin;
       saveDrawBtn.disabled = !isAdmin;
       clearSavedDrawBtn.disabled = !isAdmin;
+      avoidRematchToggle.disabled = !isAdmin;
       renderPool();
       updateButtons();
     }
@@ -978,6 +1073,15 @@
 
       const winners = [];
       const losersStats = new Map();
+      previousOpponentsMap = new Map();
+
+      const registerPair = (a, b) => {
+        if (!a || !b) return;
+        if (!previousOpponentsMap.has(a)) previousOpponentsMap.set(a, new Set());
+        if (!previousOpponentsMap.has(b)) previousOpponentsMap.set(b, new Set());
+        previousOpponentsMap.get(a).add(b);
+        previousOpponentsMap.get(b).add(a);
+      };
 
       const ensureLoser = (name) => {
         const clean = normalizePlayerName(name);
@@ -1015,6 +1119,7 @@
         }
 
         if (!hasAnyScore) continue;
+        registerPair(p1, p2);
 
         if (s1 > s2 && p1) {
           if (!winners.includes(p1)) winners.push(p1);
@@ -1028,11 +1133,13 @@
       }
 
       const uniqueWinners = winners.slice(0, 22);
-      const top4Losers = [...losersStats.values()]
+      const top4Objects = [...losersStats.values()]
         .filter(x => !uniqueWinners.includes(x.name))
         .sort((a, b) => (b.setsWon - a.setsWon) || (b.pointDiff - a.pointDiff) || (b.pointsFor - a.pointsFor))
-        .slice(0, 4)
-        .map(x => x.name);
+        .slice(0, 4);
+
+      latestTop4LoserObjects = top4Objects;
+      const top4Losers = top4Objects.map(x => x.name);
 
       return { uniqueWinners, top4Losers };
     }
@@ -1046,6 +1153,7 @@
         pendingPlayer = newName;
         currentPlayerEl.textContent = newName;
       }
+      saveDraftLocally();
     }
 
     function openReplaceBox(originalName, currentDisplayName, roleLabel) {
@@ -1138,13 +1246,45 @@
       return set;
     }
 
-    function getAvailableSlots() {
-      const slots = [];
+    function getAvailableSlots(playerNameForFilter = null) {
+      const allSlots = [];
       for (const m of bracket) {
-        if (!m.p1) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", label: `مباراة (${m.matchNumber}) — الطرف الأول` });
-        if (!m.p2) slots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", label: `مباراة (${m.matchNumber}) — الطرف الثاني` });
+        if (!m.p1) allSlots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p1", opponent: m.p2, label: `مباراة (${m.matchNumber}) — الطرف الأول` });
+        if (!m.p2) allSlots.push({ matchIndex: m.matchNumber - 1, matchNumber: m.matchNumber, side: "p2", opponent: m.p1, label: `مباراة (${m.matchNumber}) — الطرف الثاني` });
       }
-      return slots;
+      if (playerNameForFilter && avoidRematchToggle.checked) {
+        const prevSet = previousOpponentsMap.get(playerNameForFilter);
+        if (prevSet && prevSet.size > 0) {
+          const nonRematchSlots = allSlots.filter(s => !s.opponent || !prevSet.has(s.opponent));
+          if (nonRematchSlots.length > 0) return nonRematchSlots;
+        }
+      }
+      return allSlots;
+    }
+
+    function renderLosersTransparency() {
+      if (latestTop4LoserObjects.length === 0) {
+        losersTransparencyBox.style.display = "none";
+        return;
+      }
+      losersTransparencyBox.style.display = "block";
+      const rows = latestTop4LoserObjects.map((item, idx) => {
+        const displayName = replacementsMap.get(item.name) || item.name;
+        const diffSign = item.pointDiff > 0 ? `+${item.pointDiff}` : String(item.pointDiff);
+        return `
+          <div class="loser-stat-row">
+            <span>${idx + 1}. ${displayName}</span>
+            <span style="color:var(--sky-dark);">أشواط: ${item.setsWon} | فارق: ${diffSign} | نقاط: ${item.pointsFor}</span>
+          </div>
+        `;
+      }).join("");
+
+      losersTransparencyBox.innerHTML = `
+        <div class="losers-transparency-title">
+          <span>📊 معيار اختيار أفضل 4 خاسرين (شفافية التأهل)</span>
+        </div>
+        ${rows}
+      `;
     }
 
     function renderPool() {
@@ -1157,6 +1297,7 @@
 
       if (pool.length === 0) {
         playerPoolEl.innerHTML = `<div class="sub">سيتم سحب فائزي الدور الثاني وأفضل 4 خاسرين تلقائياً من Firebase، ويمكن للمشرف إضافة 6 لاعبين يدوياً لإكمال 32 لاعباً.</div>`;
+        renderLosersTransparency();
         return;
       }
 
@@ -1199,12 +1340,14 @@
           delBtn.title = "حذف اللاعب";
           delBtn.onclick = () => {
             manualPlayers = manualPlayers.filter(x => x !== p.name);
+            saveDraftLocally();
             rebuildPool();
           };
           div.appendChild(delBtn);
         }
         playerPoolEl.appendChild(div);
       }
+      renderLosersTransparency();
     }
 
     function renderBracket() {
@@ -1235,6 +1378,47 @@
       }
     }
 
+    function findWinnerInSavedMatches(pA, pB) {
+      if (!pA || !pB) return null;
+      const list = Array.isArray(rawMatchesData)
+        ? rawMatchesData.filter(Boolean)
+        : Object.values(rawMatchesData || {}).filter(Boolean);
+
+      for (const m of list) {
+        const m1 = normalizePlayerName(m.player1);
+        const m2 = normalizePlayerName(m.player2);
+        const samePair = (m1 === pA && m2 === pB) || (m1 === pB && m2 === pA);
+        if (!samePair) continue;
+
+        const pairs = [
+          [parseScore(m.s1p1), parseScore(m.s1p2)],
+          [parseScore(m.s2p1), parseScore(m.s2p2)],
+          [parseScore(m.s3p1), parseScore(m.s3p2)]
+        ];
+        let w1 = 0, w2 = 0;
+        for (const [a, b] of pairs) {
+          if (a !== null && b !== null && (a > 0 || b > 0)) {
+            if (a > b) w1++;
+            else if (b > a) w2++;
+          }
+        }
+        if (w1 >= 2) return m1;
+        if (w2 >= 2) return m2;
+      }
+      return null;
+    }
+
+    function getR32DisplaySlot(matchNum) {
+      const m = bracket[matchNum - 1];
+      if (m && m.p1 && m.p2) {
+        const realWinner = findWinnerInSavedMatches(m.p1, m.p2);
+        if (realWinner) {
+          return { text: `🏆 ${realWinner}`, resolved: true };
+        }
+      }
+      return { text: `فائز ${matchNum} دور 32`, resolved: false };
+    }
+
     function renderKnockoutTree() {
       const r16Sun = [
         { num: 1, a: 1, b: 9 },
@@ -1252,16 +1436,20 @@
       const r16Html = [
         ...r16Sun.map(m => ({ ...m, day: "الأحد 27 ديسمبر 2026" })),
         ...r16Mon.map(m => ({ ...m, day: "الاثنين 28 ديسمبر 2026" }))
-      ].map(m => `
-        <div class="ko-match">
-          <div class="ko-match-num">
-            <span>مباراة ${m.num} دور 16</span>
-            <span class="ko-match-subdate">📅 ${m.day}</span>
+      ].map(m => {
+        const slotA = getR32DisplaySlot(m.a);
+        const slotB = getR32DisplaySlot(m.b);
+        return `
+          <div class="ko-match">
+            <div class="ko-match-num">
+              <span>مباراة ${m.num} دور 16</span>
+              <span class="ko-match-subdate">📅 ${m.day}</span>
+            </div>
+            <div class="ko-team ${slotA.resolved ? "resolved" : ""}"><span>${slotA.text}</span><small>مـ ${m.a}</small></div>
+            <div class="ko-team ${slotB.resolved ? "resolved" : ""}"><span>${slotB.text}</span><small>مـ ${m.b}</small></div>
           </div>
-          <div class="ko-team"><span>فائز ${m.a} دور 32</span><small>مـ ${m.a}</small></div>
-          <div class="ko-team"><span>فائز ${m.b} دور 32</span><small>مـ ${m.b}</small></div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       const qfList = [
         { num: 1, a: 1, b: 4 },
@@ -1336,6 +1524,7 @@
       pickPlayerBtn.disabled = !isAdmin || isSpinning || Boolean(pendingPlayer) || unplacedPlayers.length === 0 || slots.length === 0;
       pickSlotBtn.disabled = !isAdmin || isSpinning || !pendingPlayer || slots.length === 0;
       autoStepBtn.disabled = !isAdmin || isSpinning || slots.length === 0 || (pool.filter(p => !placed.has(p.name)).length === 0);
+      undoLastBtn.disabled = !isAdmin || isSpinning || (drawHistoryStack.length === 0 && !pendingPlayer);
       resetDrawBtn.disabled = !isAdmin || isSpinning;
       saveDrawBtn.disabled = !isAdmin;
       clearSavedDrawBtn.disabled = !isAdmin;
@@ -1393,7 +1582,7 @@
       if (candidates.length === 0) return;
 
       spinBowlAnimation(
-        1250,
+        1150,
         "جاري تدوير الكرات لاختيار اللاعب...",
         () => {
           const rand = candidates[Math.floor(Math.random() * candidates.length)];
@@ -1412,11 +1601,11 @@
 
     function drawRandomSlot(callback) {
       if (!isAdmin) return;
-      const slots = getAvailableSlots();
+      const slots = getAvailableSlots(pendingPlayer);
       if (!pendingPlayer || slots.length === 0) return;
 
       spinBowlAnimation(
-        1250,
+        1150,
         "جاري تدوير الكرات لتحديد رقم المباراة والطرف...",
         () => {
           const randSlot = slots[Math.floor(Math.random() * slots.length)];
@@ -1424,11 +1613,17 @@
         },
         () => {
           const chosenSlot = slots[Math.floor(Math.random() * slots.length)];
+          drawHistoryStack.push({
+            player: pendingPlayer,
+            matchIndex: chosenSlot.matchIndex,
+            side: chosenSlot.side
+          });
           bracket[chosenSlot.matchIndex][chosenSlot.side] = pendingPlayer;
           lastUpdatedMatch = chosenSlot.matchNumber;
           currentSlotEl.textContent = chosenSlot.label;
           showBallPop(pendingPlayer, chosenSlot.label, true);
           pendingPlayer = null;
+          saveDraftLocally();
           renderAll();
           if (callback) callback(chosenSlot);
         }
@@ -1437,6 +1632,32 @@
 
     pickPlayerBtn.addEventListener("click", () => drawRandomPlayer());
     pickSlotBtn.addEventListener("click", () => drawRandomSlot());
+
+    undoLastBtn.addEventListener("click", () => {
+      if (!isAdmin || isSpinning) return;
+      if (pendingPlayer) {
+        const canceledName = pendingPlayer;
+        pendingPlayer = null;
+        hideBallPop();
+        currentPlayerEl.textContent = "—";
+        currentSlotEl.textContent = "—";
+        bowlStatusText.textContent = "تم التراجع عن سحب اللاعب";
+        updateButtons();
+        showToast(`تم التراجع عن سحب اللاعب: ${canceledName}`);
+        return;
+      }
+      const last = drawHistoryStack.pop();
+      if (!last) return;
+      bracket[last.matchIndex][last.side] = null;
+      lastUpdatedMatch = last.matchIndex + 1;
+      hideBallPop();
+      currentPlayerEl.textContent = "—";
+      currentSlotEl.textContent = "—";
+      bowlStatusText.textContent = "تم التراجع عن آخر تسكين";
+      saveDraftLocally();
+      renderAll();
+      showToast(`تم التراجع عن تسكين: ${last.player}`);
+    });
 
     autoStepBtn.addEventListener("click", () => {
       if (!isAdmin) return;
@@ -1452,9 +1673,9 @@
         drawRandomPlayer(() => {
           setTimeout(() => {
             drawRandomSlot(() => {
-              setTimeout(runPair, 850);
+              setTimeout(runPair, 800);
             });
-          }, 750);
+          }, 700);
         });
       };
       runPair();
@@ -1463,12 +1684,14 @@
     resetDrawBtn.addEventListener("click", () => {
       if (!isAdmin || isSpinning) return;
       bracket = createEmptyBracket();
+      drawHistoryStack = [];
       pendingPlayer = null;
       lastUpdatedMatch = null;
       hideBallPop();
       bowlStatusText.textContent = "الكرات جاهزة داخل الوعاء";
       currentPlayerEl.textContent = "—";
       currentSlotEl.textContent = "—";
+      saveDraftLocally();
       renderAll();
       showToast("تم تصفير القرعة محلياً");
     });
@@ -1477,7 +1700,9 @@
       if (!isAdmin || isSpinning) return;
       try {
         await remove(drawRef);
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
         bracket = createEmptyBracket();
+        drawHistoryStack = [];
         manualPlayers = [];
         replacementsMap.clear();
         closeReplaceBox();
@@ -1504,6 +1729,7 @@
       if (!manualPlayers.includes(val)) {
         manualPlayers.push(val);
         manualInput.value = "";
+        saveDraftLocally();
         rebuildPool();
         showToast(`تمت إضافة ${val} للقائمة`);
       }
@@ -1522,6 +1748,7 @@
           replacements: Object.fromEntries(replacementsMap),
           matches: bracket
         });
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
         showToast("تم حفظ قرعة دور الـ 32 في Firebase بنجاح");
       } catch (err) {
         showToast("تعذر الحفظ: " + err.message);
@@ -1529,25 +1756,31 @@
     });
 
     copyWhatsappBtn.addEventListener("click", async () => {
+      const fmtSlot = (name) => name || "تُحدَّد بالقرعة";
       const lines = [
         "🏓 *جدول قرعة دور الـ 32 والأدوار الإقصائية — بطولة تنس الطاولة*",
+        "🗓️ *ملخص المواعيد:*",
+        "• دور الـ 32: الأحد 20 – الأربعاء 23 ديسمبر 2026",
+        "• دور الـ 16: الأحد 27 – الاثنين 28 ديسمبر 2026",
+        "• دور الثمانية: الثلاثاء 29 ديسمبر 2026",
+        "• نصف النهائي: الأحد 3 يناير 2027 | النهائي: الثلاثاء 5 يناير 2027",
         "",
         "📅 *دور الـ 32 — الأحد 20 ديسمبر 2026 (1–4):*"
       ];
       for (let i = 0; i < 4; i++) {
-        lines.push(`• مباراة (${bracket[i].matchNumber}): ${bracket[i].p1 || "—"} 🆚 ${bracket[i].p2 || "—"}`);
+        lines.push(`• مباراة (${bracket[i].matchNumber}): ${fmtSlot(bracket[i].p1)} 🆚 ${fmtSlot(bracket[i].p2)}`);
       }
       lines.push("", "📅 *دور الـ 32 — الاثنين 21 ديسمبر 2026 (5–8):*");
       for (let i = 4; i < 8; i++) {
-        lines.push(`• مباراة (${bracket[i].matchNumber}): ${bracket[i].p1 || "—"} 🆚 ${bracket[i].p2 || "—"}`);
+        lines.push(`• مباراة (${bracket[i].matchNumber}): ${fmtSlot(bracket[i].p1)} 🆚 ${fmtSlot(bracket[i].p2)}`);
       }
       lines.push("", "📅 *دور الـ 32 — الثلاثاء 22 ديسمبر 2026 (9–12):*");
       for (let i = 8; i < 12; i++) {
-        lines.push(`• مباراة (${bracket[i].matchNumber}): ${bracket[i].p1 || "—"} 🆚 ${bracket[i].p2 || "—"}`);
+        lines.push(`• مباراة (${bracket[i].matchNumber}): ${fmtSlot(bracket[i].p1)} 🆚 ${fmtSlot(bracket[i].p2)}`);
       }
       lines.push("", "📅 *دور الـ 32 — الأربعاء 23 ديسمبر 2026 (13–16):*");
       for (let i = 12; i < 16; i++) {
-        lines.push(`• مباراة (${bracket[i].matchNumber}): ${bracket[i].p1 || "—"} 🆚 ${bracket[i].p2 || "—"}`);
+        lines.push(`• مباراة (${bracket[i].matchNumber}): ${fmtSlot(bracket[i].p1)} 🆚 ${fmtSlot(bracket[i].p2)}`);
       }
       lines.push(
         "",
@@ -1580,6 +1813,8 @@
       rebuildPool();
       showToast("تم تحديث قائمة المشاركين");
     });
+
+    loadDraftLocally();
 
     onValue(pinRef, (snap) => {
       if (snap.val()) adminPin = String(snap.val());
