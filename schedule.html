@@ -196,7 +196,7 @@
       <div class="brand">
         <div class="brand-icon">🏓</div>
         <div>
-          <h1>بطولة الأستاذ إبراهيم السحاري لتنس الطاولة — نظام الأدوار الإقصائية (دور32|16|8|4|النهائي)</h1>
+          <h1>بطولة تنس الطاولة — نظام الأدوار الإقصائية والتصعيد التلقائي</h1>
           <p>ثانوية ابن منظور (تعليم جدة) • جدول المباريات والنتائج المباشرة</p>
         </div>
       </div>
@@ -247,7 +247,7 @@
 
     <div id="capture-board">
       <div class="board-head">
-        <h2 class="board-title" id="boardTitle">مباريات — دور الـ 32 (16 مباراة)</h2>
+        <h2 class="board-title" id="boardTitle">مواقع تسكين اللاعبين ونتائج المباريات — دور الـ 32 (16 مباراة)</h2>
         <div class="board-sub" id="boardSub">الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026</div>
       </div>
       <div id="boardBody"></div>
@@ -363,20 +363,31 @@
     function normalizeFB(raw) {
       if (!raw || !raw.matches) return;
       const c = raw.matches;
+      const blockedNames = new Set(["عبدالعليم السلمي", "ناصر اللهيبي"]);
       state.r32.forEach((m,i) => {
         const src = c[i+1] || c[String(i+1)];
         if (!src) return;
         const fbP1 = src.p1 || src.player1?.name;
         const fbP2 = src.p2 || src.player2?.name;
-        if (fbP1 && fbP1 !== "عبدالعليم السلمي" && fbP1 !== "ناصر اللهيبي") m.p1 = fbP1;
-        if (fbP2 && fbP2 !== "عبدالعليم السلمي" && fbP2 !== "ناصر اللهيبي") m.p2 = fbP2;
-        if (Array.isArray(src.sets)) m.sets = src.sets.map(s => [s?.[0]??"", s?.[1]??""]);
+        if (fbP1 && !blockedNames.has(fbP1)) m.p1 = fbP1;
+        if (fbP2 && !blockedNames.has(fbP2)) m.p2 = fbP2;
+        if (Array.isArray(src.sets)) {
+          m.sets = Array.from({length:5}, (_,sIdx) => {
+            const pair = src.sets[sIdx];
+            return Array.isArray(pair) ? [pair[0] ?? "", pair[1] ?? ""] : ["", ""];
+          });
+        }
       });
       if (raw.knockout) {
         ["r16","qf","sf","final"].forEach(k => {
           if (Array.isArray(raw.knockout[k])) {
             raw.knockout[k].forEach((src,i) => {
-              if (state[k][i] && Array.isArray(src?.sets)) state[k][i].sets = src.sets.map(s => [s?.[0]??"", s?.[1]??""]);
+              if (state[k][i] && Array.isArray(src?.sets)) {
+                state[k][i].sets = Array.from({length:5}, (_,sIdx) => {
+                  const pair = src.sets[sIdx];
+                  return Array.isArray(pair) ? [pair[0] ?? "", pair[1] ?? ""] : ["", ""];
+                });
+              }
             });
           }
         });
@@ -422,7 +433,7 @@
       const stTxt = m.winner ? "انتهت ✅" : (m.hasAny ? "جارية 🔴" : "لم تبدأ ⏳");
       const cols = `1fr ${"34px ".repeat(m.visibleSets)}42px`;
       const hdrs = Array.from({length:m.visibleSets}, (_,i)=>`<span>ش${i+1}</span>`).join("");
-      const rowCells = (slot, oppSlot, win) => Array.from({length:m.visibleSets}, (_,i)=>{
+      const rowCells = (slot, oppSlot) => Array.from({length:m.visibleSets}, (_,i)=>{
         const a = m.sets[i][slot], b = m.sets[i][oppSlot];
         if (isAdmin && m.p1 && m.p2) return `<input class="cell-in" type="number" min="0" value="${a}" oninput="setScore('${rk}',${m.idx},${i},${slot},this.value)" />`;
         const cls = (a!=="" && b!=="" && Number(a)>Number(b)) ? "cell win" : "cell";
@@ -439,12 +450,12 @@
         <div class="sets-hdr" style="grid-template-columns:${cols}"><span>اللاعب</span>${hdrs}<span>مجموع</span></div>
         <div class="player-row ${p1W?"winner":""}" style="grid-template-columns:${cols}">
           <div class="p-name">${m.p1 || `<span style="color:var(--muted)">بانتظار المتأهل</span>`}${m.p1Src?`<span class="p-src">${m.p1Src}</span>`:""}</div>
-          ${rowCells(0,1,p1W)}
+          ${rowCells(0,1)}
           <div class="cell total-cell">${m.hasAny?m.w1:"-"}</div>
         </div>
         <div class="player-row ${p2W?"winner":""}" style="grid-template-columns:${cols}">
           <div class="p-name">${m.p2 || `<span style="color:var(--muted)">بانتظار المتأهل</span>`}${m.p2Src?`<span class="p-src">${m.p2Src}</span>`:""}</div>
-          ${rowCells(1,0,p2W)}
+          ${rowCells(1,0)}
           <div class="cell total-cell">${m.hasAny?m.w2:"-"}</div>
         </div>
         ${m.visibleSets>3?`<div class="ext-note">⚡ امتدت المباراة (${m.visibleSets} من 5 أشواط)</div>`:""}
@@ -466,7 +477,12 @@
         ${col("نصف النهائي", b.sf, "د4")}
         <div class="tree-col">
           <div class="tree-head" style="background:#fef3c7;color:#92400e;">🏆 النهائي</div>
-          ${col("", b.final, "النهائي").replace('<div class="tree-col"><div class="tree-head" style="background:#fef3c7;color:#92400e;">🏆 النهائي</div>','')}
+          ${b.final.map(m=>`
+            <div class="tree-card">
+              <div style="font-size:0.68rem;color:var(--muted);font-weight:800;margin-bottom:2px;">النهائي ${m.num}</div>
+              <div class="tree-row ${m.winner===m.p1?"win":""}"><span>${m.p1||m.p1Src||"—"}</span><span>${m.hasAny?m.w1:""}</span></div>
+              <div class="tree-row ${m.winner===m.p2?"win":""}"><span>${m.p2||m.p2Src||"—"}</span><span>${m.hasAny?m.w2:""}</span></div>
+            </div>`).join("")}
         </div>
       </div>`;
     }
