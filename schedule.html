@@ -63,6 +63,12 @@
       padding: 8px 13px; font-size: 0.85rem; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px; transition: 0.15s ease;
     }
+    .btn-home {
+      background: var(--navy); color: #fff; text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-home:hover { background: #334155; }
+    .btn-home:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-gold { background: #f59e0b; color: #fff; }
     .btn-admin-locked {
@@ -213,6 +219,7 @@
         </div>
       </div>
       <div class="actions">
+        <a class="btn btn-home" href="https://ibrahim-al-sahari-table-tennis.gauzyoak128.chatgpt.site/" aria-label="العودة إلى الموقع الرئيسي للبطولة">🏠 العودة إلى الموقع الرئيسي</a>
         <span class="live-pill" id="connBadge"><span class="dot"></span> مباشر • يتحدث تلقائياً</span>
         <button class="btn btn-green" onclick="exportBoardPNG()">📸 حفظ صورة للجدول الحالي</button>
         <button class="btn btn-gold btn-admin-locked" id="adminBtn" disabled aria-disabled="true" tabindex="-1" onclick="openPin()">🔐 دخول المشرف</button>
