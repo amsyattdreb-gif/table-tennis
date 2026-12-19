@@ -51,6 +51,7 @@
       width: 48px; height: 48px; border-radius: 14px;
       background: #ffe4e6; border: 1px solid #fecdd3;
       display: grid; place-items: center; font-size: 24px; flex-shrink: 0;
+      cursor: pointer; user-select: none;
     }
     .brand-lines { display: flex; flex-direction: column; gap: 1px; }
     .brand-line-1 { font-size: 1.32rem; font-weight: 900; color: var(--navy); line-height: 1.2; }
@@ -64,6 +65,13 @@
     }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-gold { background: #f59e0b; color: #fff; }
+    .btn-admin-locked {
+      opacity: 0.28;
+      filter: grayscale(0.65);
+      pointer-events: none;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
     .btn-sky { background: #0284c7; color: #fff; }
     .btn-light { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
     .live-pill {
@@ -197,7 +205,7 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-icon">🏓</div>
+        <div class="brand-icon" onclick="handleSecretAdminTap()" title="بطولة تنس الطاولة">🏓</div>
         <div class="brand-lines">
           <h1 class="brand-line-1">بطولة الأستاذ إبراهيم السحاري</h1>
           <div class="brand-line-2">لتنس الطاولة</div>
@@ -207,7 +215,7 @@
       <div class="actions">
         <span class="live-pill" id="connBadge"><span class="dot"></span> مباشر • يتحدث تلقائياً</span>
         <button class="btn btn-green" onclick="exportBoardPNG()">📸 حفظ صورة للجدول الحالي</button>
-        <button class="btn btn-gold" id="adminBtn" onclick="openPin()">🔐 دخول المشرف</button>
+        <button class="btn btn-gold btn-admin-locked" id="adminBtn" disabled aria-disabled="true" tabindex="-1" onclick="openPin()">🔐 دخول المشرف</button>
         <div id="adminBar" class="admin-bar" style="margin:0;padding:6px 10px;">
           <button class="btn btn-green" onclick="saveAllFirebase()">💾 حفظ في Firebase</button>
           <button class="btn btn-light" onclick="logoutAdmin()">خروج</button>
@@ -314,6 +322,10 @@
 
     let activeTab = "r32";
     let isAdmin = false;
+    let adminUnlockedForLogin = false;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
     let state = {
       r32: R32_DEFAULTS.map(([p1,p2,dateKey,dateLabel], i) => ({ num:i+1, p1, p2, dateKey, dateLabel, ...slotForMatch(i+1), sets:emptySets() })),
       r16: Array.from({length:8}, (_,i) => ({ num:i+1, dateKey:i<4?"2026-12-27":"2026-12-28", dateLabel:i<4?"الأحد 27 ديسمبر 2026":"الاثنين 28 ديسمبر 2026", ...slotForMatch(i+1), sets:emptySets() })),
@@ -323,6 +335,29 @@
     };
 
     const toast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); };
+
+    function syncAdminButtonUI() {
+      const btn = document.getElementById("adminBtn");
+      const bar = document.getElementById("adminBar");
+      if (isAdmin) {
+        btn.style.display = "none";
+        bar.classList.add("active");
+        return;
+      }
+      bar.classList.remove("active");
+      btn.style.display = "inline-flex";
+      if (adminUnlockedForLogin) {
+        btn.disabled = false;
+        btn.removeAttribute("aria-disabled");
+        btn.removeAttribute("tabindex");
+        btn.classList.remove("btn-admin-locked");
+      } else {
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        btn.setAttribute("tabindex", "-1");
+        btn.classList.add("btn-admin-locked");
+      }
+    }
 
     function evalSets(sets) {
       let w1 = 0, w2 = 0, played = 0, hasAny = false;
@@ -536,20 +571,38 @@
       }
     };
 
-    window.openPin = () => { document.getElementById("pinModal").classList.add("open"); document.getElementById("pinInput").focus(); };
+    window.handleSecretAdminTap = () => {
+      if (isAdmin) return;
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2000);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        adminUnlockedForLogin = true;
+        syncAdminButtonUI();
+        openPin();
+      }
+    };
+
+    window.openPin = () => {
+      if (!adminUnlockedForLogin && !isAdmin) return;
+      document.getElementById("pinModal").classList.add("open");
+      document.getElementById("pinInput").focus();
+    };
     window.closePin = () => { document.getElementById("pinModal").classList.remove("open"); document.getElementById("pinInput").value = ""; };
     window.checkPin = () => {
       if (document.getElementById("pinInput").value.trim() === PIN) {
-        isAdmin = true; closePin();
-        document.getElementById("adminBtn").style.display = "none";
-        document.getElementById("adminBar").classList.add("active");
+        isAdmin = true;
+        adminUnlockedForLogin = true;
+        closePin();
+        syncAdminButtonUI();
         render(); toast("👑 تم تفعيل وضع المشرف");
       } else toast("❌ الرمز غير صحيح");
     };
     window.logoutAdmin = () => {
       isAdmin = false;
-      document.getElementById("adminBar").classList.remove("active");
-      document.getElementById("adminBtn").style.display = "inline-flex";
+      adminUnlockedForLogin = false;
+      syncAdminButtonUI();
       render();
     };
     window.shareWhatsApp = () => {
@@ -562,6 +615,13 @@
       const a = document.createElement("a"); a.download = `bracket_${activeTab}.png`; a.href = c.toDataURL("image/png"); a.click();
     };
 
+    if (window.location.search.includes("admin=1")) {
+      adminUnlockedForLogin = true;
+      syncAdminButtonUI();
+      openPin();
+    } else {
+      syncAdminButtonUI();
+    }
     render();
   </script>
 </body>
