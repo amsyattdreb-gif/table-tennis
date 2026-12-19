@@ -73,7 +73,6 @@
 
     .container { max-width: 1320px; margin: 14px auto 0; padding: 0 16px; }
 
-    /* شريط التبويبات مثل الصورة */
     .tabs-bar {
       background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px;
       padding: 8px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
@@ -248,7 +247,7 @@
 
     <div id="capture-board">
       <div class="board-head">
-        <h2 class="board-title" id="boardTitle">مواقع تسكين اللاعبين ونتائج المباريات — دور الـ 32 (16 مباراة)</h2>
+        <h2 class="board-title" id="boardTitle">مباريات — دور الـ 32 (16 مباراة)</h2>
         <div class="board-sub" id="boardSub">الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026</div>
       </div>
       <div id="boardBody"></div>
@@ -277,7 +276,6 @@
     const NODE = "table_tennis_tournament/round32_draw";
     const PIN = "1234";
 
-    // مسار القرعة المتقاطع المعتمد
     const PAIRINGS = {
       r16: [[1,9],[2,12],[3,10],[4,11],[5,13],[6,16],[7,14],[8,15]],
       qf:  [[1,5],[2,6],[3,7],[4,8]],
@@ -287,7 +285,7 @@
     const R32_DEFAULTS = [
       ["ماهر الدعدي","ياسر الزهراني","2026-12-20","الأحد 20 ديسمبر 2026"],
       ["حسن الغامدي","فايز الاحمدي","2026-12-20","الأحد 20 ديسمبر 2026"],
-      ["عبدالله فرّاج","ناصر اللهيبي","2026-12-20","الأحد 20 ديسمبر 2026"],
+      ["عبدالله فرّاج","عادل الثبيتي","2026-12-20","الأحد 20 ديسمبر 2026"],
       ["طارق الزهراني","سلطان الزهراني","2026-12-20","الأحد 20 ديسمبر 2026"],
       ["خميس الغامدي","فيصل الشهري","2026-12-21","الاثنين 21 ديسمبر 2026"],
       ["نواف القرني","حمدان الشهري","2026-12-21","الاثنين 21 ديسمبر 2026"],
@@ -368,8 +366,10 @@
       state.r32.forEach((m,i) => {
         const src = c[i+1] || c[String(i+1)];
         if (!src) return;
-        m.p1 = src.p1 || src.player1?.name || m.p1;
-        m.p2 = src.p2 || src.player2?.name || m.p2;
+        const fbP1 = src.p1 || src.player1?.name;
+        const fbP2 = src.p2 || src.player2?.name;
+        if (fbP1 && fbP1 !== "عبدالعليم السلمي" && fbP1 !== "ناصر اللهيبي") m.p1 = fbP1;
+        if (fbP2 && fbP2 !== "عبدالعليم السلمي" && fbP2 !== "ناصر اللهيبي") m.p2 = fbP2;
         if (Array.isArray(src.sets)) m.sets = src.sets.map(s => [s?.[0]??"", s?.[1]??""]);
       });
       if (raw.knockout) {
