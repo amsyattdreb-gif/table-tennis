@@ -3,1291 +3,551 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جدول مباريات دور الـ 32 | بطولة تنس الطاولة - ثانوية ابن منظور</title>
-  
-  <!-- خطوط عربية رياضية حديثة -->
+  <title>جدول مباريات البطولة والأدوار الإقصائية | ثانوية ابن منظور</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg-dark: #071326;
-      --bg-card: #0f223f;
-      --bg-card-hover: #142c52;
-      --border-color: rgba(56, 189, 248, 0.22);
-      --primary: #38bdf8;
-      --primary-dark: #0284c7;
-      --gold: #facc15;
-      --gold-soft: rgba(250, 204, 21, 0.16);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.16);
-      --orange: #f97316;
-      --orange-soft: rgba(249, 115, 22, 0.16);
-      --danger: #ef4444;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --radius: 16px;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --navy: #0f172a;
+      --muted: #64748b;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --gold: #b45309;
+      --gold-soft: #fef9c3;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --orange: #c2410c;
+      --orange-soft: #ffedd5;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Tajawal', sans-serif;
-      background: radial-gradient(circle at top right, #0d2a52 0%, var(--bg-dark) 55%, #040b17 100%);
-      color: var(--text-main);
+      background: var(--bg);
+      color: var(--navy);
       min-height: 100vh;
-      line-height: 1.5;
-      padding-bottom: 50px;
+      padding-bottom: 48px;
     }
-
-    /* الهيدر العلوي */
     header {
-      background: linear-gradient(135deg, rgba(15, 34, 63, 0.95), rgba(7, 19, 38, 0.95));
-      border-bottom: 1px solid var(--border-color);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 14px 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
-    }
-
-    .brand-text h1 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.2;
-    }
-
-    .brand-text p {
-      font-size: 0.85rem;
-      color: var(--primary);
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      font-family: 'Tajawal', sans-serif;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .btn:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #031527;
-    }
-    .btn-primary:hover { filter: brightness(1.1); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #eab308, #facc15);
-      color: #1c1917;
-    }
-
-    .btn-green {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      color: #052e16;
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      background: var(--green-soft);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    /* الحاوية الرئيسية */
-    .container {
-      max-width: 1200px;
-      margin: 20px auto 0;
-      padding: 0 16px;
-    }
-
-    /* شريط وضع المشرف */
-    .admin-banner {
-      display: none;
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(234, 179, 8, 0.08));
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      border-radius: var(--radius);
+      border-bottom: 1px solid var(--border-soft);
       padding: 12px 16px;
-      margin-bottom: 18px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
-    .admin-banner.active { display: flex; }
-
-    /* الإحصائيات */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+    .header-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #ffe4e6; border: 1px solid #fecdd3;
+      display: grid; place-items: center; font-size: 22px;
     }
-
-    .stat-info span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: block;
+    .brand h1 { font-size: 1.15rem; font-weight: 900; color: var(--navy); }
+    .brand p { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      font-family: 'Tajawal', sans-serif; border: none; border-radius: 10px;
+      padding: 8px 13px; font-size: 0.85rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.15s ease;
     }
-
-    .stat-info strong {
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: #fff;
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-gold { background: #f59e0b; color: #fff; }
+    .btn-sky { background: #0284c7; color: #fff; }
+    .btn-light { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-soft); color: var(--green); border: 1px solid #86efac;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
     }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
 
-    .stat-icon {
-      font-size: 1.6rem;
-      opacity: 0.85;
+    .container { max-width: 1320px; margin: 14px auto 0; padding: 0 16px; }
+
+    /* شريط التبويبات مثل الصورة */
+    .tabs-bar {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px;
+      padding: 8px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
+    .tab-btn {
+      font-family: 'Tajawal', sans-serif; border: 1px solid transparent; border-radius: 12px;
+      padding: 10px 8px; font-size: 0.86rem; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--surface-soft); color: #334155; transition: 0.15s ease;
+    }
+    .tab-btn.active { background: var(--sky); color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28); }
+    .tab-btn.tree-tab { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .tab-btn.tree-tab.active { background: #d97706; color: #fff; border-color: #d97706; }
+    .tab-badge { font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; background: rgba(15, 23, 42, 0.08); }
+    .tab-btn.active .tab-badge { background: rgba(255, 255, 255, 0.25); color: #fff; }
 
-    /* شريط البحث والفلترة */
     .toolbar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px;
+      padding: 12px; display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; margin-bottom: 14px;
+    }
+    .toolbar input, .toolbar select {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--navy); padding: 9px 12px; font-family: 'Tajawal', sans-serif; font-size: 0.88rem; font-weight: 700; outline: none;
     }
 
-    .search-box {
-      flex: 1 1 240px;
-      position: relative;
+    .admin-bar {
+      display: none; background: #fffbeb; border: 1px solid #fcd34d;
+      border-radius: 14px; padding: 10px 14px; margin-bottom: 14px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .admin-bar.active { display: flex; }
+
+    #capture-board {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 20px;
+      padding: 18px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+    .board-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border-soft);
+    }
+    .board-title { font-size: 1.25rem; font-weight: 900; color: var(--navy); }
+    .board-sub {
+      background: var(--sky-soft); color: #0369a1; border: 1px solid #bae6fd;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;
     }
 
-    .search-box input {
-      width: 100%;
-      background: rgba(7, 19, 38, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 10px;
-      padding: 10px 38px 10px 14px;
-      color: #fff;
-      font-family: 'Tajawal', sans-serif;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-box input:focus { border-color: var(--primary); }
-    .search-box::before {
-      content: "🔍";
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.95rem;
-      opacity: 0.75;
-    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 960px; margin: 0 auto; }
+    .tree-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: start; }
+    .tree-col { display: flex; flex-direction: column; gap: 8px; }
+    .tree-head { text-align: center; font-size: 0.8rem; font-weight: 900; padding: 6px; border-radius: 10px; background: var(--sky-soft); color: #0369a1; }
+    .tree-card { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); padding: 6px 8px; font-size: 0.78rem; }
+    .tree-row { display: flex; justify-content: space-between; padding: 3px 4px; border-radius: 6px; font-weight: 800; }
+    .tree-row.win { background: var(--green-soft); color: var(--green); }
 
-    .filters-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
+    .card {
+      background: var(--surface); border: 1.5px solid var(--border-soft); border-radius: 16px;
+      padding: 13px; display: flex; flex-direction: column; gap: 9px;
     }
+    .card.opening { border-color: #f59e0b; background: #fffdf5; }
+    .card.done { border-color: #4ade80; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .match-chip { color: var(--sky); font-weight: 900; font-size: 0.9rem; }
+    .open-chip { background: var(--gold-soft); color: var(--gold); border: 1px solid #fde047; padding: 1px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+    .status-chip { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .st-upcoming { background: #f1f5f9; color: #475569; }
+    .st-live { background: var(--orange-soft); color: var(--orange); }
+    .st-finished { background: var(--green-soft); color: var(--green); }
+    .date-pill {
+      align-self: center; background: var(--gold-soft); color: #854d0e; border: 1px solid #fde047;
+      padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+    }
+    .meta-line { font-size: 0.75rem; color: var(--muted); font-weight: 800; text-align: center; }
 
-    select.filter-select {
-      background: rgba(7, 19, 38, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 10px;
-      padding: 9px 12px;
-      color: #fff;
-      font-family: 'Tajawal', sans-serif;
-      font-size: 0.9rem;
-      outline: none;
-      cursor: pointer;
-    }
+    .sets-hdr, .player-row { display: grid; gap: 5px; align-items: center; }
+    .sets-hdr { font-size: 0.72rem; color: var(--muted); font-weight: 800; padding: 0 8px; }
+    .sets-hdr span:not(:first-child) { text-align: center; }
+    .player-row { background: var(--surface-soft); border: 1px solid var(--border-soft); border-radius: 12px; padding: 7px 9px; }
+    .player-row.winner { background: var(--green-soft); border-color: #22c55e; }
+    .p-name { font-weight: 900; font-size: 0.92rem; color: var(--navy); line-height: 1.25; }
+    .p-src { font-size: 0.68rem; color: var(--muted); font-weight: 700; display: block; }
+    .cell, .cell-in { height: 30px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 0.84rem; }
+    .cell { background: #fff; border: 1px solid var(--border-soft); color: #334155; }
+    .cell.win { background: var(--sky-soft); color: #0369a1; border-color: #7dd3fc; }
+    .total-cell { background: #e2e8f0; color: var(--navy); font-weight: 900; }
+    .player-row.winner .total-cell { background: #16a34a; color: #fff; }
+    .cell-in { width: 100%; background: #fff; border: 1px solid var(--sky); color: var(--navy); text-align: center; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-    /* أقسام الأيام */
-    .day-section {
-      margin-bottom: 28px;
-    }
+    .winner-bar { background: #16a34a; color: #fff; border-radius: 10px; padding: 6px 10px; text-align: center; font-size: 0.8rem; font-weight: 900; }
+    .ext-note { font-size: 0.72rem; color: var(--gold); font-weight: 800; text-align: center; }
 
-    .day-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid rgba(56, 189, 248, 0.25);
-    }
+    .podium { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 760px; margin: 18px auto 0; }
+    .podium-card { border: 2px solid #f59e0b; background: #fffbeb; border-radius: 18px; padding: 20px; text-align: center; }
+    .podium-card.silver { border-color: #94a3b8; background: #f8fafc; }
 
-    .day-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .day-title .day-badge {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #031527;
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 800;
-    }
-
-    .day-subtitle {
-      font-size: 0.88rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    /* شبكة المباريات */
-    .matches-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    /* بطاقة المباراة */
-    .match-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 15px;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .match-card:hover {
-      border-color: rgba(56, 189, 248, 0.5);
-    }
-
-    .match-card.finished {
-      border-color: rgba(34, 197, 94, 0.4);
-    }
-
-    .match-card.live {
-      border-color: rgba(249, 115, 22, 0.55);
-    }
-
-    .match-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .match-num {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--primary);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    .match-meta {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .status-badge {
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .status-upcoming {
-      background: rgba(148, 163, 184, 0.15);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-    }
-
-    .status-live {
-      background: var(--orange-soft);
-      color: #fdba74;
-      border: 1px solid rgba(249, 115, 22, 0.4);
-    }
-
-    .status-finished {
-      background: var(--green-soft);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-    }
-
-    /* صفوف اللاعبين */
-    .players-table {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .player-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto auto auto;
-      align-items: center;
-      gap: 8px;
-      background: rgba(7, 19, 38, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .player-row.winner {
-      background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(7, 19, 38, 0.7));
-      border-color: rgba(34, 197, 94, 0.55);
-    }
-
-    .player-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .player-name {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .winner-chip {
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .set-box {
-      width: 34px;
-      height: 30px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.06);
-      display: grid;
-      place-items: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #cbd5e1;
-    }
-
-    .set-box.set-win {
-      background: rgba(56, 189, 248, 0.2);
-      color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-    }
-
-    .sets-total {
-      min-width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .player-row.winner .sets-total {
-      background: var(--green);
-      color: #052e16;
-    }
-
-    .sets-header {
-      display: grid;
-      grid-template-columns: 1fr auto auto auto auto;
-      gap: 8px;
-      padding: 0 12px 4px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-    .sets-header span:not(:first-child) {
-      width: 34px;
-      text-align: center;
-    }
-
-    .match-notes {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--gold);
-      background: rgba(250, 204, 21, 0.08);
-      padding: 6px 10px;
-      border-radius: 8px;
-      border-right: 3px solid var(--gold);
-    }
-
-    /* حقول التعديل للمشرف */
-    .admin-controls {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.16);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .admin-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-
-    .admin-field label {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .admin-field input,
-    .admin-field select {
-      width: 100%;
-      background: rgba(4, 11, 23, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 8px;
-      padding: 6px 8px;
-      color: #fff;
-      font-family: 'Tajawal', sans-serif;
-      font-size: 0.85rem;
-    }
-
-    .set-input {
-      width: 40px;
-      height: 32px;
-      text-align: center;
-      background: rgba(4, 11, 23, 0.95);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 7px;
-      color: #fff;
-      font-family: 'Tajawal', sans-serif;
-      font-weight: 800;
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    .set-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
-    }
-
-    /* إزالة أسهم الأرقام */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    /* المودال */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(6px);
-      z-index: 999;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-overlay.open { display: flex; }
-
-    .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 380px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .modal-box h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-
-    .modal-box p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .pin-input {
-      width: 100%;
-      text-align: center;
-      font-size: 1.5rem;
-      letter-spacing: 8px;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--primary);
-      background: rgba(7, 19, 38, 0.9);
-      color: #fff;
-      margin-bottom: 14px;
-      outline: none;
-    }
-
-    /* إشعار Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #0f223f;
-      border: 1px solid var(--green);
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      z-index: 1000;
-      transition: transform 0.3s ease;
-    }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; width: 100%; max-width: 360px; text-align: center; }
+    .modal-card input { width: 100%; margin: 12px 0; padding: 10px; font-size: 1.4rem; letter-spacing: 8px; text-align: center; border-radius: 10px; border: 1px solid var(--sky); }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 0.88rem; transition: 0.25s ease; z-index: 200; }
     .toast.show { transform: translateX(-50%) translateY(0); }
-    .toast.error { border-color: var(--danger); color: #fecaca; }
 
-    /* حالة التحميل */
-    .loader-wrap {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 1.1rem;
+    @media (max-width: 1024px) {
+      .tabs-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tree-grid { grid-template-columns: 1fr; }
     }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      border: 1px dashed var(--border-color);
-      color: var(--text-muted);
-    }
-
-    /* التجاوب مع الجوال */
-    @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .matches-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 520px) {
-      .brand-text h1 { font-size: 1.05rem; }
-      .admin-grid { grid-template-columns: 1fr; }
-      .player-row, .sets-header {
-        grid-template-columns: 1fr 34px 34px 34px 30px;
-        gap: 5px;
-      }
-      .set-input { width: 34px; }
+    @media (max-width: 640px) {
+      .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { grid-template-columns: 1fr; }
+      .grid-4, .grid-2, .podium { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <!-- الهيدر -->
   <header>
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon">🏓</div>
-        <div class="brand-text">
-          <h1>جدول مباريات دور الـ 32</h1>
-          <p>بطولة تنس الطاولة للمعلمين — ثانوية ابن منظور (تعليم جدة)</p>
+        <div>
+          <h1>بطولة تنس الطاولة — نظام الأدوار الإقصائية والتصعيد التلقائي</h1>
+          <p>ثانوية ابن منظور (تعليم جدة) • جدول المباريات والنتائج المباشرة</p>
         </div>
       </div>
-
-      <div class="header-actions">
-        <span class="live-badge" id="connectionBadge">
-          <span class="live-dot"></span> متصل بـ Firebase
-        </span>
-        <button class="btn btn-green" onclick="shareWhatsApp()">📲 مشاركة للواتساب</button>
-        <button class="btn btn-gold" id="adminToggleBtn" onclick="openPinModal()">🔐 دخول المشرف</button>
+      <div class="actions">
+        <span class="live-pill" id="connBadge"><span class="dot"></span> مباشر • يتحدث تلقائياً</span>
+        <button class="btn btn-green" onclick="exportBoardPNG()">📸 حفظ صورة للجدول الحالي</button>
+        <button class="btn btn-gold" id="adminBtn" onclick="openPin()">🔐 دخول المشرف</button>
+        <div id="adminBar" class="admin-bar" style="margin:0;padding:6px 10px;">
+          <button class="btn btn-green" onclick="saveAllFirebase()">💾 حفظ في Firebase</button>
+          <button class="btn btn-light" onclick="logoutAdmin()">خروج</button>
+        </div>
       </div>
     </div>
   </header>
 
   <div class="container">
-
-    <!-- شريط تنبيه وضع المشرف -->
-    <div class="admin-banner" id="adminBanner">
-      <div style="font-weight:800; color: var(--gold);">
-        👑 وضع المشرف مفعّل — يمكنك تعديل النتائج، التوقيت، الطاولة والملاحظات ثم الحفظ في Firebase
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-green" onclick="saveAllToFirebase()">💾 حفظ الكل في Firebase</button>
-        <button class="btn btn-danger" onclick="logoutAdmin()">تسجيل خروج</button>
-      </div>
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="r32" onclick="switchTab('r32')">دور الـ 32 <span class="tab-badge" id="b-r32">0/16</span></button>
+      <button class="tab-btn" data-tab="r16" onclick="switchTab('r16')">دور الـ 16 <span class="tab-badge" id="b-r16">0/8</span></button>
+      <button class="tab-btn" data-tab="qf" onclick="switchTab('qf')">دور الثمانية (QF) <span class="tab-badge" id="b-qf">0/4</span></button>
+      <button class="tab-btn" data-tab="sf" onclick="switchTab('sf')">نصف النهائي (SF) <span class="tab-badge" id="b-sf">0/2</span></button>
+      <button class="tab-btn" data-tab="final" onclick="switchTab('final')">🏆 النهائي والبطل <span class="tab-badge" id="b-final">0/1</span></button>
+      <button class="tab-btn tree-tab" data-tab="tree" onclick="switchTab('tree')">🌳 شجرة البطولة الكاملة</button>
     </div>
 
-    <!-- الملخص الإحصائي -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-info">
-          <span>إجمالي المباريات</span>
-          <strong id="statTotal">16</strong>
-        </div>
-        <div class="stat-icon">📋</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-info">
-          <span>المكتملة</span>
-          <strong id="statFinished" style="color: var(--green);">0</strong>
-        </div>
-        <div class="stat-icon">✅</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-info">
-          <span>المتبقية</span>
-          <strong id="statRemaining" style="color: var(--primary);">16</strong>
-        </div>
-        <div class="stat-icon">⏳</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-info">
-          <span>إجمالي الأشواط الملعوبة</span>
-          <strong id="statSets" style="color: var(--gold);">0</strong>
-        </div>
-        <div class="stat-icon">🔥</div>
-      </div>
-    </div>
-
-    <!-- شريط البحث والفلترة -->
     <div class="toolbar">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث باسم اللاعب أو رقم المباراة..." oninput="renderSchedule()" />
-      </div>
-      <div class="filters-group">
-        <select id="dayFilter" class="filter-select" onchange="renderSchedule()">
-          <option value="all">📅 جميع الأيام</option>
-          <option value="2026-12-20">الأحد 20 ديسمبر (1 - 4)</option>
-          <option value="2026-12-21">الاثنين 21 ديسمبر (5 - 8)</option>
-          <option value="2026-12-22">الثلاثاء 22 ديسمبر (9 - 12)</option>
-          <option value="2026-12-23">الأربعاء 23 ديسمبر (13 - 16)</option>
-        </select>
-
-        <select id="statusFilter" class="filter-select" onchange="renderSchedule()">
-          <option value="all">🏷️ جميع الحالات</option>
-          <option value="upcoming">قادمة / لم تبدأ</option>
-          <option value="live">جارية الآن</option>
-          <option value="finished">انتهت</option>
-        </select>
-
-        <button class="btn btn-outline" onclick="copyResultsText()">📋 نسخ النتائج</button>
-      </div>
+      <input id="qInput" type="text" placeholder="ابحث باسم اللاعب أو رقم المباراة..." oninput="render()" />
+      <select id="daySelect" onchange="render()">
+        <option value="all">📅 جميع الأيام</option>
+        <option value="2026-12-20">الأحد 20 ديسمبر 2026</option>
+        <option value="2026-12-21">الاثنين 21 ديسمبر 2026</option>
+        <option value="2026-12-22">الثلاثاء 22 ديسمبر 2026</option>
+        <option value="2026-12-23">الأربعاء 23 ديسمبر 2026</option>
+        <option value="2026-12-27">الأحد 27 ديسمبر 2026 (د16)</option>
+        <option value="2026-12-28">الاثنين 28 ديسمبر 2026 (د16)</option>
+        <option value="2026-12-29">الثلاثاء 29 ديسمبر 2026 (د8)</option>
+        <option value="2027-01-03">الأحد 3 يناير 2027 (د4)</option>
+        <option value="2027-01-05">الثلاثاء 5 يناير 2027 (النهائي)</option>
+      </select>
+      <select id="statusSelect" onchange="render()">
+        <option value="all">🏷️ جميع الحالات</option>
+        <option value="upcoming">لم تبدأ</option>
+        <option value="live">جارية</option>
+        <option value="finished">انتهت</option>
+      </select>
+      <button class="btn btn-light" onclick="shareWhatsApp()">📲 مشاركة واتساب</button>
     </div>
 
-    <!-- منطقة عرض الجدول -->
-    <div id="scheduleContainer">
-      <div class="loader-wrap">⏳ جارٍ تحميل جدول مباريات دور الـ 32 من Firebase...</div>
+    <div id="capture-board">
+      <div class="board-head">
+        <h2 class="board-title" id="boardTitle">مواقع تسكين اللاعبين ونتائج المباريات — دور الـ 32 (16 مباراة)</h2>
+        <div class="board-sub" id="boardSub">الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026</div>
+      </div>
+      <div id="boardBody"></div>
     </div>
   </div>
 
-  <!-- نافذة رمز المشرف -->
-  <div class="modal-overlay" id="pinModal">
-    <div class="modal-box">
+  <div class="modal" id="pinModal">
+    <div class="modal-card">
       <h3>🔐 دخول المشرف</h3>
-      <p>أدخل الرمز السري لتفعيل تعديل النتائج وحفظها في قاعدة البيانات</p>
-      <input type="password" inputmode="numeric" maxlength="6" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" />
-      <div style="display:flex; gap:10px; justify-content:center;">
-        <button class="btn btn-gold" onclick="verifyPin()">دخول</button>
-        <button class="btn btn-outline" onclick="closePinModal()">إلغاء</button>
+      <input id="pinInput" type="password" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') checkPin()" />
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="btn btn-gold" onclick="checkPin()">دخول</button>
+        <button class="btn btn-light" onclick="closePin()">إلغاء</button>
       </div>
     </div>
   </div>
-
-  <!-- إشعار Toast -->
   <div class="toast" id="toast"></div>
 
-  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // إعدادات Firebase الخاصة بالمشروع
-    const firebaseConfig = {
+    const db = getDatabase(initializeApp({
       databaseURL: "https://table-tennis-cup-fc1ce-default-rtdb.firebaseio.com"
+    }));
+    const NODE = "table_tennis_tournament/round32_draw";
+    const PIN = "1234";
+
+    // مسار القرعة المتقاطع المعتمد
+    const PAIRINGS = {
+      r16: [[1,9],[2,12],[3,10],[4,11],[5,13],[6,16],[7,14],[8,15]],
+      qf:  [[1,5],[2,6],[3,7],[4,8]],
+      sf:  [[1,3],[2,4]]
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const DRAW_PATH = "table_tennis_tournament/round32_draw";
-    const ADMIN_PIN = "1234";
-
-    // خريطة الأيام والتواريخ
-    const DAYS_CONFIG = [
-      { key: "2026-12-20", label: "الأحد", dateText: "20 ديسمبر 2026", range: [1, 4] },
-      { key: "2026-12-21", label: "الاثنين", dateText: "21 ديسمبر 2026", range: [5, 8] },
-      { key: "2026-12-22", label: "الثلاثاء", dateText: "22 ديسمبر 2026", range: [9, 12] },
-      { key: "2026-12-23", label: "الأربعاء", dateText: "23 ديسمبر 2026", range: [13, 16] }
+    const R32_DEFAULTS = [
+      ["ماهر الدعدي","ياسر الزهراني","2026-12-20","الأحد 20 ديسمبر 2026"],
+      ["حسن الغامدي","فايز الاحمدي","2026-12-20","الأحد 20 ديسمبر 2026"],
+      ["عبدالله فرّاج","ناصر اللهيبي","2026-12-20","الأحد 20 ديسمبر 2026"],
+      ["طارق الزهراني","سلطان الزهراني","2026-12-20","الأحد 20 ديسمبر 2026"],
+      ["خميس الغامدي","فيصل الشهري","2026-12-21","الاثنين 21 ديسمبر 2026"],
+      ["نواف القرني","حمدان الشهري","2026-12-21","الاثنين 21 ديسمبر 2026"],
+      ["محمد السعدي","مرعي البارقي","2026-12-21","الاثنين 21 ديسمبر 2026"],
+      ["هاني الاحمدي","وليد الشيخ","2026-12-21","الاثنين 21 ديسمبر 2026"],
+      ["سمير الثمالي","بلقاسم الشيخي","2026-12-22","الثلاثاء 22 ديسمبر 2026"],
+      ["علي القرني","سعيد آل ظهران","2026-12-22","الثلاثاء 22 ديسمبر 2026"],
+      ["ماهر الغامدي","زين الشهري","2026-12-22","الثلاثاء 22 ديسمبر 2026"],
+      ["عطية الزهراني","سليمان العصيمي","2026-12-22","الثلاثاء 22 ديسمبر 2026"],
+      ["رامي الحربي","محمد سعيد","2026-12-23","الأربعاء 23 ديسمبر 2026"],
+      ["علي محنشي","عماد المحمدي","2026-12-23","الأربعاء 23 ديسمبر 2026"],
+      ["عبدالرحيم الشيخ","سهيل أبو زهير","2026-12-23","الأربعاء 23 ديسمبر 2026"],
+      ["فايز العلياني","يوسف المالكي","2026-12-23","الأربعاء 23 ديسمبر 2026"]
     ];
 
+    function slotForMatch(num) {
+      const pos = ((num - 1) % 4) + 1;
+      return { table: pos % 2 === 1 ? "طاولة 1" : "طاولة 2", time: pos <= 2 ? "الحصة الثانية" : "الحصة الثالثة" };
+    }
+
+    const emptySets = () => [["",""],["",""],["",""],["",""],["",""]];
+
+    let activeTab = "r32";
     let isAdmin = false;
-    let rawMatchesContainer = null; // لحفظ هيكلية البيانات الأصلية
-    let matchesList = [];           // قائمة موحدة من 16 مباراة للعرض والتعديل
-
-    // إظهار الإشعارات
-    window.showToast = (msg, isError = false) => {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.className = "toast show" + (isError ? " error" : "");
-      setTimeout(() => t.classList.remove("show"), 3200);
+    let state = {
+      r32: R32_DEFAULTS.map(([p1,p2,dateKey,dateLabel], i) => ({ num:i+1, p1, p2, dateKey, dateLabel, ...slotForMatch(i+1), sets:emptySets() })),
+      r16: Array.from({length:8}, (_,i) => ({ num:i+1, dateKey:i<4?"2026-12-27":"2026-12-28", dateLabel:i<4?"الأحد 27 ديسمبر 2026":"الاثنين 28 ديسمبر 2026", ...slotForMatch(i+1), sets:emptySets() })),
+      qf:  Array.from({length:4}, (_,i) => ({ num:i+1, dateKey:"2026-12-29", dateLabel:"الثلاثاء 29 ديسمبر 2026", ...slotForMatch(i+1), sets:emptySets() })),
+      sf:  Array.from({length:2}, (_,i) => ({ num:i+1, dateKey:"2027-01-03", dateLabel:"الأحد 3 يناير 2027", ...slotForMatch(i+1), sets:emptySets() })),
+      final:[{ num:1, dateKey:"2027-01-05", dateLabel:"الثلاثاء 5 يناير 2027", table:"طاولة 1", time:"الحصة الثالثة", sets:emptySets() }]
     };
 
-    // تحديد اليوم بناءً على رقم المباراة
-    function getDayConfigForMatch(num) {
-      return DAYS_CONFIG.find(d => num >= d.range[0] && num <= d.range[1]) || DAYS_CONFIG[0];
-    }
+    const toast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); };
 
-    // استخراج اسم اللاعب بأمان مهما كان اسم الحقل في Firebase
-    function extractName(playerObj, fallback) {
-      if (!playerObj) return fallback;
-      if (typeof playerObj === "string") return playerObj.trim() || fallback;
-      return (playerObj.name || playerObj.playerName || fallback).toString().trim();
-    }
-
-    // تحويل بيانات Firebase إلى مصفوفة موحدة من 16 مباراة
-    function normalizeMatches(data) {
-      const matchesNode = (data && data.matches) ? data.matches : {};
-      const list = [];
-
-      for (let i = 1; i <= 16; i++) {
-        // البحث عن المباراة سواء بمفتاح رقمي 1..16 أو مصفوفة 0..15 أو match_1
-        let m = matchesNode[i] || matchesNode[String(i)] || matchesNode[`match_${i}`];
-        if (!m && Array.isArray(matchesNode)) {
-          m = matchesNode.find(item => item && Number(item.id || item.matchNumber || item.number) === i) || matchesNode[i - 1];
+    function evalSets(sets) {
+      let w1 = 0, w2 = 0, played = 0, hasAny = false;
+      for (let i = 0; i < 5; i++) {
+        const [a,b] = sets[i] || ["",""];
+        if (a !== "" || b !== "") hasAny = true;
+        if (a !== "" && b !== "" && Number(a) !== Number(b)) {
+          played++;
+          if (Number(a) > Number(b)) w1++; else w2++;
+          if (w1 === 3 || w2 === 3) break;
         }
-        m = m || {};
-
-        const dayCfg = getDayConfigForMatch(i);
-        const s1 = m.scores?.s1 || m.sets?.[0] || {};
-        const s2 = m.scores?.s2 || m.sets?.[1] || {};
-        const s3 = m.scores?.s3 || m.sets?.[2] || {};
-
-        const normalized = {
-          matchNumber: i,
-          firebaseKey: (Array.isArray(matchesNode) ? String(matchesNode.indexOf(m) !== -1 ? matchesNode.indexOf(m) : i) : (matchesNode[i] ? String(i) : (matchesNode[`match_${i}`] ? `match_${i}` : String(i)))),
-          dateKey: m.dateKey || dayCfg.key,
-          dayLabel: dayCfg.label,
-          dateText: dayCfg.dateText,
-          time: m.time || "الحصة الخامسة",
-          table: m.table || `طاولة ${(i % 2 === 1) ? 1 : 2}`,
-          notes: m.notes || "",
-          status: m.status || "upcoming", // upcoming | live | finished
-          p1Name: extractName(m.player1 ?? m.p1, `اللاعب ${i * 2 - 1}`),
-          p2Name: extractName(m.player2 ?? m.p2, `اللاعب ${i * 2}`),
-          s1p1: m.s1p1 ?? s1.p1 ?? "",
-          s1p2: m.s1p2 ?? s1.p2 ?? "",
-          s2p1: m.s2p1 ?? s2.p1 ?? "",
-          s2p2: m.s2p2 ?? s2.p2 ?? "",
-          s3p1: m.s3p1 ?? s3.p1 ?? "",
-          s3p2: m.s3p2 ?? s3.p2 ?? "",
-          winner: m.winner || "",
-          p1Sets: 0,
-          p2Sets: 0
-        };
-
-        recalcWinner(normalized, false);
-        list.push(normalized);
       }
-
-      return list;
+      const hasS4 = sets[3] && (sets[3][0] !== "" || sets[3][1] !== "");
+      const hasS5 = sets[4] && (sets[4][0] !== "" || sets[4][1] !== "");
+      const visibleSets = (hasS5 || (w1===2 && w2===2)) ? 5 : ((hasS4 || (played>=3 && w1<3 && w2<3)) ? 4 : 3);
+      return { w1, w2, hasAny, visibleSets };
     }
 
-    // حساب الأشواط والفائز تلقائياً (الفائز بشوطين يتأهل)
-    function recalcWinner(m, updateStatus = true) {
-      let p1Sets = 0;
-      let p2Sets = 0;
-      let playedSets = 0;
-
-      const sets = [
-        [m.s1p1, m.s1p2],
-        [m.s2p1, m.s2p2],
-        [m.s3p1, m.s3p2]
-      ];
-
-      sets.forEach(([a, b]) => {
-        if (a !== "" && b !== "" && !isNaN(Number(a)) && !isNaN(Number(b))) {
-          const n1 = Number(a);
-          const n2 = Number(b);
-          if (n1 !== n2) {
-            playedSets++;
-            if (n1 > n2) p1Sets++;
-            else p2Sets++;
-          }
-        }
+    function computeBracket() {
+      const r32 = state.r32.map((m,idx) => {
+        const ev = evalSets(m.sets);
+        return { ...m, idx, ...ev, winner: (ev.w1>=3?m.p1:(ev.w2>=3?m.p2:null)) };
       });
-
-      m.p1Sets = p1Sets;
-      m.p2Sets = p2Sets;
-
-      if (p1Sets >= 2) {
-        m.winner = m.p1Name;
-        if (updateStatus) m.status = "finished";
-      } else if (p2Sets >= 2) {
-        m.winner = m.p2Name;
-        if (updateStatus) m.status = "finished";
-      } else {
-        m.winner = "";
-        if (updateStatus) {
-          m.status = playedSets > 0 ? "live" : "upcoming";
-        }
-      }
-    }
-
-    // تحديث الإحصائيات العلوية
-    function updateStats() {
-      const total = matchesList.length;
-      const finished = matchesList.filter(m => m.status === "finished" || m.winner).length;
-      const remaining = total - finished;
-      const totalSets = matchesList.reduce((acc, m) => acc + m.p1Sets + m.p2Sets, 0);
-
-      document.getElementById("statTotal").textContent = total;
-      document.getElementById("statFinished").textContent = finished;
-      document.getElementById("statRemaining").textContent = remaining;
-      document.getElementById("statSets").textContent = totalSets;
-    }
-
-    // ترجمة حالة المباراة
-    function getStatusInfo(status) {
-      if (status === "finished") return { text: "انتهت ✅", cls: "status-finished" };
-      if (status === "live") return { text: "جارية الآن 🔴", cls: "status-live" };
-      return { text: "لم تبدأ ⏳", cls: "status-upcoming" };
-    }
-
-    // رسم جدول المباريات
-    window.renderSchedule = () => {
-      updateStats();
-      const container = document.getElementById("scheduleContainer");
-      const search = document.getElementById("searchInput").value.trim().toLowerCase();
-      const dayFilter = document.getElementById("dayFilter").value;
-      const statusFilter = document.getElementById("statusFilter").value;
-
-      let html = "";
-      let visibleCount = 0;
-
-      DAYS_CONFIG.forEach(day => {
-        if (dayFilter !== "all" && dayFilter !== day.key) return;
-
-        const dayMatches = matchesList.filter(m => {
-          if (m.dateKey !== day.key) return false;
-
-          if (statusFilter !== "all") {
-            const effectiveStatus = m.winner ? "finished" : m.status;
-            if (effectiveStatus !== statusFilter) return false;
-          }
-
-          if (search) {
-            const haystack = `${m.matchNumber} مباراة ${m.p1Name} ${m.p2Name} ${m.table} ${m.notes}`.toLowerCase();
-            if (!haystack.includes(search)) return false;
-          }
-
-          return true;
-        });
-
-        if (dayMatches.length === 0) return;
-        visibleCount += dayMatches.length;
-
-        html += `
-          <section class="day-section">
-            <div class="day-header">
-              <div class="day-title">
-                <span class="day-badge">اليوم</span>
-                <span>${day.label} — ${day.dateText}</span>
-              </div>
-              <div class="day-subtitle">المباريات من ${day.range[0]} إلى ${day.range[1]}</div>
-            </div>
-            <div class="matches-grid">
-              ${dayMatches.map(renderMatchCard).join("")}
-            </div>
-          </section>
-        `;
+      const buildRound = (key, prev, srcLabel) => state[key].map((m,idx) => {
+        const [a,b] = PAIRINGS[key][idx];
+        const p1 = prev[a-1]?.winner || null;
+        const p2 = prev[b-1]?.winner || null;
+        const ev = evalSets(m.sets);
+        return { ...m, idx, p1, p2, p1Src:`${srcLabel} (${a})`, p2Src:`${srcLabel} (${b})`, ...ev, winner:(p1&&p2)?(ev.w1>=3?p1:(ev.w2>=3?p2:null)):null };
       });
-
-      if (visibleCount === 0) {
-        container.innerHTML = `<div class="empty-state">لا توجد مباريات مطابقة للبحث أو الفلترة الحالية.</div>`;
-      } else {
-        container.innerHTML = html;
-      }
-    };
-
-    // رسم بطاقة مباراة واحدة
-    function renderMatchCard(m) {
-      const effectiveStatus = m.winner ? "finished" : m.status;
-      const st = getStatusInfo(effectiveStatus);
-      const p1Won = m.winner && m.winner === m.p1Name;
-      const p2Won = m.winner && m.winner === m.p2Name;
-
-      const setWinClass = (a, b) => {
-        if (a === "" || b === "") return "";
-        return Number(a) > Number(b) ? "set-win" : "";
-      };
-
-      return `
-        <div class="match-card ${effectiveStatus}">
-          <div class="match-top">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="match-num">مباراة ${m.matchNumber}</span>
-              <span class="match-meta">🕒 ${m.time} &nbsp;|&nbsp; 📍 ${m.table}</span>
-            </div>
-            <span class="status-badge ${st.cls}">${st.text}</span>
-          </div>
-
-          <div class="sets-header">
-            <span>اللاعب</span>
-            <span>ش1</span>
-            <span>ش2</span>
-            <span>ش3</span>
-            <span>مجموع</span>
-          </div>
-
-          <div class="players-table">
-            <!-- اللاعب 1 -->
-            <div class="player-row ${p1Won ? "winner" : ""}">
-              <div class="player-name-wrap">
-                <span class="player-name" title="${m.p1Name}">${m.p1Name}</span>
-                ${p1Won ? `<span class="winner-chip">🏆 متأهل لدور 16</span>` : ""}
-              </div>
-              ${isAdmin ? `
-                <input type="number" min="0" max="99" class="set-input" value="${m.s1p1}" oninput="updateField(${m.matchNumber}, 's1p1', this.value)" />
-                <input type="number" min="0" max="99" class="set-input" value="${m.s2p1}" oninput="updateField(${m.matchNumber}, 's2p1', this.value)" />
-                <input type="number" min="0" max="99" class="set-input" value="${m.s3p1}" oninput="updateField(${m.matchNumber}, 's3p1', this.value)" />
-              ` : `
-                <div class="set-box ${setWinClass(m.s1p1, m.s1p2)}">${m.s1p1 !== "" ? m.s1p1 : "-"}</div>
-                <div class="set-box ${setWinClass(m.s2p1, m.s2p2)}">${m.s2p1 !== "" ? m.s2p1 : "-"}</div>
-                <div class="set-box ${setWinClass(m.s3p1, m.s3p2)}">${m.s3p1 !== "" ? m.s3p1 : "-"}</div>
-              `}
-              <div class="sets-total">${m.p1Sets}</div>
-            </div>
-
-            <!-- اللاعب 2 -->
-            <div class="player-row ${p2Won ? "winner" : ""}">
-              <div class="player-name-wrap">
-                <span class="player-name" title="${m.p2Name}">${m.p2Name}</span>
-                ${p2Won ? `<span class="winner-chip">🏆 متأهل لدور 16</span>` : ""}
-              </div>
-              ${isAdmin ? `
-                <input type="number" min="0" max="99" class="set-input" value="${m.s1p2}" oninput="updateField(${m.matchNumber}, 's1p2', this.value)" />
-                <input type="number" min="0" max="99" class="set-input" value="${m.s2p2}" oninput="updateField(${m.matchNumber}, 's2p2', this.value)" />
-                <input type="number" min="0" max="99" class="set-input" value="${m.s3p2}" oninput="updateField(${m.matchNumber}, 's3p2', this.value)" />
-              ` : `
-                <div class="set-box ${setWinClass(m.s1p2, m.s1p1)}">${m.s1p2 !== "" ? m.s1p2 : "-"}</div>
-                <div class="set-box ${setWinClass(m.s2p2, m.s2p1)}">${m.s2p2 !== "" ? m.s2p2 : "-"}</div>
-                <div class="set-box ${setWinClass(m.s3p2, m.s3p1)}">${m.s3p2 !== "" ? m.s3p2 : "-"}</div>
-              `}
-              <div class="sets-total">${m.p2Sets}</div>
-            </div>
-          </div>
-
-          ${(!isAdmin && m.notes) ? `<div class="match-notes">📝 ${m.notes}</div>` : ""}
-
-          ${isAdmin ? `
-            <div class="admin-controls">
-              <div class="admin-grid">
-                <div class="admin-field">
-                  <label>التوقيت</label>
-                  <input type="text" value="${m.time}" onchange="updateMeta(${m.matchNumber}, 'time', this.value)" />
-                </div>
-                <div class="admin-field">
-                  <label>الطاولة</label>
-                  <input type="text" value="${m.table}" onchange="updateMeta(${m.matchNumber}, 'table', this.value)" />
-                </div>
-                <div class="admin-field">
-                  <label>الحالة</label>
-                  <select onchange="updateMeta(${m.matchNumber}, 'status', this.value)">
-                    <option value="upcoming" ${m.status === "upcoming" ? "selected" : ""}>لم تبدأ</option>
-                    <option value="live" ${m.status === "live" ? "selected" : ""}>جارية الآن</option>
-                    <option value="finished" ${m.status === "finished" ? "selected" : ""}>انتهت</option>
-                  </select>
-                </div>
-              </div>
-              <div class="admin-field">
-                <label>ملاحظات (اختياري)</label>
-                <input type="text" value="${m.notes}" placeholder="مثال: تأجلت للحصة السادسة..." onchange="updateMeta(${m.matchNumber}, 'notes', this.value)" />
-              </div>
-              <button class="btn btn-green" style="justify-content:center;" onclick="saveMatchToFirebase(${m.matchNumber})">
-                💾 حفظ المباراة ${m.matchNumber} في Firebase
-              </button>
-            </div>
-          ` : ""}
-        </div>
-      `;
+      const r16 = buildRound("r16", r32, "فائز د32");
+      const qf  = buildRound("qf",  r16, "فائز د16");
+      const sf  = buildRound("sf",  qf,  "فائز د8");
+      const fEv = evalSets(state.final[0].sets);
+      const fP1 = sf[0]?.winner || null;
+      const fP2 = sf[1]?.winner || null;
+      const fWin = (fP1&&fP2)?(fEv.w1>=3?fP1:(fEv.w2>=3?fP2:null)):null;
+      const final = [{ ...state.final[0], idx:0, p1:fP1, p2:fP2, p1Src:"فائز نصف النهائي (1)", p2Src:"فائز نصف النهائي (2)", ...fEv, winner:fWin, runnerUp:fWin?(fWin===fP1?fP2:fP1):null }];
+      return { r32, r16, qf, sf, final };
     }
 
-    // تحديث نقاط الشوط محلياً قبل الحفظ
-    window.updateField = (matchNum, field, val) => {
-      const m = matchesList.find(x => x.matchNumber === matchNum);
-      if (!m) return;
-      m[field] = val === "" ? "" : Number(val);
-      recalcWinner(m, true);
-      updateStats();
-    };
-
-    window.updateMeta = (matchNum, field, val) => {
-      const m = matchesList.find(x => x.matchNumber === matchNum);
-      if (!m) return;
-      m[field] = val;
-    };
-
-    // تجهيز كائن الحفظ المتوافق مع Firebase
-    function buildFirebasePayload(m) {
-      return {
-        dateKey: m.dateKey,
-        time: m.time,
-        table: m.table,
-        notes: m.notes,
-        status: m.winner ? "finished" : m.status,
-        s1p1: m.s1p1 === "" ? "" : Number(m.s1p1),
-        s1p2: m.s1p2 === "" ? "" : Number(m.s1p2),
-        s2p1: m.s2p1 === "" ? "" : Number(m.s2p1),
-        s2p2: m.s2p2 === "" ? "" : Number(m.s2p2),
-        s3p1: m.s3p1 === "" ? "" : Number(m.s3p1),
-        s3p2: m.s3p2 === "" ? "" : Number(m.s3p2),
-        p1Sets: m.p1Sets,
-        p2Sets: m.p2Sets,
-        winner: m.winner || "",
-        scores: {
-          s1: { p1: m.s1p1, p2: m.s1p2 },
-          s2: { p1: m.s2p1, p2: m.s2p2 },
-          s3: { p1: m.s3p1, p2: m.s3p2 }
-        },
-        updatedAt: new Date().toISOString()
-      };
-    }
-
-    // حفظ مباراة واحدة في Firebase
-    window.saveMatchToFirebase = async (matchNum) => {
-      const m = matchesList.find(x => x.matchNumber === matchNum);
-      if (!m) return;
-      recalcWinner(m, true);
-
-      try {
-        const matchRef = ref(db, `${DRAW_PATH}/matches/${m.firebaseKey}`);
-        await update(matchRef, buildFirebasePayload(m));
-        showToast(`✅ تم حفظ نتيجة المباراة ${matchNum} في Firebase بنجاح`);
-        renderSchedule();
-      } catch (err) {
-        console.error(err);
-        showToast(`❌ تعذر الحفظ: ${err.message}`, true);
-      }
-    };
-
-    // حفظ جميع المباريات دفعة واحدة
-    window.saveAllToFirebase = async () => {
-      try {
-        const updatesObj = {};
-        matchesList.forEach(m => {
-          recalcWinner(m, true);
-          const payload = buildFirebasePayload(m);
-          Object.keys(payload).forEach(k => {
-            updatesObj[`matches/${m.firebaseKey}/${k}`] = payload[k];
-          });
+    function normalizeFB(raw) {
+      if (!raw || !raw.matches) return;
+      const c = raw.matches;
+      state.r32.forEach((m,i) => {
+        const src = c[i+1] || c[String(i+1)];
+        if (!src) return;
+        m.p1 = src.p1 || src.player1?.name || m.p1;
+        m.p2 = src.p2 || src.player2?.name || m.p2;
+        if (Array.isArray(src.sets)) m.sets = src.sets.map(s => [s?.[0]??"", s?.[1]??""]);
+      });
+      if (raw.knockout) {
+        ["r16","qf","sf","final"].forEach(k => {
+          if (Array.isArray(raw.knockout[k])) {
+            raw.knockout[k].forEach((src,i) => {
+              if (state[k][i] && Array.isArray(src?.sets)) state[k][i].sets = src.sets.map(s => [s?.[0]??"", s?.[1]??""]);
+            });
+          }
         });
-
-        await update(ref(db, DRAW_PATH), updatesObj);
-        showToast("✅ تم حفظ جميع مباريات دور الـ 32 في Firebase");
-        renderSchedule();
-      } catch (err) {
-        console.error(err);
-        showToast(`❌ تعذر الحفظ الجماعي: ${err.message}`, true);
       }
-    };
+    }
 
-    // الاستماع الحي لقاعدة بيانات Firebase
-    onValue(ref(db, DRAW_PATH), (snapshot) => {
-      const badge = document.getElementById("connectionBadge");
-      if (snapshot.exists()) {
-        rawMatchesContainer = snapshot.val();
-        matchesList = normalizeMatches(rawMatchesContainer);
-        badge.innerHTML = `<span class="live-dot"></span> متصل بـ Firebase`;
-        renderSchedule();
-      } else {
-        badge.innerHTML = `<span class="live-dot" style="background:var(--gold)"></span> بانتظار بيانات القرعة`;
-        matchesList = normalizeMatches({});
-        renderSchedule();
-      }
-    }, (error) => {
-      console.error("Firebase read error:", error);
-      document.getElementById("connectionBadge").innerHTML = `⚠️ تعذر الاتصال`;
-      showToast("حدث خطأ أثناء الاتصال بقاعدة بيانات Firebase", true);
+    onValue(ref(db, NODE), (snap) => {
+      if (snap.exists()) normalizeFB(snap.val());
+      render();
     });
 
-    // التحكم في وضع المشرف (PIN)
-    window.openPinModal = () => {
-      if (isAdmin) return;
-      document.getElementById("pinModal").classList.add("open");
-      setTimeout(() => document.getElementById("pinInput").focus(), 100);
+    window.switchTab = (t) => { activeTab = t; render(); };
+
+    window.setScore = (rk, idx, sIdx, slot, val) => {
+      if (!isAdmin) return;
+      state[rk][idx].sets[sIdx][slot] = val === "" ? "" : Math.max(0, Number(val));
+      render();
     };
 
-    window.closePinModal = () => {
-      document.getElementById("pinModal").classList.remove("open");
-      document.getElementById("pinInput").value = "";
-    };
-
-    window.verifyPin = () => {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val === ADMIN_PIN) {
-        isAdmin = true;
-        closePinModal();
-        document.getElementById("adminBanner").classList.add("active");
-        document.getElementById("adminToggleBtn").style.display = "none";
-        showToast("👑 مرحباً بك في وضع المشرف");
-        renderSchedule();
-      } else {
-        showToast("❌ الرمز السري غير صحيح", true);
-      }
-    };
-
-    window.logoutAdmin = () => {
-      isAdmin = false;
-      document.getElementById("adminBanner").classList.remove("active");
-      document.getElementById("adminToggleBtn").style.display = "inline-flex";
-      showToast("تم الخروج من وضع المشرف");
-      renderSchedule();
-    };
-
-    // تجهيز نص الواتساب والنسخ
-    function buildWhatsAppText() {
-      let text = `🏓 *جدول ونتائج دور الـ 32*\n`;
-      text += `*بطولة تنس الطاولة للمعلمين — ثانوية ابن منظور (تعليم جدة)*\n`;
-      text += `━━━━━━━━━━━━━━━━━━\n\n`;
-
-      DAYS_CONFIG.forEach(day => {
-        text += `📅 *${day.label} ${day.dateText}:*\n`;
-        const dayMatches = matchesList.filter(m => m.dateKey === day.key);
-        dayMatches.forEach(m => {
-          const scoreStr = (m.p1Sets > 0 || m.p2Sets > 0) ? `(${m.p1Sets} - ${m.p2Sets})` : `vs`;
-          const winnerTag = m.winner ? ` ✅ [المتأهل: ${m.winner}]` : "";
-          text += `• م${m.matchNumber}: ${m.p1Name} ${scoreStr} ${m.p2Name}${winnerTag}\n`;
-        });
-        text += `\n`;
+    window.saveAllFirebase = async () => {
+      const b = computeBracket();
+      const matchesObj = {};
+      b.r32.forEach(m => {
+        matchesObj[m.num] = { num:m.num, p1:m.p1, p2:m.p2, dateKey:m.dateKey, table:m.table, time:m.time, sets:m.sets, winner:m.winner||"", status:m.winner?"finished":(m.hasAny?"live":"upcoming") };
       });
+      await update(ref(db, NODE), {
+        matches: matchesObj,
+        knockout: {
+          r16: b.r16.map(m => ({ num:m.num, p1:m.p1, p2:m.p2, sets:m.sets, winner:m.winner||"" })),
+          qf:  b.qf.map(m  => ({ num:m.num, p1:m.p1, p2:m.p2, sets:m.sets, winner:m.winner||"" })),
+          sf:  b.sf.map(m  => ({ num:m.num, p1:m.p1, p2:m.p2, sets:m.sets, winner:m.winner||"" })),
+          final: b.final.map(m => ({ num:m.num, p1:m.p1, p2:m.p2, sets:m.sets, winner:m.winner||"", runnerUp:m.runnerUp||"" }))
+        },
+        updatedAt: new Date().toISOString()
+      });
+      toast("✅ تم حفظ نتائج جميع الأدوار في Firebase");
+    };
 
-      text += `🌐 لمتابعة الجدول والنتائج المباشرة:\n${window.location.href}`;
-      return text;
+    function cardHTML(m, rk, tag) {
+      const p1W = m.winner && m.winner === m.p1;
+      const p2W = m.winner && m.winner === m.p2;
+      const stCls = m.winner ? "st-finished" : (m.hasAny ? "st-live" : "st-upcoming");
+      const stTxt = m.winner ? "انتهت ✅" : (m.hasAny ? "جارية 🔴" : "لم تبدأ ⏳");
+      const cols = `1fr ${"34px ".repeat(m.visibleSets)}42px`;
+      const hdrs = Array.from({length:m.visibleSets}, (_,i)=>`<span>ش${i+1}</span>`).join("");
+      const rowCells = (slot, oppSlot, win) => Array.from({length:m.visibleSets}, (_,i)=>{
+        const a = m.sets[i][slot], b = m.sets[i][oppSlot];
+        if (isAdmin && m.p1 && m.p2) return `<input class="cell-in" type="number" min="0" value="${a}" oninput="setScore('${rk}',${m.idx},${i},${slot},this.value)" />`;
+        const cls = (a!=="" && b!=="" && Number(a)>Number(b)) ? "cell win" : "cell";
+        return `<div class="${cls}">${a!==""?a:"-"}</div>`;
+      }).join("");
+
+      return `<div class="card ${rk==="r32"&&m.num===1?"opening":""} ${m.winner?"done":""}">
+        <div class="card-top">
+          <div><span class="match-chip">مباراة (${m.num})</span> ${rk==="r32"&&m.num===1?'<span class="open-chip">⭐ الافتتاح</span>':""}</div>
+          <span class="status-chip ${stCls}">${stTxt}</span>
+        </div>
+        <div class="date-pill">📅 ${m.dateLabel}</div>
+        <div class="meta-line">${m.table} | ${m.time} • ${tag}</div>
+        <div class="sets-hdr" style="grid-template-columns:${cols}"><span>اللاعب</span>${hdrs}<span>مجموع</span></div>
+        <div class="player-row ${p1W?"winner":""}" style="grid-template-columns:${cols}">
+          <div class="p-name">${m.p1 || `<span style="color:var(--muted)">بانتظار المتأهل</span>`}${m.p1Src?`<span class="p-src">${m.p1Src}</span>`:""}</div>
+          ${rowCells(0,1,p1W)}
+          <div class="cell total-cell">${m.hasAny?m.w1:"-"}</div>
+        </div>
+        <div class="player-row ${p2W?"winner":""}" style="grid-template-columns:${cols}">
+          <div class="p-name">${m.p2 || `<span style="color:var(--muted)">بانتظار المتأهل</span>`}${m.p2Src?`<span class="p-src">${m.p2Src}</span>`:""}</div>
+          ${rowCells(1,0,p2W)}
+          <div class="cell total-cell">${m.hasAny?m.w2:"-"}</div>
+        </div>
+        ${m.visibleSets>3?`<div class="ext-note">⚡ امتدت المباراة (${m.visibleSets} من 5 أشواط)</div>`:""}
+        ${m.winner?`<div class="winner-bar">🏆 الفائز: ${m.winner}</div>`:""}
+      </div>`;
     }
 
-    window.copyResultsText = async () => {
-      try {
-        await navigator.clipboard.writeText(buildWhatsAppText());
-        showToast("📋 تم نسخ جدول ونتائج البطولة للحافظة");
-      } catch {
-        showToast("تعذر النسخ التلقائي", true);
+    function treeHTML(b) {
+      const col = (title, list, lbl) => `<div class="tree-col"><div class="tree-head">${title}</div>${list.map(m=>`
+        <div class="tree-card">
+          <div style="font-size:0.68rem;color:var(--muted);font-weight:800;margin-bottom:2px;">${lbl} ${m.num}</div>
+          <div class="tree-row ${m.winner===m.p1?"win":""}"><span>${m.p1||m.p1Src||"—"}</span><span>${m.hasAny?m.w1:""}</span></div>
+          <div class="tree-row ${m.winner===m.p2?"win":""}"><span>${m.p2||m.p2Src||"—"}</span><span>${m.hasAny?m.w2:""}</span></div>
+        </div>`).join("")}</div>`;
+      return `<div class="tree-grid">
+        ${col("دور الـ 32", b.r32, "م")}
+        ${col("دور الـ 16", b.r16, "د16")}
+        ${col("دور الثمانية", b.qf, "د8")}
+        ${col("نصف النهائي", b.sf, "د4")}
+        <div class="tree-col">
+          <div class="tree-head" style="background:#fef3c7;color:#92400e;">🏆 النهائي</div>
+          ${col("", b.final, "النهائي").replace('<div class="tree-col"><div class="tree-head" style="background:#fef3c7;color:#92400e;">🏆 النهائي</div>','')}
+        </div>
+      </div>`;
+    }
+
+    window.render = () => {
+      const b = computeBracket();
+      document.getElementById("b-r32").textContent = `${b.r32.filter(m=>m.winner).length}/16`;
+      document.getElementById("b-r16").textContent = `${b.r16.filter(m=>m.winner).length}/8`;
+      document.getElementById("b-qf").textContent  = `${b.qf.filter(m=>m.winner).length}/4`;
+      document.getElementById("b-sf").textContent  = `${b.sf.filter(m=>m.winner).length}/2`;
+      document.getElementById("b-final").textContent = `${b.final[0].winner?1:0}/1`;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeTab));
+
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const day = document.getElementById("daySelect").value;
+      const st = document.getElementById("statusSelect").value;
+
+      const meta = {
+        r32:   ["مواقع تسكين اللاعبين ونتائج المباريات — دور الـ 32 (16 مباراة)", "الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026"],
+        r16:   ["مسار القرعة — دور الـ 16 (8 مباريات)", "الأحد 27 ديسمبر (1–4) • الاثنين 28 ديسمبر (5–8) 2026 • تصعيد تلقائي من دور 32"],
+        qf:    ["مسار القرعة — دور الثمانية (4 مباريات)", "الثلاثاء 29 ديسمبر 2026 • تصعيد تلقائي من دور 16"],
+        sf:    ["مسار القرعة — نصف النهائي (مباراتان)", "الأحد 3 يناير 2027 • تصعيد تلقائي من دور 8"],
+        final: ["المباراة النهائية وتحديد البطل", "الثلاثاء 5 يناير 2027 • فائز نصف النهائي (1) × فائز نصف النهائي (2)"],
+        tree:  ["شجرة البطولة الكاملة", "التسلسل الكامل للتصعيد التلقائي من دور الـ 32 حتى النهائي"]
+      };
+      document.getElementById("boardTitle").textContent = meta[activeTab][0];
+      document.getElementById("boardSub").textContent = meta[activeTab][1];
+
+      const body = document.getElementById("boardBody");
+      if (activeTab === "tree") { body.innerHTML = treeHTML(b); return; }
+
+      const filterList = (list) => list.filter(m => {
+        if (day !== "all" && m.dateKey !== day) return false;
+        const mSt = m.winner ? "finished" : (m.hasAny ? "live" : "upcoming");
+        if (st !== "all" && mSt !== st) return false;
+        if (q && !`${m.num} ${m.p1||""} ${m.p2||""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (activeTab === "r32") body.innerHTML = `<div class="grid-4">${filterList(b.r32).map(m=>cardHTML(m,"r32","د32")).join("")}</div>`;
+      else if (activeTab === "r16") body.innerHTML = `<div class="grid-4">${filterList(b.r16).map(m=>cardHTML(m,"r16","د16")).join("")}</div>`;
+      else if (activeTab === "qf") body.innerHTML = `<div class="grid-2">${filterList(b.qf).map(m=>cardHTML(m,"qf","د8")).join("")}</div>`;
+      else if (activeTab === "sf") body.innerHTML = `<div class="grid-2">${filterList(b.sf).map(m=>cardHTML(m,"sf","د4")).join("")}</div>`;
+      else {
+        const f = b.final[0];
+        body.innerHTML = `<div class="grid-2">${cardHTML(f,"final","النهائي")}</div>
+          <div class="podium">
+            <div class="podium-card"><div style="font-size:2rem;">🏆</div><div style="font-size:0.8rem;font-weight:800;color:#92400e;">بطل البطولة</div><div style="font-size:1.35rem;font-weight:900;">${f.winner||"بانتظار الحسم"}</div></div>
+            <div class="podium-card silver"><div style="font-size:2rem;">🥈</div><div style="font-size:0.8rem;font-weight:800;color:#475569;">الوصيف</div><div style="font-size:1.35rem;font-weight:900;">${f.runnerUp||"بانتظار الحسم"}</div></div>
+          </div>`;
       }
     };
 
-    window.shareWhatsApp = () => {
-      const encoded = encodeURIComponent(buildWhatsAppText());
-      window.open(`https://wa.me/?text=${encoded}`, "_blank");
+    window.openPin = () => { document.getElementById("pinModal").classList.add("open"); document.getElementById("pinInput").focus(); };
+    window.closePin = () => { document.getElementById("pinModal").classList.remove("open"); document.getElementById("pinInput").value = ""; };
+    window.checkPin = () => {
+      if (document.getElementById("pinInput").value.trim() === PIN) {
+        isAdmin = true; closePin();
+        document.getElementById("adminBtn").style.display = "none";
+        document.getElementById("adminBar").classList.add("active");
+        render(); toast("👑 تم تفعيل وضع المشرف");
+      } else toast("❌ الرمز غير صحيح");
     };
+    window.logoutAdmin = () => {
+      isAdmin = false;
+      document.getElementById("adminBar").classList.remove("active");
+      document.getElementById("adminBtn").style.display = "inline-flex";
+      render();
+    };
+    window.shareWhatsApp = () => {
+      const b = computeBracket();
+      const lines = b.r32.map(m => `م${m.num}: ${m.p1} × ${m.p2}${m.winner?` (الفائز: ${m.winner})`:""}`).join("\n");
+      window.open(`https://wa.me/?text=${encodeURIComponent(`🏓 بطولة تنس الطاولة — ثانوية ابن منظور\n\n${lines}\n\n${location.href}`)}`, "_blank");
+    };
+    window.exportBoardPNG = async () => {
+      const c = await html2canvas(document.getElementById("capture-board"), { scale: 2, backgroundColor: "#ffffff" });
+      const a = document.createElement("a"); a.download = `bracket_${activeTab}.png`; a.href = c.toDataURL("image/png"); a.click();
+    };
+
+    render();
   </script>
 </body>
 </html>
