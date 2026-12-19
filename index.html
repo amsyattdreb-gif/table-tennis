@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطولة الأستاذ إبراهيم السحاري لتنس الطاولة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+    .nav-container {
+      max-width: 1320px;
+      margin: auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; cursor: pointer; }
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+    }
+    .brand h1 { font-size: 1.02rem; font-weight: 800; line-height: 1.2; }
+    .brand span { font-size: 0.75rem; color: #cbd5e1; display: block; }
+
+    nav { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
+    .nav-btn, .nav-ext-link {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      padding: 0.42rem 0.68rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #fff; }
+    .nav-ext-link {
+      background: #1e293b;
+      border: 1px solid #fb923c;
+      color: #fdba74;
+    }
+    .nav-ext-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .auth-bar { display: flex; align-items: center; gap: 0.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.55rem 1rem; border: none; border-radius: 10px; cursor: pointer;
+      font-family: inherit; font-size: 0.88rem; font-weight: 700; text-decoration: none; transition: 0.2s;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid #475569; }
+    .btn-outline:hover { background: #334155; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+
+    main { max-width: 1240px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .page { display: none; animation: fadeIn 0.25s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      background: linear-gradient(125deg, rgba(15,23,42,0.92), rgba(30,41,59,0.85)),
+                  url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=1400&q=80') center/cover;
+      color: #fff; border-radius: 20px; padding: 3rem 2rem; margin-bottom: 1.5rem; box-shadow: var(--shadow);
+    }
+    .hero h2 { font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 0.6rem; }
+    .hero p { color: #e2e8f0; max-width: 720px; margin-bottom: 1.25rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .stat-card {
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(6px);
+      padding: 1rem; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-card strong { display: block; font-size: 1.5rem; color: #fdba74; }
+
+    .section-title {
+      font-size: 1.35rem; font-weight: 800; margin-bottom: 1rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.15rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; height: 180px; object-fit: cover; background: #e2e8f0; }
+    .card-body { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; width: fit-content; }
+    .badge-orange { background: #ffedd5; color: #c2410c; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-yellow { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .form-group { margin-bottom: 0.9rem; }
+    .form-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; }
+    input, textarea, select {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.95rem; background: #fff;
+    }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    .controls-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    .status-pill { padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: var(--radius); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 0.8rem 1rem; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-weight: 800; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+      display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 680px; max-height: 90vh;
+      overflow-y: auto; border-radius: 18px; padding: 1.5rem; box-shadow: 0 24px 48px rgba(0,0,0,0.28);
+    }
+    .comment-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; }
+
+    #toast {
+      position: fixed; bottom: 20px; left: 20px; background: var(--primary); color: #fff;
+      padding: 0.75rem 1.2rem; border-radius: 10px; box-shadow: var(--shadow); display: none; z-index: 300; font-weight: 600;
+    }
+
+    footer { background: var(--primary); color: #cbd5e1; text-align: center; padding: 1.5rem 1rem; font-size: 0.9rem; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2rem 1.25rem; }
+      .nav-container { flex-direction: column; align-items: stretch; }
+      nav { justify-content: center; }
+      .auth-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="brand" onclick="showPage('home')">
+      <div class="brand-icon">🏓</div>
+      <div>
+        <h1>بطولة الأستاذ إبراهيم السحاري</h1>
+        <span>لتنس الطاولة — بوابة الأخبار والمشاركات</span>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" data-page="home" onclick="showPage('home')">الرئيسية</button>
+      <button class="nav-btn" data-page="news" onclick="showPage('news')">الأخبار</button>
+      <button class="nav-btn" data-page="articles" onclick="showPage('articles')">مقالات الأعضاء</button>
+      <button class="nav-btn" data-page="results" onclick="showPage('results')">النتائج</button>
+      <button class="nav-btn" data-page="system" onclick="showPage('system')">نظام البطولة</button>
+      <button class="nav-btn" data-page="history" onclick="showPage('history')">نبذة تاريخية</button>
+      <button class="nav-btn" data-page="players" onclick="showPage('players')">اللاعبون والفرق</button>
+
+      <a class="nav-ext-link" href="./round2.html">⚔️ الدور الثاني</a>
+      <a class="nav-ext-link" href="./schedule.html">📅 جدول دور الـ32</a>
+      <a class="nav-ext-link" href="./draw.html">🎲 القرعة</a>
+
+      <button class="nav-btn" id="adminNavBtn" style="display:none" data-page="admin" onclick="showPage('admin')">لوحة المشرف</button>
+    </nav>
+
+    <div class="auth-bar" id="authBar">
+      <button class="btn btn-accent" onclick="openAuthModal()">تسجيل الدخول</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="page active">
+    <div class="hero">
+      <span class="badge badge-orange" style="margin-bottom:0.75rem">النسخة الرسمية • 2026 - 2027</span>
+      <h2>بطولة الأستاذ إبراهيم السحاري لتنس الطاولة</h2>
+      <p>منصة رياضية متكاملة لمتابعة أخبار البطولة، النتائج اللحظية، مقالات الأعضاء المعتمدة، والتعليقات المباشرة مع تحكم كامل للمشرف وروابط مباشرة لجميع صفحات البطولة.</p>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap">
+        <a class="btn btn-accent" href="./round2.html">⚔️ مباريات الدور الثاني</a>
+        <a class="btn btn-accent" href="./schedule.html">📅 جدول دور الـ32</a>
+        <a class="btn btn-outline" href="./draw.html">🎲 صفحة القرعة</a>
+        <button class="btn btn-outline" onclick="showPage('articles')">مقالات الأعضاء</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><strong>32</strong>لاعب في دور الـ32</div>
+        <div class="stat-card"><strong id="statNews">0</strong>أخبار منشورة</div>
+        <div class="stat-card"><strong id="statArticles">0</strong>مقالات معتمدة</div>
+        <div class="stat-card"><strong>5</strong>أشواط (الأفضل من 5)</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>أحدث الأخبار</span>
+      <button class="btn btn-light" onclick="showPage('news')">عرض الكل</button>
+    </div>
+    <div class="grid" id="homeNewsGrid"></div>
+  </section>
+
+  <section id="news" class="page">
+    <div class="section-title">
+      <span>الأخبار والتغطيات</span>
+      <span id="commentsStatusBadge" class="status-pill badge-green">التعليقات: مفتوحة</span>
+    </div>
+    <div class="grid" id="newsGrid"></div>
+  </section>
+
+  <section id="articles" class="page">
+    <div class="section-title">
+      <span>مقالات ومشاركات الأعضاء</span>
+      <span id="articlesStatusBadge" class="status-pill badge-green">المشاركات: مفتوحة</span>
+    </div>
+
+    <div class="panel" id="articleFormPanel">
+      <h3 style="margin-bottom:0.75rem">أضف مقالاً جديداً (يخضع لاعتماد المشرف قبل النشر)</h3>
+      <div id="articleFormMessage" style="color:var(--muted); margin-bottom:0.75rem;"></div>
+      <form id="articleForm" onsubmit="submitArticle(event)">
+        <div class="form-group">
+          <label>عنوان المقال</label>
+          <input type="text" id="artTitle" minlength="5" maxlength="180" required placeholder="مثال: قراءة فنية في مواجهات دور الـ32" />
+        </div>
+        <div class="form-group">
+          <label>نص المقال</label>
+          <textarea id="artBody" rows="4" minlength="30" maxlength="12000" required placeholder="اكتب مقالك التحليلي أو الرياضي هنا..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-accent">إرسال المقال للمراجعة</button>
+      </form>
+    </div>
+
+    <div class="grid" id="articlesGrid"></div>
+  </section>
+
+  <section id="results" class="page">
+    <div class="section-title">
+      <span>النتائج وأبرز المباريات</span>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap">
+        <a class="btn btn-light" href="./round2.html">الدور الثاني</a>
+        <a class="btn btn-accent" href="./schedule.html">جدول دور الـ32</a>
+        <a class="btn btn-light" href="./draw.html">القرعة</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>الدور</th><th>الموعد</th><th>التفاصيل</th><th>الحالة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>دور الـ32</td><td>20 إلى 23 ديسمبر 2026</td><td>16 مواجهة بنظام الأفضل من 5 أشواط</td><td><span class="badge badge-orange">جاري</span></td></tr>
+          <tr><td>دور الـ16</td><td>27 إلى 28 ديسمبر 2026</td><td>تأهل الفائزين تلقائياً</td><td><span class="badge badge-yellow">قادمة</span></td></tr>
+          <tr><td>ربع النهائي</td><td>29 ديسمبر 2026</td><td>8 لاعبين متنافسين</td><td><span class="badge badge-yellow">مجدولة</span></td></tr>
+          <tr><td>نصف النهائي</td><td>3 يناير 2027</td><td>المربع الذهبي</td><td><span class="badge badge-yellow">مجدولة</span></td></tr>
+          <tr><td>النهائي</td><td>5 يناير 2027</td><td>قمة البطولة وتتويج البطل</td><td><span class="badge badge-green">الختام</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="system" class="page">
+    <div class="section-title"><span>نظام البطولة والقواعد</span></div>
+    <div class="grid">
+      <div class="card"><div class="card-body"><h3>نظام خروج المغلوب</h3><p>تنطلق الأدوار النهائية من دور الـ32 وصولاً إلى المباراة النهائية بنظام خروج المغلوب المباشر.</p></div></div>
+      <div class="card"><div class="card-body"><h3>احتساب الأشواط</h3><p>تُلعب المباريات بنظام الأفضل من 5 أشواط (الفائز بـ3 أشواط أولاً يتأهل للدور التالي)، وكل شوط حتى 11 نقطة بفارق نقطتين.</p></div></div>
+      <div class="card"><div class="card-body"><h3>الإرسال والتنظيم</h3><p>يُتبادل الإرسال كل نقطتين، وعند التعادل 10-10 يُتبادل كل نقطة، مع التزام جميع المشاركين بمواعيد الطاولات المعلنة.</p></div></div>
+    </div>
+  </section>
+
+  <section id="history" class="page">
+    <div class="section-title"><span>نبذة تاريخية</span></div>
+    <div class="panel">
+      <h3 style="margin-bottom:0.5rem">تاريخ تنس الطاولة</h3>
+      <p>نشأت رياضة تنس الطاولة في أواخر القرن التاسع عشر في إنجلترا، وتطورت لتصبح من أكثر الألعاب الرياضية سرعة وشعبية على مستوى العالم، ودخلت الأولمبياد رسمياً عام 1988.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:0.5rem">قصة بطولة الأستاذ إبراهيم السحاري</h3>
+      <p>تهدف بطولة الأستاذ إبراهيم السحاري إلى تعزيز الروح الرياضية والتنافس الشريف، وتجمع أبرز المهارات في تنظيم احترافي يواكب التقنية الحديثة في متابعة النتائج والأخبار والمشاركات المجتمعية.</p>
+    </div>
+  </section>
+
+  <section id="players" class="page">
+    <div class="section-title"><span>أبرز اللاعبين والفرق العالمية والعربية</span></div>
+    <div class="grid">
+      <div class="card"><div class="card-body"><span class="badge badge-orange">عالمي</span><h3>ما لونغ (الصين)</h3><p>أحد أعظم لاعبي تنس الطاولة في التاريخ وحامل لقب العديد من البطولات الأولمبية والعالمية.</p></div></div>
+      <div class="card"><div class="card-body"><span class="badge badge-orange">عالمي</span><h3>فان تشيندونغ (الصين)</h3><p>قوة ضاربة في الفردي العالمي بفضل سرعته العالية وضرباته الأمامية الحاسمة.</p></div></div>
+      <div class="card"><div class="card-body"><span class="badge badge-green">عربي</span><h3>عمر عصر (مصر)</h3><p>أبرز النجوم العرب والأفارقة في التصنيف العالمي وحضور متميز في بطولات العالم.</p></div></div>
+      <div class="card"><div class="card-body"><span class="badge badge-green">منتخبات وأندية</span><h3>الصين • اليابان • السويد • مصر • السعودية</h3><p>مدارس عريقة تجمع بين الدقة التكتيكية والسرعة والانضباط البدني.</p></div></div>
+    </div>
+  </section>
+
+  <section id="admin" class="page">
+    <div class="section-title"><span>لوحة تحكم المشرف</span></div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:0.75rem">التحكم الفوري في المشاركات والتعليقات</h3>
+      <div class="controls-row">
+        <button class="btn btn-success" onclick="toggleSetting('allowArticles', true)">فتح مشاركات المقالات</button>
+        <button class="btn btn-danger" onclick="toggleSetting('allowArticles', false)">إغلاق مشاركات المقالات</button>
+        <button class="btn btn-success" onclick="toggleSetting('allowComments', true)">فتح التعليقات</button>
+        <button class="btn btn-danger" onclick="toggleSetting('allowComments', false)">إغلاق التعليقات</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:0.75rem">نشر خبر رسمي جديد</h3>
+      <form onsubmit="submitNews(event)">
+        <div class="form-group"><label>عنوان الخبر</label><input id="newsTitle" required /></div>
+        <div class="form-group"><label>رابط صورة (اختياري)</label><input id="newsImg" placeholder="https://..." /></div>
+        <div class="form-group"><label>تفاصيل الخبر</label><textarea id="newsBody" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn-accent">نشر الخبر الآن</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:0.75rem">المقالات بانتظار الاعتماد (Pending)</h3>
+      <div id="pendingArticlesList"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="newsModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <h3 id="modalTitle"></h3>
+      <button class="btn btn-light" onclick="closeModal('newsModal')">إغلاق</button>
+    </div>
+    <img id="modalImg" style="width:100%; max-height:260px; object-fit:cover; border-radius:12px; margin-bottom:0.75rem; display:none" />
+    <p id="modalBody" style="white-space:pre-line; margin-bottom:1.25rem;"></p>
+    <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;" />
+    <h4 style="margin-bottom:0.65rem">التعليقات</h4>
+    <div id="commentsList"></div>
+    <form id="commentForm" onsubmit="submitComment(event)" style="margin-top:0.75rem;">
+      <div class="form-group">
+        <textarea id="commentText" rows="2" maxlength="1000" required placeholder="اكتب تعليقك..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent">إرسال التعليق</button>
+    </form>
+    <div id="commentClosedMsg" style="color:var(--danger); font-size:0.9rem; display:none;">التعليقات مغلقة حالياً من قبل المشرف أو يلزم تسجيل الدخول.</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="authModal">
+  <div class="modal" style="max-width:420px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h3>تسجيل الدخول</h3>
+      <button class="btn btn-light" onclick="closeModal('authModal')">إغلاق</button>
+    </div>
+    <form onsubmit="loginWithEmail(event)">
+      <div class="form-group">
+        <label>البريد الإلكتروني (اسم المستخدم)</label>
+        <input type="email" id="loginEmail" required placeholder="user@example.com" />
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••" />
+      </div>
+      <button type="submit" class="btn btn-accent" style="width:100%;">دخول</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  جميع الحقوق محفوظة © بطولة الأستاذ إبراهيم السحاري لتنس الطاولة 2026 - 2027
+</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getDatabase, ref, push, update, remove, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // انسخ كائن firebaseConfig كما هو من Firebase Console -> Project settings -> Your apps
+  const firebaseConfig = {
+    apiKey: "PUT_YOUR_FIREBASE_API_KEY_HERE",
+    authDomain: "table-tennis-cup.firebaseapp.com",
+    databaseURL: "https://table-tennis-cup-default-rtdb.firebaseio.com",
+    projectId: "table-tennis-cup",
+    storageBucket: "table-tennis-cup.appspot.com",
+    messagingSenderId: "PUT_YOUR_FIREBASE_SENDER_ID_HERE",
+    appId: "PUT_YOUR_FIREBASE_APP_ID_HERE"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  let currentUser = null;
+  let isAdmin = false;
+  let settings = { allowArticles: true, allowComments: true };
+  let activeNewsId = null;
+
+  const toast = (msg) => {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 3200);
+  };
+
+  window.showPage = (id) => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+    document.getElementById(id)?.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.openAuthModal = () => document.getElementById('authModal').classList.add('open');
+  window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+  window.loginWithEmail = async (e) => {
+    e.preventDefault();
+    try {
+      await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+      closeModal('authModal');
+      toast('تم تسجيل الدخول بنجاح');
+    } catch {
+      toast('بيانات الدخول غير صحيحة');
+    }
+  };
+
+  window.logout = async () => {
+    await signOut(auth);
+    toast('تم تسجيل الخروج');
+    showPage('home');
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    isAdmin = false;
+    const bar = document.getElementById('authBar');
+    if (user) {
+      bar.innerHTML = `<span style="font-size:0.82rem; color:#cbd5e1">${user.email}</span>
+                       <button class="btn btn-outline" onclick="logout()">خروج</button>`;
+      onValue(ref(db, `admins/${user.uid}`), (snap) => {
+        isAdmin = snap.val() === true;
+        document.getElementById('adminNavBtn').style.display = isAdmin ? 'inline-block' : 'none';
+        if (isAdmin) loadPendingArticles();
+      });
+    } else {
+      bar.innerHTML = `<button class="btn btn-accent" onclick="openAuthModal()">تسجيل الدخول</button>`;
+      document.getElementById('adminNavBtn').style.display = 'none';
+    }
+    updateArticleFormState();
+  });
+
+  onValue(ref(db, 'settings'), (snap) => {
+    if (snap.exists()) settings = snap.val();
+    const artBadge = document.getElementById('articlesStatusBadge');
+    artBadge.textContent = settings.allowArticles ? 'المشاركات: مفتوحة' : 'المشاركات: مغلقة';
+    artBadge.className = `status-pill ${settings.allowArticles ? 'badge-green' : 'badge-red'}`;
+
+    const comBadge = document.getElementById('commentsStatusBadge');
+    comBadge.textContent = settings.allowComments ? 'التعليقات: مفتوحة' : 'التعليقات: مغلقة';
+    comBadge.className = `status-pill ${settings.allowComments ? 'badge-green' : 'badge-red'}`;
+    updateArticleFormState();
+  });
+
+  function updateArticleFormState() {
+    const form = document.getElementById('articleForm');
+    const msg = document.getElementById('articleFormMessage');
+    if (!currentUser) {
+      form.style.display = 'none';
+      msg.textContent = 'يلزم تسجيل الدخول لإرسال مقال جديد.';
+    } else if (!settings.allowArticles) {
+      form.style.display = 'none';
+      msg.textContent = 'المشاركات مغلقة حالياً من قبل المشرف.';
+    } else {
+      form.style.display = 'block';
+      msg.textContent = '';
+    }
+  }
+
+  onValue(ref(db, 'news'), (snap) => {
+    const data = snap.val() || {};
+    const list = Object.entries(data).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+    document.getElementById('statNews').textContent = list.length;
+
+    const render = (items) => items.map(([id, n]) => `
+      <div class="card">
+        <img src="${n.image || 'https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?auto=format&fit=crop&w=800&q=80'}" alt="تنس الطاولة" />
+        <div class="card-body">
+          <span class="badge badge-orange">خبر رسمي</span>
+          <h3>${n.title}</h3>
+          <p style="color:var(--muted); font-size:0.9rem">${(n.body || '').slice(0, 110)}...</p>
+          <button class="btn btn-light" style="margin-top:auto" onclick="openNews('${id}')">اقرأ التفاصيل والتعليقات</button>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('newsGrid').innerHTML = list.length ? render(list) : '<p>لا توجد أخبار منشورة حالياً.</p>';
+    document.getElementById('homeNewsGrid').innerHTML = list.length ? render(list.slice(0, 3)) : '<p>لا توجد أخبار بعد.</p>';
+    window._newsMap = data;
+  });
+
+  window.openNews = (id) => {
+    activeNewsId = id;
+    const n = window._newsMap?.[id];
+    if (!n) return;
+    document.getElementById('modalTitle').textContent = n.title;
+    document.getElementById('modalBody').textContent = n.body;
+    const img = document.getElementById('modalImg');
+    if (n.image) { img.src = n.image; img.style.display = 'block'; } else { img.style.display = 'none'; }
+
+    const canComment = currentUser && settings.allowComments;
+    document.getElementById('commentForm').style.display = canComment ? 'block' : 'none';
+    document.getElementById('commentClosedMsg').style.display = canComment ? 'none' : 'block';
+
+    onValue(ref(db, `comments/${id}`), (snap) => {
+      const comments = Object.entries(snap.val() || {});
+      document.getElementById('commentsList').innerHTML = comments.length
+        ? comments.map(([cid, c]) => `
+            <div class="comment-item">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted)">
+                <strong>${c.authorEmail || 'عضو'}</strong>
+                ${(isAdmin || (currentUser && c.authorUid === currentUser.uid)) ? `<button class="btn btn-light" style="padding:2px 8px; font-size:0.75rem" onclick="deleteComment('${id}','${cid}')">حذف</button>` : ''}
+              </div>
+              <p>${c.text}</p>
+            </div>`).join('')
+        : '<p style="color:var(--muted)">لا توجد تعليقات بعد.</p>';
+    });
+    document.getElementById('newsModal').classList.add('open');
+  };
+
+  window.submitComment = async (e) => {
+    e.preventDefault();
+    if (!currentUser || !activeNewsId) return;
+    try {
+      await push(ref(db, `comments/${activeNewsId}`), {
+        text: commentText.value.trim(),
+        authorUid: currentUser.uid,
+        authorEmail: currentUser.email,
+        status: 'approved',
+        createdAt: serverTimestamp()
+      });
+      commentText.value = '';
+      toast('تم نشر تعليقك');
+    } catch { toast('تعذر نشر التعليق (تحقق من الصلاحيات أو الإعدادات)'); }
+  };
+
+  window.deleteComment = async (newsId, cid) => {
+    await remove(ref(db, `comments/${newsId}/${cid}`));
+    toast('تم حذف التعليق');
+  };
+
+  onValue(ref(db, 'articles'), (snap) => {
+    const all = Object.entries(snap.val() || {});
+    const approved = all.filter(([_, a]) => a.status === 'approved');
+    document.getElementById('statArticles').textContent = approved.length;
+    document.getElementById('articlesGrid').innerHTML = approved.length
+      ? approved.map(([_, a]) => `
+          <div class="card"><div class="card-body">
+            <span class="badge badge-green">مقال معتمد</span>
+            <h3>${a.title}</h3>
+            <p style="font-size:0.92rem; white-space:pre-line">${a.body}</p>
+            <small style="color:var(--muted); margin-top:auto">الكاتب: ${a.authorEmail || 'عضو'}</small>
+          </div></div>`).join('')
+      : '<p>لا توجد مقالات معتمدة بعد.</p>';
+  });
+
+  window.submitArticle = async (e) => {
+    e.preventDefault();
+    if (!currentUser) return toast('سجّل الدخول أولاً');
+    try {
+      await push(ref(db, 'articles'), {
+        title: artTitle.value.trim(),
+        body: artBody.value.trim(),
+        authorUid: currentUser.uid,
+        authorEmail: currentUser.email,
+        status: 'pending',
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      toast('تم إرسال المقال بنجاح وبانتظار اعتماد المشرف');
+    } catch { toast('تعذر الإرسال، تحقق من قواعد الأمان أو حالة المشاركات'); }
+  };
+
+  window.toggleSetting = async (key, val) => {
+    if (!isAdmin) return;
+    await update(ref(db, 'settings'), { [key]: val });
+    toast('تم تحديث الإعداد بنجاح');
+  };
+
+  window.submitNews = async (e) => {
+    e.preventDefault();
+    if (!isAdmin) return;
+    await push(ref(db, 'news'), {
+      title: newsTitle.value.trim(),
+      image: newsImg.value.trim(),
+      body: newsBody.value.trim(),
+      createdAt: serverTimestamp()
+    });
+    e.target.reset();
+    toast('تم نشر الخبر الرسمي');
+  };
+
+  function loadPendingArticles() {
+    onValue(ref(db, 'articles'), (snap) => {
+      const pending = Object.entries(snap.val() || {}).filter(([_, a]) => a.status === 'pending');
+      document.getElementById('pendingArticlesList').innerHTML = pending.length
+        ? pending.map(([id, a]) => `
+            <div class="comment-item">
+              <h4>${a.title}</h4>
+              <small style="color:var(--muted)">الكاتب: ${a.authorEmail || ''}</small>
+              <p style="margin:0.4rem 0">${a.body}</p>
+              <div style="display:flex; gap:0.5rem">
+                <button class="btn btn-success" onclick="approveArticle('${id}')">اعتماد ونشر</button>
+                <button class="btn btn-danger" onclick="deleteArticle('${id}')">رفض وحذف</button>
+              </div>
+            </div>`).join('')
+        : '<p style="color:var(--muted)">لا توجد مقالات بانتظار المراجعة.</p>';
+    });
+  }
+
+  window.approveArticle = async (id) => {
+    await update(ref(db, `articles/${id}`), { status: 'approved' });
+    toast('تم اعتماد المقال ونشره');
+  };
+
+  window.deleteArticle = async (id) => {
+    await remove(ref(db, `articles/${id}`));
+    toast('تم حذف المقال');
+  };
+</script>
+</body>
+</html>
