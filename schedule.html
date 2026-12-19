@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جدول مباريات البطولة والأدوار الإقصائية | ثانوية ابن منظور</title>
+  <title>بطولة الأستاذ إبراهيم السحاري لتنس الطاولة | ثانوية ابن منظور</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -48,12 +48,14 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 44px; height: 44px; border-radius: 12px;
+      width: 48px; height: 48px; border-radius: 14px;
       background: #ffe4e6; border: 1px solid #fecdd3;
-      display: grid; place-items: center; font-size: 22px;
+      display: grid; place-items: center; font-size: 24px; flex-shrink: 0;
     }
-    .brand h1 { font-size: 1.15rem; font-weight: 900; color: var(--navy); }
-    .brand p { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+    .brand-lines { display: flex; flex-direction: column; gap: 1px; }
+    .brand-line-1 { font-size: 1.32rem; font-weight: 900; color: var(--navy); line-height: 1.2; }
+    .brand-line-2 { font-size: 0.98rem; font-weight: 800; color: var(--sky); line-height: 1.2; }
+    .brand-line-3 { font-size: 0.82rem; font-weight: 700; color: var(--muted); line-height: 1.25; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn {
       font-family: 'Tajawal', sans-serif; border: none; border-radius: 10px;
@@ -187,6 +189,7 @@
       .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .toolbar { grid-template-columns: 1fr; }
       .grid-4, .grid-2, .podium { grid-template-columns: 1fr; }
+      .brand-line-1 { font-size: 1.15rem; }
     }
   </style>
 </head>
@@ -195,9 +198,10 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon">🏓</div>
-        <div>
-          <h1>بطولة الأستاذ إبراهيم السحاري لتنس الطاولة — الأدوار الإقصائية (دور32|16|8|4|النهائي)</h1>
-          <p>ثانوية ابن منظور (تعليم جدة) • جدول المباريات والنتائج المباشرة</p>
+        <div class="brand-lines">
+          <h1 class="brand-line-1">بطولة الأستاذ إبراهيم السحاري</h1>
+          <div class="brand-line-2">لتنس الطاولة</div>
+          <p class="brand-line-3">الأدوار الإقصائية (دور 32|16|8|4|النهائي) • ثانوية ابن منظور (تعليم جدة)</p>
         </div>
       </div>
       <div class="actions">
@@ -363,7 +367,6 @@
     function normalizeFB(raw) {
       if (!raw || !raw.matches) return;
       const c = raw.matches;
-      // نحتفظ بالأسماء المعتمدة في R32_DEFAULTS ونقرأ النتائج والأشواط من Firebase فقط
       state.r32.forEach((m,i) => {
         const src = c[i+1] || c[String(i+1)];
         if (!src) return;
@@ -498,7 +501,7 @@
       const st = document.getElementById("statusSelect").value;
 
       const meta = {
-        r32:   ["مواقع تسكين اللاعبين ونتائج المباريات — دور الـ 32 (16 مباراة)", "الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026"],
+        r32:   ["مباريات — دور الـ 32 (16 مباراة)", "الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026"],
         r16:   ["مسار القرعة — دور الـ 16 (8 مباريات)", "الأحد 27 ديسمبر (1–4) • الاثنين 28 ديسمبر (5–8) 2026 • تصعيد تلقائي من دور 32"],
         qf:    ["مسار القرعة — دور الثمانية (4 مباريات)", "الثلاثاء 29 ديسمبر 2026 • تصعيد تلقائي من دور 16"],
         sf:    ["مسار القرعة — نصف النهائي (مباراتان)", "الأحد 3 يناير 2027 • تصعيد تلقائي من دور 8"],
@@ -552,7 +555,7 @@
     window.shareWhatsApp = () => {
       const b = computeBracket();
       const lines = b.r32.map(m => `م${m.num}: ${m.p1} × ${m.p2}${m.winner?` (الفائز: ${m.winner})`:""}`).join("\n");
-      window.open(`https://wa.me/?text=${encodeURIComponent(`🏓 بطولة تنس الطاولة — ثانوية ابن منظور\n\n${lines}\n\n${location.href}`)}`, "_blank");
+      window.open(`https://wa.me/?text=${encodeURIComponent(`🏓 بطولة الأستاذ إبراهيم السحاري لتنس الطاولة\n\n${lines}\n\n${location.href}`)}`, "_blank");
     };
     window.exportBoardPNG = async () => {
       const c = await html2canvas(document.getElementById("capture-board"), { scale: 2, backgroundColor: "#ffffff" });
