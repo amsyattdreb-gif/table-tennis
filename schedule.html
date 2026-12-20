@@ -476,7 +476,7 @@
       const hdrs = Array.from({length:m.visibleSets}, (_,i)=>`<span>ش${i+1}</span>`).join("");
       const rowCells = (slot, oppSlot) => Array.from({length:m.visibleSets}, (_,i)=>{
         const a = m.sets[i][slot], b = m.sets[i][oppSlot];
-        if (isAdmin && m.p1 && m.p2) return `<input class="cell-in" type="number" min="0" value="${a}" oninput="setScore('${rk}',${m.idx},${i},${slot},this.value)" />`;
+        if (isAdmin && m.p1 && m.p2) return `<input class="cell-in" type="number" min="0" value="${a}" onchange="setScore('${rk}',${m.idx},${i},${slot},this.value)" />`;
         const cls = (a!=="" && b!=="" && Number(a)>Number(b)) ? "cell win" : "cell";
         return `<div class="${cls}">${a!==""?a:"-"}</div>`;
       }).join("");
