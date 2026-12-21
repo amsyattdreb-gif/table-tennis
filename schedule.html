@@ -327,8 +327,15 @@
 
     const emptySets = () => [["",""],["",""],["",""],["",""],["",""]];
 
-    let activeTab = "r32";
-    let isAdmin = false;
+const requestedRound = new URLSearchParams(
+  window.location.search
+).get("round");
+
+let activeTab = [
+  "r32", "r16", "qf", "sf", "final"
+].includes(requestedRound)
+  ? requestedRound
+  : "r32";    let isAdmin = false;
     let adminUnlockedForLogin = false;
     let secretTapCount = 0;
     let secretTapTimer = null;
