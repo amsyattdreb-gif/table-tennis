@@ -187,6 +187,65 @@
     .podium-card { border: 2px solid #f59e0b; background: #fffbeb; border-radius: 18px; padding: 20px; text-align: center; }
     .podium-card.silver { border-color: #94a3b8; background: #f8fafc; }
 
+    /* قسم الفائزين وأفضل الخاسرين أسفل الجدول */
+    .standings-wrap {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .standings-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .standings-card.winners-card {
+      border-color: #86efac;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    }
+    .standings-card.losers-card {
+      border-color: #fde68a;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    }
+    .standings-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .standings-title { font-size: 1.05rem; font-weight: 900; color: var(--navy); }
+    .standings-count {
+      font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: #e2e8f0; color: #334155;
+    }
+    .winners-card .standings-count { background: var(--green-soft); color: var(--green); }
+    .losers-card .standings-count { background: var(--gold-soft); color: var(--gold); }
+    .standings-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    }
+    .st-item {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 12px;
+      padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .st-rank {
+      min-width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
+      font-size: 0.75rem; font-weight: 900; background: var(--sky-soft); color: #0369a1;
+    }
+    .winners-card .st-rank { background: var(--green-soft); color: var(--green); }
+    .losers-card .st-rank { background: var(--gold-soft); color: var(--gold); }
+    .st-info { flex: 1; min-width: 0; }
+    .st-name { font-size: 0.9rem; font-weight: 900; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .st-sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .st-score {
+      text-align: center; background: var(--surface-soft); border: 1px solid var(--border-soft);
+      border-radius: 8px; padding: 3px 7px; font-size: 0.74rem; font-weight: 900; white-space: nowrap;
+    }
+    .st-empty {
+      font-size: 0.85rem; color: var(--muted); font-weight: 700; text-align: center;
+      padding: 12px; background: #fff; border-radius: 10px; border: 1px dashed var(--border);
+    }
+
     .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
     .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; width: 100%; max-width: 360px; text-align: center; }
@@ -196,13 +255,13 @@
 
     @media (max-width: 1024px) {
       .tabs-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4, .standings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tree-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .toolbar { grid-template-columns: 1fr; }
-      .grid-4, .grid-2, .podium { grid-template-columns: 1fr; }
+      .grid-4, .grid-2, .podium, .standings-grid { grid-template-columns: 1fr; }
       .brand-line-1 { font-size: 1.15rem; }
     }
   </style>
@@ -270,6 +329,7 @@
         <div class="board-sub" id="boardSub">الأحد 20 (1–4) • الاثنين 21 (5–8) • الثلاثاء 22 (9–12) • الأربعاء 23 (13–16) ديسمبر 2026</div>
       </div>
       <div id="boardBody"></div>
+      <div id="standingsArea"></div>
     </div>
   </div>
 
@@ -327,15 +387,11 @@
 
     const emptySets = () => [["",""],["",""],["",""],["",""],["",""]];
 
-const requestedRound = new URLSearchParams(
-  window.location.search
-).get("round");
-
-let activeTab = [
-  "r32", "r16", "qf", "sf", "final"
-].includes(requestedRound)
-  ? requestedRound
-  : "r32";    let isAdmin = false;
+    const requestedRound = new URLSearchParams(window.location.search).get("round");
+    let activeTab = ["r32", "r16", "qf", "sf", "final", "tree"].includes(requestedRound)
+      ? requestedRound
+      : "r32";
+    let isAdmin = false;
     let adminUnlockedForLogin = false;
     let secretTapCount = 0;
     let secretTapTimer = null;
@@ -374,10 +430,12 @@ let activeTab = [
     }
 
     function evalSets(sets) {
-      let w1 = 0, w2 = 0, played = 0, hasAny = false;
+      let w1 = 0, w2 = 0, pts1 = 0, pts2 = 0, played = 0, hasAny = false;
       for (let i = 0; i < 5; i++) {
         const [a,b] = sets[i] || ["",""];
         if (a !== "" || b !== "") hasAny = true;
+        if (a !== "" && !Number.isNaN(Number(a))) pts1 += Number(a);
+        if (b !== "" && !Number.isNaN(Number(b))) pts2 += Number(b);
         if (a !== "" && b !== "" && Number(a) !== Number(b)) {
           played++;
           if (Number(a) > Number(b)) w1++; else w2++;
@@ -387,7 +445,7 @@ let activeTab = [
       const hasS4 = sets[3] && (sets[3][0] !== "" || sets[3][1] !== "");
       const hasS5 = sets[4] && (sets[4][0] !== "" || sets[4][1] !== "");
       const visibleSets = (hasS5 || (w1===2 && w2===2)) ? 5 : ((hasS4 || (played>=3 && w1<3 && w2<3)) ? 4 : 3);
-      return { w1, w2, hasAny, visibleSets };
+      return { w1, w2, pts1, pts2, hasAny, visibleSets };
     }
 
     function computeBracket() {
@@ -535,6 +593,88 @@ let activeTab = [
       </div>`;
     }
 
+    function standingsHTML(roundMatches, roundLabel) {
+      const winners = [];
+      const losers = [];
+
+      roundMatches.forEach(m => {
+        if (!m.winner) return;
+        const p1Won = m.winner === m.p1;
+        const wSets = p1Won ? m.w1 : m.w2;
+        const lSets = p1Won ? m.w2 : m.w1;
+        const wPts = p1Won ? m.pts1 : m.pts2;
+        const lPts = p1Won ? m.pts2 : m.pts1;
+        const loserName = p1Won ? m.p2 : m.p1;
+
+        winners.push({
+          name: m.winner,
+          matchNum: m.num,
+          setsWon: wSets,
+          setsLost: lSets,
+          pts: wPts
+        });
+
+        // استبعاد من كانت نقاطه صفراً في كل الأشواط
+        if (loserName && lPts > 0) {
+          losers.push({
+            name: loserName,
+            matchNum: m.num,
+            setsWon: lSets,
+            setsLost: wSets,
+            pts: lPts
+          });
+        }
+      });
+
+      // ترتيب أفضل الخاسرين: بالأشواط المكتسبة أولاً ثم بمجموع النقاط
+      losers.sort((a, b) => {
+        if (b.setsWon !== a.setsWon) return b.setsWon - a.setsWon;
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        return a.matchNum - b.matchNum;
+      });
+
+      const winnersBody = winners.length
+        ? `<div class="standings-grid">${winners.map((w, i) => `
+            <div class="st-item">
+              <div class="st-rank">${i + 1}</div>
+              <div class="st-info">
+                <div class="st-name" title="${w.name}">${w.name}</div>
+                <div class="st-sub">فائز مباراة (${w.matchNum})</div>
+              </div>
+              <div class="st-score">${w.setsWon} - ${w.setsLost}<br><span style="color:var(--muted);font-size:0.68rem;">${w.pts} ن</span></div>
+            </div>`).join("")}</div>`
+        : `<div class="st-empty">لم تُحسم أي مباراة بعد في ${roundLabel}.</div>`;
+
+      const losersBody = losers.length
+        ? `<div class="standings-grid">${losers.map((l, i) => `
+            <div class="st-item">
+              <div class="st-rank">${i + 1}</div>
+              <div class="st-info">
+                <div class="st-name" title="${l.name}">${l.name}</div>
+                <div class="st-sub">مباراة (${l.matchNum})</div>
+              </div>
+              <div class="st-score">${l.setsWon} أشواط<br><span style="color:var(--gold);font-size:0.68rem;">${l.pts} نقطة</span></div>
+            </div>`).join("")}</div>`
+        : `<div class="st-empty">لا يوجد خاسرون بنقاط مسجلة حالياً في ${roundLabel} (تم استبعاد من نقاطهم صفر).</div>`;
+
+      return `<div class="standings-wrap">
+        <div class="standings-card winners-card">
+          <div class="standings-head">
+            <h3 class="standings-title">🏆 أسماء الفائزين — ${roundLabel}</h3>
+            <span class="standings-count">${winners.length} فائز</span>
+          </div>
+          ${winnersBody}
+        </div>
+        <div class="standings-card losers-card">
+          <div class="standings-head">
+            <h3 class="standings-title">🥈 أفضل الخاسرين — ${roundLabel} (بالأشواط ثم النقاط)</h3>
+            <span class="standings-count">${losers.length} لاعب</span>
+          </div>
+          ${losersBody}
+        </div>
+      </div>`;
+    }
+
     window.render = () => {
       const b = computeBracket();
       document.getElementById("b-r32").textContent = `${b.r32.filter(m=>m.winner).length}/16`;
@@ -561,7 +701,13 @@ let activeTab = [
       document.getElementById("boardSub").textContent = meta[activeTab][1];
 
       const body = document.getElementById("boardBody");
-      if (activeTab === "tree") { body.innerHTML = treeHTML(b); return; }
+      const standingsArea = document.getElementById("standingsArea");
+
+      if (activeTab === "tree") {
+        body.innerHTML = treeHTML(b);
+        standingsArea.innerHTML = "";
+        return;
+      }
 
       const filterList = (list) => list.filter(m => {
         if (day !== "all" && m.dateKey !== day) return false;
@@ -571,17 +717,26 @@ let activeTab = [
         return true;
       });
 
-      if (activeTab === "r32") body.innerHTML = `<div class="grid-4">${filterList(b.r32).map(m=>cardHTML(m,"r32","د32")).join("")}</div>`;
-      else if (activeTab === "r16") body.innerHTML = `<div class="grid-4">${filterList(b.r16).map(m=>cardHTML(m,"r16","د16")).join("")}</div>`;
-      else if (activeTab === "qf") body.innerHTML = `<div class="grid-2">${filterList(b.qf).map(m=>cardHTML(m,"qf","د8")).join("")}</div>`;
-      else if (activeTab === "sf") body.innerHTML = `<div class="grid-2">${filterList(b.sf).map(m=>cardHTML(m,"sf","د4")).join("")}</div>`;
-      else {
+      if (activeTab === "r32") {
+        body.innerHTML = `<div class="grid-4">${filterList(b.r32).map(m=>cardHTML(m,"r32","د32")).join("")}</div>`;
+        standingsArea.innerHTML = standingsHTML(b.r32, "دور الـ 32");
+      } else if (activeTab === "r16") {
+        body.innerHTML = `<div class="grid-4">${filterList(b.r16).map(m=>cardHTML(m,"r16","د16")).join("")}</div>`;
+        standingsArea.innerHTML = standingsHTML(b.r16, "دور الـ 16");
+      } else if (activeTab === "qf") {
+        body.innerHTML = `<div class="grid-2">${filterList(b.qf).map(m=>cardHTML(m,"qf","د8")).join("")}</div>`;
+        standingsArea.innerHTML = standingsHTML(b.qf, "دور الثمانية");
+      } else if (activeTab === "sf") {
+        body.innerHTML = `<div class="grid-2">${filterList(b.sf).map(m=>cardHTML(m,"sf","د4")).join("")}</div>`;
+        standingsArea.innerHTML = standingsHTML(b.sf, "نصف النهائي");
+      } else {
         const f = b.final[0];
         body.innerHTML = `<div class="grid-2">${cardHTML(f,"final","النهائي")}</div>
           <div class="podium">
             <div class="podium-card"><div style="font-size:2rem;">🏆</div><div style="font-size:0.8rem;font-weight:800;color:#92400e;">بطل البطولة</div><div style="font-size:1.35rem;font-weight:900;">${f.winner||"بانتظار الحسم"}</div></div>
             <div class="podium-card silver"><div style="font-size:2rem;">🥈</div><div style="font-size:0.8rem;font-weight:800;color:#475569;">الوصيف</div><div style="font-size:1.35rem;font-weight:900;">${f.runnerUp||"بانتظار الحسم"}</div></div>
           </div>`;
+        standingsArea.innerHTML = standingsHTML(b.final, "النهائي");
       }
     };
 
