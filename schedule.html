@@ -80,6 +80,11 @@
     }
     .btn-sky { background: #0284c7; color: #fff; }
     .btn-light { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+    .btn-wa-mini {
+      background: #16a34a; color: #fff; padding: 5px 10px; border-radius: 9px;
+      font-size: 0.76rem; font-weight: 800; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
     .live-pill {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--green-soft); color: var(--green); border: 1px solid #86efac;
@@ -187,7 +192,6 @@
     .podium-card { border: 2px solid #f59e0b; background: #fffbeb; border-radius: 18px; padding: 20px; text-align: center; }
     .podium-card.silver { border-color: #94a3b8; background: #f8fafc; }
 
-    /* قسم الفائزين وأفضل الخاسرين أسفل الجدول */
     .standings-wrap {
       margin-top: 22px;
       padding-top: 18px;
@@ -210,10 +214,15 @@
       border-color: #fde68a;
       background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
     }
+    .standings-card.placement-card {
+      border-color: #7dd3fc;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+    }
     .standings-head {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
       margin-bottom: 12px;
     }
+    .standings-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .standings-title { font-size: 1.05rem; font-weight: 900; color: var(--navy); }
     .standings-count {
       font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
@@ -221,6 +230,7 @@
     }
     .winners-card .standings-count { background: var(--green-soft); color: var(--green); }
     .losers-card .standings-count { background: var(--gold-soft); color: var(--gold); }
+    .placement-card .standings-count { background: var(--sky-soft); color: #0369a1; }
     .standings-grid {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
     }
@@ -246,6 +256,19 @@
       padding: 12px; background: #fff; border-radius: 10px; border: 1px dashed var(--border);
     }
 
+    .placement-group { margin-top: 12px; }
+    .placement-group-title {
+      font-size: 0.9rem; font-weight: 900; color: #0369a1;
+      margin-bottom: 8px; padding-right: 8px; border-right: 3px solid var(--sky);
+    }
+    .placement-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pl-match {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .pl-match-label { font-size: 0.74rem; font-weight: 800; color: var(--gold); }
+    .pl-vs { font-size: 0.9rem; font-weight: 900; color: var(--navy); }
+
     .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
     .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; width: 100%; max-width: 360px; text-align: center; }
@@ -261,7 +284,7 @@
     @media (max-width: 640px) {
       .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .toolbar { grid-template-columns: 1fr; }
-      .grid-4, .grid-2, .podium, .standings-grid { grid-template-columns: 1fr; }
+      .grid-4, .grid-2, .podium, .standings-grid, .placement-grid { grid-template-columns: 1fr; }
       .brand-line-1 { font-size: 1.15rem; }
     }
   </style>
@@ -471,6 +494,61 @@
       return { r32, r16, qf, sf, final };
     }
 
+    function extractStandings(roundMatches) {
+      const winners = [];
+      const losers = [];
+
+      roundMatches.forEach(m => {
+        if (!m.winner) return;
+        const p1Won = m.winner === m.p1;
+        const wSets = p1Won ? m.w1 : m.w2;
+        const lSets = p1Won ? m.w2 : m.w1;
+        const wPts = p1Won ? m.pts1 : m.pts2;
+        const lPts = p1Won ? m.pts2 : m.pts1;
+        const loserName = p1Won ? m.p2 : m.p1;
+
+        winners.push({
+          name: m.winner,
+          matchNum: m.num,
+          setsWon: wSets,
+          setsLost: lSets,
+          pts: wPts
+        });
+
+        if (loserName && lPts > 0) {
+          losers.push({
+            name: loserName,
+            matchNum: m.num,
+            setsWon: lSets,
+            setsLost: wSets,
+            pts: lPts
+          });
+        }
+      });
+
+      losers.sort((a, b) => {
+        if (b.setsWon !== a.setsWon) return b.setsWon - a.setsWon;
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        return a.matchNum - b.matchNum;
+      });
+
+      return { winners, losers };
+    }
+
+    function buildPlacementPairs(list) {
+      const pairs = [];
+      const left = 0;
+      const right = list.length - 1;
+      for (let i = 0, j = right; i < j; i++, j--) {
+        pairs.push([list[i].name, list[j].name]);
+      }
+      if (list.length % 2 === 1) {
+        const mid = list[Math.floor(list.length / 2)];
+        pairs.push([mid.name, "بانتظار الترتيب"]);
+      }
+      return pairs;
+    }
+
     function normalizeFB(raw) {
       if (!raw || !raw.matches) return;
       const c = raw.matches;
@@ -593,45 +671,53 @@
       </div>`;
     }
 
-    function standingsHTML(roundMatches, roundLabel) {
-      const winners = [];
-      const losers = [];
+    function placementHTML(b) {
+      const sfLosers = b.sf
+        .filter(m => m.winner)
+        .map(m => (m.winner === m.p1 ? m.p2 : m.p1))
+        .filter(Boolean);
 
-      roundMatches.forEach(m => {
-        if (!m.winner) return;
-        const p1Won = m.winner === m.p1;
-        const wSets = p1Won ? m.w1 : m.w2;
-        const lSets = p1Won ? m.w2 : m.w1;
-        const wPts = p1Won ? m.pts1 : m.pts2;
-        const lPts = p1Won ? m.pts2 : m.pts1;
-        const loserName = p1Won ? m.p2 : m.p1;
+      const qfLosers = extractStandings(b.qf).losers;
+      const r16Losers = extractStandings(b.r16).losers;
 
-        winners.push({
-          name: m.winner,
-          matchNum: m.num,
-          setsWon: wSets,
-          setsLost: lSets,
-          pts: wPts
-        });
+      const thirdFourthMatch = sfLosers.length >= 2
+        ? `<div class="placement-grid"><div class="pl-match"><div class="pl-match-label">المركزان 3 و 4</div><div class="pl-vs">${sfLosers[0]} × ${sfLosers[1]}</div></div></div>`
+        : `<div class="st-empty">بانتظار حسم مباراتي نصف النهائي لتحديد طرفي مباراة المركزين الثالث والرابع.</div>`;
 
-        // استبعاد من كانت نقاطه صفراً في كل الأشواط
-        if (loserName && lPts > 0) {
-          losers.push({
-            name: loserName,
-            matchNum: m.num,
-            setsWon: lSets,
-            setsLost: wSets,
-            pts: lPts
-          });
-        }
-      });
+      const qfPairs = buildPlacementPairs(qfLosers);
+      const qfPlacementHTML = qfPairs.length
+        ? `<div class="placement-grid">${qfPairs.map((pair, idx) => `
+            <div class="pl-match"><div class="pl-match-label">مباراة ترتيب (${idx + 1}) • 5–8</div><div class="pl-vs">${pair[0]} × ${pair[1]}</div></div>`).join("")}</div>`
+        : `<div class="st-empty">لا توجد بيانات كافية لأفضل الخاسرين في دور الثمانية بعد.</div>`;
 
-      // ترتيب أفضل الخاسرين: بالأشواط المكتسبة أولاً ثم بمجموع النقاط
-      losers.sort((a, b) => {
-        if (b.setsWon !== a.setsWon) return b.setsWon - a.setsWon;
-        if (b.pts !== a.pts) return b.pts - a.pts;
-        return a.matchNum - b.matchNum;
-      });
+      const r16Pairs = buildPlacementPairs(r16Losers);
+      const r16PlacementHTML = r16Pairs.length
+        ? `<div class="placement-grid">${r16Pairs.map((pair, idx) => `
+            <div class="pl-match"><div class="pl-match-label">مباراة ترتيب (${idx + 1}) • 9–16</div><div class="pl-vs">${pair[0]} × ${pair[1]}</div></div>`).join("")}</div>`
+        : `<div class="st-empty">لا توجد بيانات كافية لأفضل الخاسرين في دور الـ 16 بعد.</div>`;
+
+      return `<div class="standings-card placement-card">
+        <div class="standings-head">
+          <h3 class="standings-title">🏅 مباريات ترتيب الفرق</h3>
+          <span class="standings-count">3–4 • 5–8 • 9–16</span>
+        </div>
+        <div class="placement-group">
+          <div class="placement-group-title">المركزان الثالث والرابع (خاسرا نصف النهائي)</div>
+          ${thirdFourthMatch}
+        </div>
+        <div class="placement-group">
+          <div class="placement-group-title">المراكز من الخامس إلى الثامن (أفضل الخاسرين في دور الثمانية بالأقل تدريجياً)</div>
+          ${qfPlacementHTML}
+        </div>
+        <div class="placement-group">
+          <div class="placement-group-title">المراكز من التاسع إلى السادس عشر (أفضل الخاسرين في دور الـ 16 بالأقل تدريجياً)</div>
+          ${r16PlacementHTML}
+        </div>
+      </div>`;
+    }
+
+    function standingsHTML(roundMatches, roundLabel, options = {}) {
+      const { winners, losers } = extractStandings(roundMatches);
 
       const winnersBody = winners.length
         ? `<div class="standings-grid">${winners.map((w, i) => `
@@ -657,6 +743,12 @@
             </div>`).join("")}</div>`
         : `<div class="st-empty">لا يوجد خاسرون بنقاط مسجلة حالياً في ${roundLabel} (تم استبعاد من نقاطهم صفر).</div>`;
 
+      const shareLosersBtn = options.showLosersShare
+        ? `<button class="btn-wa-mini" onclick="shareR32BestLosersWhatsApp()">📲 مشاركة أفضل الخاسرين</button>`
+        : "";
+
+      const extraAfterLosers = options.afterLosersHTML || "";
+
       return `<div class="standings-wrap">
         <div class="standings-card winners-card">
           <div class="standings-head">
@@ -668,10 +760,14 @@
         <div class="standings-card losers-card">
           <div class="standings-head">
             <h3 class="standings-title">🥈 أفضل الخاسرين — ${roundLabel} (بالأشواط ثم النقاط)</h3>
-            <span class="standings-count">${losers.length} لاعب</span>
+            <div class="standings-head-actions">
+              ${shareLosersBtn}
+              <span class="standings-count">${losers.length} لاعب</span>
+            </div>
           </div>
           ${losersBody}
         </div>
+        ${extraAfterLosers}
       </div>`;
     }
 
@@ -719,7 +815,7 @@
 
       if (activeTab === "r32") {
         body.innerHTML = `<div class="grid-4">${filterList(b.r32).map(m=>cardHTML(m,"r32","د32")).join("")}</div>`;
-        standingsArea.innerHTML = standingsHTML(b.r32, "دور الـ 32");
+        standingsArea.innerHTML = standingsHTML(b.r32, "دور الـ 32", { showLosersShare: true });
       } else if (activeTab === "r16") {
         body.innerHTML = `<div class="grid-4">${filterList(b.r16).map(m=>cardHTML(m,"r16","د16")).join("")}</div>`;
         standingsArea.innerHTML = standingsHTML(b.r16, "دور الـ 16");
@@ -728,7 +824,7 @@
         standingsArea.innerHTML = standingsHTML(b.qf, "دور الثمانية");
       } else if (activeTab === "sf") {
         body.innerHTML = `<div class="grid-2">${filterList(b.sf).map(m=>cardHTML(m,"sf","د4")).join("")}</div>`;
-        standingsArea.innerHTML = standingsHTML(b.sf, "نصف النهائي");
+        standingsArea.innerHTML = standingsHTML(b.sf, "نصف النهائي", { afterLosersHTML: placementHTML(b) });
       } else {
         const f = b.final[0];
         body.innerHTML = `<div class="grid-2">${cardHTML(f,"final","النهائي")}</div>
@@ -774,11 +870,68 @@
       syncAdminButtonUI();
       render();
     };
+
+    window.shareR32BestLosersWhatsApp = () => {
+      const b = computeBracket();
+      const { losers } = extractStandings(b.r32);
+      if (!losers.length) {
+        toast("لا يوجد خاسرون بنقاط مسجلة في دور الـ 32 للمشاركة");
+        return;
+      }
+      const lines = losers.map((l, i) => `${i + 1}. ${l.name} — ${l.setsWon} أشواط (${l.pts} نقطة) [م${l.matchNum}]`);
+      const text = `🏓 *أفضل الخاسرين في دور الـ 32 (من الأفضل للأقل)*\nبطولة الأستاذ إبراهيم السحاري لتنس الطاولة\n\n${lines.join("\n")}\n\n${location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    };
+
     window.shareWhatsApp = () => {
       const b = computeBracket();
-      const lines = b.r32.map(m => `م${m.num}: ${m.p1} × ${m.p2}${m.winner?` (الفائز: ${m.winner})`:""}`).join("\n");
-      window.open(`https://wa.me/?text=${encodeURIComponent(`🏓 بطولة الأستاذ إبراهيم السحاري لتنس الطاولة\n\n${lines}\n\n${location.href}`)}`, "_blank");
+      const roundMap = {
+        r32: ["دور الـ 32", b.r32, "م"],
+        r16: ["دور الـ 16", b.r16, "د16"],
+        qf:  ["دور الثمانية (QF)", b.qf, "د8"],
+        sf:  ["نصف النهائي (SF)", b.sf, "د4"],
+        final: ["النهائي", b.final, "النهائي"]
+      };
+
+      if (activeTab === "tree") {
+        const treeText = [
+          "🏓 *شجرة بطولة الأستاذ إبراهيم السحاري لتنس الطاولة*",
+          `• دور الـ 32: ${b.r32.filter(m=>m.winner).length}/16`,
+          `• دور الـ 16: ${b.r16.filter(m=>m.winner).length}/8`,
+          `• دور الثمانية: ${b.qf.filter(m=>m.winner).length}/4`,
+          `• نصف النهائي: ${b.sf.filter(m=>m.winner).length}/2`,
+          `• البطل: ${b.final[0].winner || "بانتظار الحسم"}`,
+          "",
+          location.href
+        ].join("\n");
+        window.open(`https://wa.me/?text=${encodeURIComponent(treeText)}`, "_blank");
+        return;
+      }
+
+      const [title, list, prefix] = roundMap[activeTab] || roundMap.r32;
+      const lines = list.map(m => {
+        const p1 = m.p1 || m.p1Src || "بانتظار المتأهل";
+        const p2 = m.p2 || m.p2Src || "بانتظار المتأهل";
+        const score = m.hasAny ? ` (${m.w1}-${m.w2})` : "";
+        const win = m.winner ? ` ✅ الفائز: ${m.winner}` : "";
+        return `${prefix}${m.num}: ${p1} × ${p2}${score}${win}`;
+      });
+
+      let extra = "";
+      if (activeTab === "sf") {
+        const sfLosers = b.sf.filter(m => m.winner).map(m => m.winner === m.p1 ? m.p2 : m.p1).filter(Boolean);
+        const qfPairs = buildPlacementPairs(extractStandings(b.qf).losers);
+        const r16Pairs = buildPlacementPairs(extractStandings(b.r16).losers);
+        extra += "\n\n🏅 *مباريات ترتيب الفرق:*";
+        if (sfLosers.length >= 2) extra += `\n• 3–4: ${sfLosers[0]} × ${sfLosers[1]}`;
+        if (qfPairs.length) extra += `\n• 5–8: ${qfPairs.map(p => `${p[0]}×${p[1]}`).join(" | ")}`;
+        if (r16Pairs.length) extra += `\n• 9–16: ${r16Pairs.map(p => `${p[0]}×${p[1]}`).join(" | ")}`;
+      }
+
+      const text = `🏓 *${title} — بطولة الأستاذ إبراهيم السحاري لتنس الطاولة*\n\n${lines.join("\n")}${extra}\n\n${location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     };
+
     window.exportBoardPNG = async () => {
       const c = await html2canvas(document.getElementById("capture-board"), { scale: 2, backgroundColor: "#ffffff" });
       const a = document.createElement("a"); a.download = `bracket_${activeTab}.png`; a.href = c.toDataURL("image/png"); a.click();
